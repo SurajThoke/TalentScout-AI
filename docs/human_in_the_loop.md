@@ -13,7 +13,10 @@ flowchart TD
     reassess -->|ready| finalize
     reassess -->|failed| END
     unresolved --> END
-    finalize --> END
+    finalize --> plan --> review{Approval enabled?}
+    review -->|yes| approve --> retrieval
+    review -->|no| retrieval
+    approve -->|cancel| END
 ```
 
 ## State and decisions
@@ -34,14 +37,14 @@ flowchart TD
   may change. Updating geography also revisits the country. The latest history
   entry records whether all material issues were resolved.
 - **finalize** validates ResearchReadyRequest and records the country currency
-  default when needed. The phase ends at ready_for_search. Later, replace
-  finalize to END with an edge to planning and a separate plan approval gate.
+  default when needed. Only AgentService(intake_only=True) stops at ready_for_search.
+  See [plan approval](search_and_tool_calling.md) for the second interrupt.
 - **unresolved** stops with a warning when material ambiguity persists. A
   provider failure goes directly to END with failed and a sanitized error.
 
 Both assessments use the same deterministic router. A clear request wins even
 on the last round. Otherwise ask while below MAX_CLARIFICATION_ROUNDS (default
-2, configurable from 1 to 5). The graph recursion limit is 32. Future search
+2, configurable from 1 to 5). The graph recursion limit is 128. Future search
 broadening retries concern insufficient results and have a separate counter.
 
 ## Clarification policy
@@ -115,4 +118,4 @@ Set-Location backend
 
 Only the CLI commands use the configured Gemini credentials. Try answering
 "Any good engineer" followed by "Civil Engineer". Active time excludes time
-spent waiting at the keyboard. No jobs provider runs.
+spent waiting at the keyboard. Approved searches use Adzuna credentials.

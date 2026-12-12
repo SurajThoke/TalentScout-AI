@@ -61,6 +61,8 @@ class InterruptPayload(DomainModel):
     interrupt_type: InterruptType
     clarification_round: Positive | None = None
     hiring_request: HiringRequest | None = None
+    editable_fields: list[str] = Field(default_factory=list)
+    limits: dict[str, int] = Field(default_factory=dict)
     payload: ClarificationResult | SearchPlan
 
     @model_validator(mode="after")

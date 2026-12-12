@@ -1,4 +1,4 @@
-"""Phase 4 graph. All work before interrupt is replay-safe."""
+"""Checkpoint plans before review and attempts before continuation."""
 
 from functools import partial
 from time import perf_counter
@@ -7,6 +7,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
+from app.agent.nodes import planning, retrieval
 from app.agent.nodes.intake import evaluate, events
 from app.agent.policy import CURRENCIES
 from app.agent.routing import route
@@ -68,7 +69,7 @@ def unresolved(state: AgentState) -> dict:
                 execution_events=events(state, "unresolved", ("run_failed", message)))
 
 
-def build_graph(settings: Settings, saver: InMemorySaver):
+def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
     graph = StateGraph(AgentState)
     graph.add_node("begin", begin)
     graph.add_edge(START, "begin")
@@ -83,6 +84,23 @@ def build_graph(settings: Settings, saver: InMemorySaver):
     graph.add_edge("clarify", "reassess")
     graph.add_node("finalize", finalize)
     graph.add_node("unresolved", unresolved)
-    graph.add_edge("finalize", END)
+    if intake_only:
+        graph.add_edge("finalize", END)
+    else:
+        graph.add_edge("finalize", "plan")
+        graph.add_node("plan", partial(planning.plan_search, cfg=settings))
+        graph.add_node("approve", partial(planning.approve, cfg=settings))
+        graph.add_conditional_edges("plan", lambda s: {
+            RunStatus.FAILED: END, RunStatus.AWAITING_PLAN_APPROVAL: "approve",
+            RunStatus.RUNNING: "select",
+        }[s["status"]], ["approve", "select", END])
+        graph.add_conditional_edges("approve", lambda s: END if s["status"] == RunStatus.CANCELLED
+                                    else "select", ["select", END])
+        for name, node in (("select", retrieval.select), ("execute", retrieval.execute)):
+            graph.add_node(name, partial(node, cfg=settings))
+            graph.add_conditional_edges(name, partial(retrieval.route_retrieval, cfg=settings),
+                                        ["select", "execute", "finish"])
+        graph.add_node("finish", partial(retrieval.finish, cfg=settings))
+        graph.add_edge("finish", END)
     graph.add_edge("unresolved", END)
     return graph.compile(checkpointer=saver)

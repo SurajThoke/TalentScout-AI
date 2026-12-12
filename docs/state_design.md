@@ -1,6 +1,6 @@
 # TalentScout agent state
 
-## Implemented in Phase 4
+## Implemented through Phase 5
 
 The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
 AgentService creates a run and thread. Begin sets running. Intake and reassess
@@ -9,13 +9,31 @@ Prepare increments clarification_round and sets awaiting_clarification.
 Clarify records the validated exchange after interrupt returns. Reassess
 marks the exchange resolved only when the request passes all checks.
 Finalize writes the validated ResearchReadyRequest, assumptions and ready_for_search.
-Unresolved requests end with a warning. Provider failures end with failed and a
-sanitized error. No Phase 4 path sets completed or updates search_retry_count.
+Unresolved requests end with a warning. Planning and retrieval use the same
+checkpoint chain. See [search and tool calling](search_and_tool_calling.md).
+No current path sets completed or updates search_retry_count.
+
+```mermaid
+flowchart TD
+    Start --> Intake --> Assess
+    Assess -->|ambiguous| Prepare --> Clarify --> Reassess --> Assess
+    Assess -->|ready| Finalize --> Plan
+    Plan -->|review enabled| Approve
+    Plan -->|review disabled| Select
+    Approve -->|approved or edited| Select
+    Approve -->|cancel| Cancelled
+    Select -->|one correction| Select
+    Select -->|valid calls| Execute[Execute and normalize one page]
+    Execute -->|queued| Execute
+    Execute -->|continue| Select
+    Select -->|stop| Finish
+    Execute -->|stop| Finish
+    Finish --> RetrievalCompleteOrFailed
+```
 
 ## Future pipeline
 
-The diagram below sketches later stages. The implemented clarification loop
-returns to reassessment and the current graph ends before planning.
+The following diagram sketches the longer pipeline after initial retrieval.
 
 ```mermaid
 flowchart TD
@@ -57,11 +75,16 @@ TypedDict gives each graph channel a name and type while letting a node submit o
 | clarification_assessment | Assess | Router, clarify | Replace | Decide whether to pause |
 | clarification_history | Clarify | Intake, enrich | Replace by round snapshot | Preserve questions and answers |
 | clarification_round | Clarify | Assess, router | Replace | Bound repeated interactions |
+| plan_fallback | Plan | CLI | Replace | Identify deterministic planning |
+| selection_rounds, seen_call_ids | Select | Select, router | Replace | Bound selection and reject replay |
+| pending_calls | Select, execute, finish | Execute | Replace | Validated sequential queue |
+| tool_summaries | Execute | Select, router | Replace | Page history and paired call IDs without artifacts |
+| stop_reason | Select, execute, finish | Router, CLI | Replace | Explain partial runs and completion |
 | plan_approval | Approve | Router, search | Replace | Record edits and explicit consent |
 | search_plan | Plan, approve, broaden | Search, enrich | Replace | Current scope and thresholds |
 | search_attempts | Search coordinator | Broaden, enrich | Replace by attempt snapshot | Distinguish provider totals from sample yield |
 | search_retry_count | Broaden | Router | Replace | Limit extra requests |
-| raw_postings | Search coordinator | Filter, quality | Replace | Sanitized observations including real duplicates |
+| raw_postings | Execute | Filter, quality | Replace | Normalized postings keyed by exact ID before storage |
 | relevant_postings | Filter | Analyse, quality, verify | Replace | Unique sample keyed logically by posting ID |
 | batch_results | Batch workers | Skills, quality | Merge by batch ID | Collect independent extraction results |
 | demand_analysis | Demand | Evidence, draft | Replace | Retain counts and distributions |

@@ -25,7 +25,7 @@ def agent(monkeypatch):
     invoke = Mock(return_value=result())
     monkeypatch.setattr(gemini, "invoke", invoke)
     service = AgentService(Settings(_env_file=None, google_api_key="secret-marker",
-                                    max_clarification_rounds=2))
+                                    max_clarification_rounds=2), intake_only=True)
     return service, invoke
 
 

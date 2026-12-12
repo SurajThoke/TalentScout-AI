@@ -106,13 +106,13 @@ class Relevance(DomainModel):
 class JobPosting(DomainModel):
     posting_id: Text = Field(description="Stable internal ID across retries and pages")
     provider: Label
-    provider_job_id: Text
+    provider_job_id: Text | None = None
     title: Label
     company_name: Label | None = None
     location: Label | None = None
     country_code: Country | None = None
     description: Text | None = None
-    source_url: PublicURL
+    source_url: PublicURL | None = None
     published_at: AwareDatetime | None = None
     retrieved_at: AwareDatetime
     employment_type: Label | None = None

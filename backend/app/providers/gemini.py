@@ -31,7 +31,7 @@ def create_model(settings: Settings) -> ChatGoogleGenerativeAI:
         raise ProviderConfigurationError("Check Gemini model and client settings.") from None
 
 
-def invoke(model: Runnable, prompt: str) -> tuple[Any, dict | None]:
+def invoke(model: Runnable, prompt: str | list) -> tuple[Any, dict | None]:
     """Accept plain, tool-bound or include_raw structured runnables."""
     try:
         result = model.invoke(prompt)

@@ -38,10 +38,16 @@ class AgentState(TypedDict):
     status: RunStatus
     created_at: AwareDatetime
     original_input: str
-    hiring_request: s.HiringRequest | None
+    hiring_request: s.ResearchReadyRequest | s.HiringRequest | None
     clarification_assessment: s.ClarificationResult | None
     clarification_history: list[s.ClarificationExchange]
     clarification_round: int
+    plan_fallback: bool
+    selection_rounds: int
+    seen_call_ids: list[str]
+    pending_calls: list[dict]
+    tool_summaries: list[dict]
+    stop_reason: str | None
     plan_approval: s.SearchPlanApproval | None
     search_plan: s.SearchPlan | None
     search_attempts: list[s.SearchAttempt]
@@ -76,6 +82,12 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         clarification_assessment=None,
         clarification_history=[],
         clarification_round=0,
+        plan_fallback=False,
+        selection_rounds=0,
+        seen_call_ids=[],
+        pending_calls=[],
+        tool_summaries=[],
+        stop_reason=None,
         plan_approval=None,
         search_plan=None,
         search_attempts=[],

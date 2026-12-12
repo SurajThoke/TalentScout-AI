@@ -94,6 +94,7 @@ class RunStatus(StrEnum):
     CREATED = "created"
     RUNNING = "running"
     AWAITING_CLARIFICATION = "awaiting_clarification"
+    RETRIEVAL_COMPLETE = "retrieval_complete"
     READY_FOR_SEARCH = "ready_for_search"
     UNRESOLVED = "unresolved"
     AWAITING_PLAN_APPROVAL = "awaiting_plan_approval"
@@ -114,6 +115,17 @@ class SearchAttemptStatus(StrEnum):
 
 
 class ExecutionEventType(StrEnum):
+    PLANNING_STARTED = "planning_started"
+    APPROVAL_REQUESTED = "approval_requested"
+    PLAN_EDITED = "plan_edited"
+    PLAN_CANCELLED = "plan_cancelled"
+    TOOL_SELECTION_STARTED = "tool_selection_started"
+    TOOL_SELECTED = "tool_selected"
+    TOOL_REJECTED = "tool_rejected"
+    API_COMPLETED = "api_completed"
+    NORMALIZATION_COMPLETED = "normalization_completed"
+    BUDGET_EXHAUSTED = "budget_exhausted"
+    RETRIEVAL_COMPLETED = "retrieval_completed"
     RUN_STARTED = "run_started"
     NODE_STARTED = "node_started"
     NODE_COMPLETED = "node_completed"

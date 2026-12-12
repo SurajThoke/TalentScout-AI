@@ -8,27 +8,31 @@ from langgraph.types import Command, StateSnapshot
 
 from app import schemas as s
 from app.agent.graph import build_graph, exchange_for
+from app.agent.nodes.planning import decision
 from app.agent.state import AgentState, create_initial_state
 from app.config import Settings
-from app.schemas.common import ExecutionEventType, RunStatus, SeniorityLevel, WorkMode
+from app.schemas.common import (ExecutionEventType, RunStatus, SalarySource, SearchAttemptStatus,
+                                SeniorityLevel, WorkMode)
 
 
 def config(thread_id: str) -> dict:
-    return {"configurable": {"thread_id": thread_id}, "recursion_limit": 32}
+    return {"configurable": {"thread_id": thread_id}, "recursion_limit": 128}
 
 
 class AgentService:
     """Keep this service alive across start, inspection and resume."""
 
-    def __init__(self, settings: Settings | None = None):
-        types = (RunStatus, ExecutionEventType, SeniorityLevel, WorkMode,
+    def __init__(self, settings: Settings | None = None, *, intake_only=False):
+        self.settings = settings or Settings()
+        types = (RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
                  s.HiringRequest, s.ResearchReadyRequest, s.ClarificationResult,
+                 s.SearchPlan, s.SearchPlanApproval, s.SearchAttempt, s.JobPosting,
                  s.ClarificationExchange, s.AgentExecutionEvent, s.ProviderUsage)
         serializer = JsonPlusSerializer(allowed_msgpack_modules=[
             (cls.__module__, cls.__name__) for cls in types
         ])
         self.saver = InMemorySaver(serde=serializer)
-        self.graph = build_graph(settings or Settings(), self.saver)
+        self.graph = build_graph(self.settings, self.saver, intake_only=intake_only)
         self._locks: dict[str, Lock] = {}
 
     def start(self, request: str) -> AgentState:
@@ -54,7 +58,7 @@ class AgentService:
         interrupts = self.snapshot(thread).interrupts
         return interrupts[0].value if interrupts else None
 
-    def resume(self, thread: str, answers: list[dict]) -> AgentState:
+    def resume(self, thread: str, answers: list[dict] | dict) -> AgentState:
         lock = self._locks.get(thread)
         if lock is None:
             raise KeyError("Unknown thread")
@@ -62,10 +66,13 @@ class AgentService:
             raise RuntimeError("Run is busy")
         try:
             saved = self.snapshot(thread)
-            if not saved.interrupts or saved.values["status"] != RunStatus.AWAITING_CLARIFICATION:
-                raise RuntimeError("Run is not awaiting clarification")
-            exchange = exchange_for(saved.values, answers)
-            validated = [a.model_dump(mode="json") for a in exchange.answers]
+            if not saved.interrupts:
+                raise RuntimeError("Run is not awaiting clarification or approval")
+            if saved.values["status"] == RunStatus.AWAITING_PLAN_APPROVAL:
+                validated = decision(saved.values, answers, self.settings).model_dump(mode="json")
+            else:
+                exchange = exchange_for(saved.values, answers)
+                validated = [a.model_dump(mode="json") for a in exchange.answers]
             self.graph.invoke(Command(resume=validated), config(thread))
             return self.state(thread)
         finally:

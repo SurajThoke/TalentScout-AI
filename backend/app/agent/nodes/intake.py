@@ -81,8 +81,9 @@ def interpret(settings: Settings, data: dict, usage: dict, warnings: list) -> In
     message = prompt(data)
     for attempt in range(2):
         started = perf_counter()
+        tokens = None
         try:
-            result, _ = gemini.invoke(bound, message)
+            result, tokens = gemini.invoke(bound, message)
             return Interpretation.model_validate(result)
         except (ValidationError, ProviderResponseError):
             if attempt:
@@ -91,7 +92,9 @@ def interpret(settings: Settings, data: dict, usage: dict, warnings: list) -> In
             message += "\nCorrect the format. Include job_role, location, country_code and ambiguous."
         finally:
             usage[str(len(usage) + 1)] = ProviderUsage(
-                provider="gemini", api_requests=1, duration_seconds=perf_counter() - started
+                provider="gemini", model_name=settings.gemini_model, api_requests=1,
+                duration_seconds=perf_counter() - started,
+                **{k: (tokens or {}).get(k) for k in ("input_tokens", "output_tokens", "total_tokens")}
             )
     raise ProviderResponseError()
 

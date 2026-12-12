@@ -7,6 +7,8 @@ from .common import (
 
 
 class SearchPlan(DomainModel):
+    industry: Label | None = None
+    additional_constraints: Text | None = None
     primary_title: Label
     alternative_titles: list[Label] = Field(default_factory=list, max_length=10)
     location: Label
@@ -51,6 +53,8 @@ class SearchAttempt(DomainModel):
     broadening_reason: Text | None = None
     api_requests: Count
     returned_postings: Count
+    normalized_postings: Count = 0
+    outcome: Label | None = None
     newly_retained: Count
     duplicates: Count
     irrelevant: Count

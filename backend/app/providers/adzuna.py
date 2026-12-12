@@ -8,7 +8,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.config import Settings
 from app.providers.errors import (
@@ -49,6 +49,7 @@ def _delay(header: str | None, attempt: int) -> float:
 class AdzunaClient:
     def __init__(self, settings: Settings, *, transport: httpx.BaseTransport | None = None):
         self.settings = settings
+        self.request_count = 0
         self.client = httpx.Client(timeout=settings.request_timeout, transport=transport)
 
     def __enter__(self) -> "AdzunaClient":
@@ -85,6 +86,7 @@ class AdzunaClient:
         for attempt in range(cfg.http_max_retries + 1):
             retry_after = None
             try:
+                self.request_count += 1
                 response = self.client.get(url, params=params)
             except httpx.TimeoutException:
                 error = ProviderTimeoutError()
@@ -96,8 +98,13 @@ class AdzunaClient:
                 status = response.status_code
                 if response.is_success:
                     try:
-                        return SearchResult.model_validate_json(response.content)
-                    except ValidationError:
+                        data = response.json()
+                        if isinstance(data, dict) and isinstance(data.get("results"), list):
+                            rows = data["results"]
+                            if any(isinstance(r, dict) for r in rows):
+                                data["results"] = [r if isinstance(r, dict) else {} for r in rows]
+                        return SearchResult.model_validate(data)
+                    except ValueError:
                         raise ProviderResponseError() from None
                 if status in (401, 403):
                     raise ProviderAuthenticationError()
