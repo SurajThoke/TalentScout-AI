@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     salary_range_ratio: float = Field(3, gt=1, allow_inf_nan=False)
     salary_iqr_multiplier: float = Field(1.5, gt=0, allow_inf_nan=False)
     salary_iqr_min_sample: int = Field(8, ge=4)
+    reports_enabled: bool = False
+    report_llm: bool = True
+    report_call_budget: int = Field(2, ge=0, le=2)
+    report_context_bytes: int = Field(48000, ge=1)
     skills_enabled: bool = False
     enable_parallel_skill_extraction: bool = True
     skill_top_n: int = Field(20, ge=1, le=1000)

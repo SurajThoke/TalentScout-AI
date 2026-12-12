@@ -4,7 +4,13 @@ from pydantic import model_validator
 
 from .common import IDs, ConfidenceLevel, Count, DomainModel, HiringOutlook, Text
 from .evidence import ConfidenceAssessment
-from .market_brief import Outlook
+
+
+class Outlook(DomainModel):
+    level: HiringOutlook
+    reason: Text
+    confidence: ConfidenceLevel
+    limitations: list[Text]
 
 
 class QualifiedOutlook(Outlook):

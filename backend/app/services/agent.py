@@ -14,7 +14,7 @@ from app.agent.nodes.planning import decision
 from app.agent.state import AgentState, create_initial_state
 from app.config import Settings
 from app.schemas.common import (ConfidenceLevel, HiringOutlook, ExecutionEventType, RunStatus, SalarySource, SearchAttemptStatus,
-                                SeniorityLevel, WorkMode)
+                                SalaryPeriod, SeniorityLevel, WorkMode)
 
 
 def config(thread_id: str) -> dict:
@@ -28,6 +28,7 @@ class AgentService:
         self.settings = settings or Settings()
         types = (ConfidenceLevel, HiringOutlook, ConfidenceSummary, Limitation, QualifiedOutlook, s.ConfidenceAssessment,
                  RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
+                 SalaryPeriod, s.MarketBrief, s.VerificationResult,
                  s.BatchAnalysisResult, s.SkillAnalysis, s.NormalizedSalary, s.DemandAnalysis, s.CompensationAnalysis, s.EvidenceRecord,
                  prep.Observation, prep.Duplicate, prep.RelevanceAssessment, prep.Attempt,
                  prep.EvidenceDataset, prep.EvidenceSufficiencyResult, s.DataQualityReport,

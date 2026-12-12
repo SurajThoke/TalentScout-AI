@@ -11,7 +11,7 @@ from langchain_google_genai.chat_models import (
 
 from app.config import Settings
 from app.providers.errors import (
-    ProviderAuthenticationError, ProviderConfigurationError, ProviderRateLimitError,
+    ProviderError, ProviderAuthenticationError, ProviderConfigurationError, ProviderRateLimitError,
     ProviderResponseError, ProviderTimeoutError, ProviderUnavailableError,
 )
 
@@ -36,6 +36,8 @@ def invoke(model: Runnable, prompt: str | list) -> tuple[Any, dict | None]:
     """Accept plain, tool-bound or include_raw structured runnables."""
     try:
         result = model.invoke(prompt)
+    except ProviderError:
+        raise
     except (GoogleAuthenticationError, GooglePermissionDeniedError):
         raise ProviderAuthenticationError() from None
     except GoogleRateLimitError:

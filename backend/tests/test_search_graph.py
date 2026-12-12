@@ -181,8 +181,10 @@ def test_message_boundary(setup):
     assert "invalid_arguments" in rejected.content and len(requests) == 1
 
 
-def test_both_pauses_and_fallback_execution(setup):
-    svc, model, requests = setup([], [{"results": [None, ROW], "count": 2}], True)
+@pytest.mark.parametrize("reports", [False, True])
+def test_both_pauses_and_fallback_execution(setup, reports):
+    svc, model, requests = setup([], [{"results": [None, ROW], "count": 2}], True,
+                                 reports_enabled=reports, report_llm=False)
     model.invoke.side_effect = [
         dict(raw=None, parsed={**INTAKE, "job_role": "Developer"}),
         dict(raw=None, parsed={}), dict(raw=None, parsed={}), ai(call()),
@@ -197,6 +199,12 @@ def test_both_pauses_and_fallback_execution(setup):
     assert len(done["raw_postings"]) == 1 and len(requests) == 1
     assert done["search_attempts"][0].status == "partial"
     assert model.invoke.call_count == 4 and done["thread_id"] == thread
+    if reports:
+        brief = done["final_brief"]
+        assert brief.run_notes.clarification_history == done["clarification_history"]
+        assert brief.run_notes.approval.approved and brief.run_notes.search_attempts[0].status == "partial"
+        assert brief.skills is None and brief.recommendations.salary_band is None
+        assert "app_key=secret" not in done["report_exports"]["json"]
 
 
 def test_unsupported_market(setup):

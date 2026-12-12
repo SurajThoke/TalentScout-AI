@@ -1,0 +1,4099 @@
+{
+  "schema_version": "1.0",
+  "report_id": "052deeee-04f9-4172-a127-e5e0a72afa97",
+  "request": {
+    "original_request": "SYNTHETIC ONLY — Python Developer in Bangalore",
+    "job_role": "Python Developer",
+    "location": "Bangalore",
+    "country_code": "IN",
+    "seniority": null,
+    "work_mode": null,
+    "preferred_currency": "INR",
+    "industry": null,
+    "required_skills": [],
+    "additional_constraints": null
+  },
+  "demand": {
+    "last_7_days": 0,
+    "last_14_days": 0,
+    "last_30_days": 0,
+    "missing_date_count": 12,
+    "reference_time": "2026-12-12T18:24:22.853689Z",
+    "search_windows_days": [
+      30
+    ],
+    "known_employer_count": 12,
+    "older_than_30_days": 0,
+    "freshness_buckets": {
+      "0-7": 0,
+      "7-14": 0,
+      "14-21": 0,
+      "21-30": 0,
+      "over_30": 0,
+      "unknown": 12
+    },
+    "employers": [
+      {
+        "canonical": "fixture 0",
+        "display_name": "Fixture 0",
+        "aliases": [
+          "Fixture 0"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+        ]
+      },
+      {
+        "canonical": "fixture 1",
+        "display_name": "Fixture 1",
+        "aliases": [
+          "Fixture 1"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d"
+        ]
+      },
+      {
+        "canonical": "fixture 10",
+        "display_name": "Fixture 10",
+        "aliases": [
+          "Fixture 10"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117"
+        ]
+      },
+      {
+        "canonical": "fixture 11",
+        "display_name": "Fixture 11",
+        "aliases": [
+          "Fixture 11"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704"
+        ]
+      },
+      {
+        "canonical": "fixture 2",
+        "display_name": "Fixture 2",
+        "aliases": [
+          "Fixture 2"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda"
+        ]
+      },
+      {
+        "canonical": "fixture 3",
+        "display_name": "Fixture 3",
+        "aliases": [
+          "Fixture 3"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e"
+        ]
+      },
+      {
+        "canonical": "fixture 4",
+        "display_name": "Fixture 4",
+        "aliases": [
+          "Fixture 4"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae"
+        ]
+      },
+      {
+        "canonical": "fixture 5",
+        "display_name": "Fixture 5",
+        "aliases": [
+          "Fixture 5"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729"
+        ]
+      },
+      {
+        "canonical": "fixture 6",
+        "display_name": "Fixture 6",
+        "aliases": [
+          "Fixture 6"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7"
+        ]
+      },
+      {
+        "canonical": "fixture 7",
+        "display_name": "Fixture 7",
+        "aliases": [
+          "Fixture 7"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+        ]
+      },
+      {
+        "canonical": "fixture 8",
+        "display_name": "Fixture 8",
+        "aliases": [
+          "Fixture 8"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b"
+        ]
+      },
+      {
+        "canonical": "fixture 9",
+        "display_name": "Fixture 9",
+        "aliases": [
+          "Fixture 9"
+        ],
+        "category": "employer",
+        "count": 1,
+        "percentage": 8.333333333333334,
+        "supporting_posting_ids": [
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2"
+        ]
+      }
+    ],
+    "titles": [
+      {
+        "canonical": "python developer",
+        "display_name": "Python Developer",
+        "aliases": [
+          "Python Developer"
+        ],
+        "category": "primary",
+        "count": 12,
+        "percentage": 100.0,
+        "supporting_posting_ids": [
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+        ]
+      }
+    ],
+    "distributions": {
+      "location": {
+        "Bengaluru": 12
+      },
+      "employment_type": {
+        "unknown": 12
+      },
+      "work_mode": {
+        "unknown": 12
+      },
+      "seniority": {
+        "unknown": 12
+      }
+    },
+    "metric_support": {
+      "known_employer_count": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "location.Bengaluru": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "employment_type.unknown": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "work_mode.unknown": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "seniority.unknown": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "freshness.unknown": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "freshness.0-7": [],
+      "freshness.7-14": [],
+      "freshness.14-21": [],
+      "freshness.21-30": [],
+      "freshness.over_30": [],
+      "missing_employer_count": [],
+      "last_7_days": [],
+      "last_14_days": [],
+      "last_30_days": []
+    },
+    "limitations": [
+      "Collected advertisements only. No inference about hires, supply or growth."
+    ],
+    "total_relevant_unique": 12,
+    "unique_employers": 12,
+    "top_employers": {
+      "Fixture 0": 1,
+      "Fixture 1": 1,
+      "Fixture 10": 1,
+      "Fixture 11": 1,
+      "Fixture 2": 1
+    },
+    "title_distribution": {
+      "python developer": 12
+    },
+    "date_distribution": {},
+    "missing_employer_count": 0,
+    "supporting_posting_ids": [
+      "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+      "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+      "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+      "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+      "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+      "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+      "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+      "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+      "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+      "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+      "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+      "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+    ]
+  },
+  "compensation": {
+    "histogram": [
+      {
+        "lower": 700000.0,
+        "upper": 711000.0,
+        "upper_inclusive": false,
+        "count": 2,
+        "supporting_posting_ids": [
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+        ]
+      },
+      {
+        "lower": 711000.0,
+        "upper": 722000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda"
+        ]
+      },
+      {
+        "lower": 722000.0,
+        "upper": 733000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e"
+        ]
+      },
+      {
+        "lower": 733000.0,
+        "upper": 744000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae"
+        ]
+      },
+      {
+        "lower": 744000.0,
+        "upper": 755000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729"
+        ]
+      },
+      {
+        "lower": 755000.0,
+        "upper": 766000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7"
+        ]
+      },
+      {
+        "lower": 766000.0,
+        "upper": 777000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+        ]
+      },
+      {
+        "lower": 777000.0,
+        "upper": 788000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b"
+        ]
+      },
+      {
+        "lower": 788000.0,
+        "upper": 799000.0,
+        "upper_inclusive": false,
+        "count": 1,
+        "supporting_posting_ids": [
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2"
+        ]
+      },
+      {
+        "lower": 799000.0,
+        "upper": 810000.0,
+        "upper_inclusive": true,
+        "count": 2,
+        "supporting_posting_ids": [
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117"
+        ]
+      }
+    ],
+    "salary_available": 12,
+    "missing_salary": 0,
+    "unknown_source": 0,
+    "availability_percentage": 100.0,
+    "usable_percentage": 100.0,
+    "estimated_percentage": 0.0,
+    "middle_50": [
+      727500.0,
+      782500.0
+    ],
+    "estimates": {
+      "sample_count": 0,
+      "supporting_posting_ids": [],
+      "median": null,
+      "percentile_25": null,
+      "percentile_75": null,
+      "currency": null,
+      "period": null,
+      "limitation": "Provider predictions only. These are not employer offers."
+    },
+    "source_distribution": {
+      "employer-disclosed": 12,
+      "provider-estimated": 0,
+      "unknown": 0,
+      "missing": 0
+    },
+    "exclusion_counts": {},
+    "diagnostics": {},
+    "total_eligible": 12,
+    "employer_disclosed": 12,
+    "provider_estimated": 0,
+    "disclosure_percentage": 100.0,
+    "usable_normalized": 12,
+    "median": 755000.0,
+    "percentile_25": 727500.0,
+    "percentile_75": 782500.0,
+    "minimum": 700000.0,
+    "maximum": 810000.0,
+    "currency": "INR",
+    "period": "annual",
+    "excluded_records": [],
+    "supporting_posting_ids": [
+      "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+      "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+      "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+      "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+      "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+      "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+      "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+      "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+      "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+      "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+      "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+      "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+    ],
+    "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming.",
+    "limitations": [
+      "Disclosure may be selective. This sample may not represent the market."
+    ]
+  },
+  "skills": {
+    "total_relevant": 12,
+    "successful_ids": [
+      "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+      "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+      "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+      "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+      "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+      "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+      "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+      "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+      "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+      "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+      "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+      "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+    ],
+    "failed_ids": [],
+    "unprocessed_ids": [],
+    "ineligible_ids": [],
+    "extraction_coverage": 100.0,
+    "dataset_coverage": 100.0,
+    "category_counts": {
+      "devops": 8,
+      "language": 12
+    },
+    "technical": [
+      "JavaScript",
+      "Docker"
+    ],
+    "soft": [],
+    "duration_seconds": 0.019530296325683594,
+    "total_eligible": 12,
+    "successfully_analysed": 12,
+    "failed_extractions": 0,
+    "frequencies": [
+      {
+        "category": "language",
+        "classification_ids": {
+          "required": [
+            "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+            "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+            "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+            "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+            "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+            "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+            "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+            "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+            "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+            "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+            "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+            "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+          ],
+          "preferred": [],
+          "unspecified": []
+        },
+        "classification_counts": {
+          "required": 12,
+          "preferred": 0,
+          "unspecified": 0
+        },
+        "excerpts": {
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e": [
+            "JS required."
+          ],
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704": [
+            "JS required."
+          ],
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b": [
+            "JavaScript required."
+          ],
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2": [
+            "JS required."
+          ],
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729": [
+            "JS required."
+          ],
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117": [
+            "JavaScript required."
+          ],
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda": [
+            "JavaScript required."
+          ],
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae": [
+            "JavaScript required."
+          ],
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d": [
+            "JS required."
+          ],
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7": [
+            "JavaScript required."
+          ],
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749": [
+            "JS required."
+          ],
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f": [
+            "JavaScript required."
+          ]
+        },
+        "dataset_percentage": 100.0,
+        "canonical_name": "JavaScript",
+        "aliases": [
+          "JS",
+          "JavaScript"
+        ],
+        "supporting_count": 12,
+        "eligible_analysed": 12,
+        "percentage": 100.0,
+        "supporting_posting_ids": [
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+        ]
+      },
+      {
+        "category": "devops",
+        "classification_ids": {
+          "required": [],
+          "preferred": [
+            "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+            "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+            "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+            "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+            "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+            "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+            "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+            "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+          ],
+          "unspecified": []
+        },
+        "classification_counts": {
+          "required": 0,
+          "preferred": 8,
+          "unspecified": 0
+        },
+        "excerpts": {
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704": [
+            "Docker a plus."
+          ],
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b": [
+            "Docker a plus."
+          ],
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729": [
+            "Docker a plus."
+          ],
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117": [
+            "Docker a plus."
+          ],
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda": [
+            "Docker a plus."
+          ],
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae": [
+            "Docker a plus."
+          ],
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d": [
+            "Docker a plus."
+          ],
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749": [
+            "Docker a plus."
+          ]
+        },
+        "dataset_percentage": 66.66666666666667,
+        "canonical_name": "Docker",
+        "aliases": [
+          "Docker"
+        ],
+        "supporting_count": 8,
+        "eligible_analysed": 12,
+        "percentage": 66.66666666666667,
+        "supporting_posting_ids": [
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+        ]
+      }
+    ],
+    "required": [
+      {
+        "category": "language",
+        "classification_ids": {
+          "required": [
+            "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+            "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+            "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+            "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+            "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+            "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+            "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+            "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+            "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+            "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+            "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+            "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+          ],
+          "preferred": [],
+          "unspecified": []
+        },
+        "classification_counts": {
+          "required": 12,
+          "preferred": 0,
+          "unspecified": 0
+        },
+        "excerpts": {
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e": [
+            "JS required."
+          ],
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704": [
+            "JS required."
+          ],
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b": [
+            "JavaScript required."
+          ],
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2": [
+            "JS required."
+          ],
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729": [
+            "JS required."
+          ],
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117": [
+            "JavaScript required."
+          ],
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda": [
+            "JavaScript required."
+          ],
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae": [
+            "JavaScript required."
+          ],
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d": [
+            "JS required."
+          ],
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7": [
+            "JavaScript required."
+          ],
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749": [
+            "JS required."
+          ],
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f": [
+            "JavaScript required."
+          ]
+        },
+        "dataset_percentage": 100.0,
+        "canonical_name": "JavaScript",
+        "aliases": [
+          "JS",
+          "JavaScript"
+        ],
+        "supporting_count": 12,
+        "eligible_analysed": 12,
+        "percentage": 100.0,
+        "supporting_posting_ids": [
+          "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+        ]
+      }
+    ],
+    "preferred": [
+      {
+        "category": "devops",
+        "classification_ids": {
+          "required": [],
+          "preferred": [
+            "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+            "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+            "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+            "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+            "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+            "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+            "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+            "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+          ],
+          "unspecified": []
+        },
+        "classification_counts": {
+          "required": 0,
+          "preferred": 8,
+          "unspecified": 0
+        },
+        "excerpts": {
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704": [
+            "Docker a plus."
+          ],
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b": [
+            "Docker a plus."
+          ],
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729": [
+            "Docker a plus."
+          ],
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117": [
+            "Docker a plus."
+          ],
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda": [
+            "Docker a plus."
+          ],
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae": [
+            "Docker a plus."
+          ],
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d": [
+            "Docker a plus."
+          ],
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749": [
+            "Docker a plus."
+          ]
+        },
+        "dataset_percentage": 66.66666666666667,
+        "canonical_name": "Docker",
+        "aliases": [
+          "Docker"
+        ],
+        "supporting_count": 8,
+        "eligible_analysed": 12,
+        "percentage": 66.66666666666667,
+        "supporting_posting_ids": [
+          "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+        ]
+      }
+    ],
+    "limitations": [
+      "Only available descriptions analysed. Model interpretation can be wrong."
+    ]
+  },
+  "confidence": {
+    "demand.total_relevant_unique": {
+      "assessment_id": "confidence:demand.total_relevant_unique",
+      "metric_id": "demand.total_relevant_unique",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "missing": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in observed posting volume. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "demand.unique_employers": {
+      "assessment_id": "confidence:demand.unique_employers",
+      "metric_id": "demand.unique_employers",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 50%/80%"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "missing": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in distinct employers. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "demand.employer_rankings": {
+      "assessment_id": "confidence:demand.employer_rankings",
+      "metric_id": "demand.employer_rankings",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:1bf2f686708625ff83fa04692300df730357b232d1107837e122f0d668c5f9bf",
+        "metric:1071efdd4fc601084cce380783bc2670c5d17499bf9a3182c3815eb1ff66c398",
+        "metric:4692031ee5467852e922c429a342c919cd960fe91c430c86dce57791bdc5550d",
+        "metric:af51190c265fbc4684fb6c78aaf05c140de6851471feaa9d16763283bb66d3aa",
+        "metric:664dc1317fed8181086220613a6a0445135b11ee715fbfc9ef5aa2b8a96474c9",
+        "metric:0fdd5f8e0197b0d5bfc09d347ab9a1b3de7cca6aa5d21428d42a8937697f96b9",
+        "metric:de95f2b398c820b069d31920fa0e2c714e342d6a4c1f27485c8844e5173a5fb4",
+        "metric:9ff6208f7a3015754ee9be3e769df3cd7a3dd97e8399d50654f90167a6184efa",
+        "metric:53b9078db2e75d9e0f078cfbdd287b7d45c9e49f4b86804335574fc45bc35868",
+        "metric:ef6f3e3d6ca28a26880e338bdeff195f756e1302d0fc28e42fc096edfd254ea3",
+        "metric:d67fa1f38fe4fd424dc847d053c1c5d4e457cde0dd88be5eff42d08e70ccd9fc",
+        "metric:fe2df61cb966a4ea3504591014a6076a523596a7eae9f5e9a822bfee75d649fc",
+        "metric:a13fdc45b0c591efc556f06cab62eea885f1f155b77c40f246438c93e9d55a27",
+        "metric:24195166a0b39d86e332e8bf5d7172a9e70b31001a31958d260bfc1f9bda4578",
+        "metric:0fc03162de0e579cd2a826ba0f05dae64b58b00b5e91f954f031c25d6fbc4319",
+        "metric:8dc2ef92217efe04fda96c31427f14aa2c257a71eb6ae4f64cbc20cb4fada249",
+        "metric:2212b3359ac2c14707cee9d3a417f2992021827e2d5c35e1fb866bae498b65d4",
+        "metric:300121191709288c7a9d73d47a3afb373c1ef1152a0679c7654fe3aca7829d78",
+        "metric:86cd2de1fbac262f574760387f1e053b0120bf9be0e0dd04789c37a9b1c1d9e4",
+        "metric:bff39755b8e94f1278eab98ba0d62c81932968bf04cbe5f3c77da64a0f703ee7",
+        "metric:04202c49bc39cd4e3d79ea8bbf17b04ec312b4cc573476b5de209c9ef658790d",
+        "metric:a22af8ac3f203ab07e605d1e30fc7b7344f5c6e93c00fd91b1790f4e2591b25f",
+        "metric:c7018c5779f0ed18074e54263ba8f2fd52e44384acb5a38ba540ce4966b42ec1",
+        "metric:8f2fbc18eb6b13297465c008cf88d77ac3ca2d6e32e95c4a73108cfa0c152a14",
+        "metric:9307e937f38773789c26410f20c4804eb8089edcd8155b61b8b48c8bf990ce15"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 50%/80%"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "missing": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in employer rankings. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "demand.freshness": {
+      "assessment_id": "confidence:demand.freshness",
+      "metric_id": "demand.freshness",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:d64c93ff9b18beae2c2f950ea168cc7be23f838a08f57b89cdfe18c18e16d1f9",
+        "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+        "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+        "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+        "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19",
+        "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+        "metric:5dadae7f78e809bdf28a1bf4f211d03569ca2528555ea8857082daaa76b55e27",
+        "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+        "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+        "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 50%/80%"
+      ],
+      "downgrade_reasons": [
+        "0 supporting postings fall below 15.",
+        "Coverage of 0.0% falls below 50%.",
+        "No usable observations."
+      ],
+      "available": false,
+      "quality_counts": {
+        "missing": 12
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 0,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 0.0,
+      "justification": "Low confidence in publication dates. 0 of 12 postings support this measure. Finding unavailable.",
+      "limitations": [
+        "12 postings lack valid publication dates."
+      ]
+    },
+    "demand.titles": {
+      "assessment_id": "confidence:demand.titles",
+      "metric_id": "demand.titles",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+        "metric:28071233f3037b140777c800179043c6c9ccbeeeee1b3b0de4479a21f51d647a"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "missing": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in title distribution. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "demand.locations": {
+      "assessment_id": "confidence:demand.locations",
+      "metric_id": "demand.locations",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:4d09031788e81f422a79e1850c3139a40ac3e13aa57c1617c98a086c8d5a67c5"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 50%/80%"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "missing": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in location distribution. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "compensation.salary": {
+      "assessment_id": "confidence:compensation.salary",
+      "metric_id": "compensation.salary",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:134c01d68863b62a24c17055752ac1e87db989157dae88cbc99a4f1b819feb02",
+        "metric:cb1739f0f16a893d32ed5b5b8f8d04c1b35e795b85a7d24a01e53c5ac153a85e",
+        "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+        "metric:ad372645d65b01822dee992e4c31837c7d4ecabfff41ccc1e17edf579ca66c1e",
+        "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+        "metric:bf87b7da998d51617dfb4740bdbae0d09a0b474f1a511819ec2a64291cbe3abb",
+        "metric:bd09cdfda203e3cc808d9d7eafec385cc9c69b61ac8d309d17383073104d44ab"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 20%/50%"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "annualized": 0,
+        "flagged": 0,
+        "missing": 0,
+        "unknown_source": 0,
+        "excluded": 0,
+        "currency_exclusions": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in usable disclosed salaries. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "compensation.estimate": {
+      "assessment_id": "confidence:compensation.estimate",
+      "metric_id": "compensation.estimate",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:33eb560398ca35e5d78c551f53c3bf1d1ae472ccebf8a211d5d45ae0b9c8ad1d",
+        "metric:fb8f286c61139e6eff7494694efa3f04ec5ae569fc0bec74f9d7532b6d1a1b10",
+        "metric:0ff21ea90a363621229ef8832d86a451a1c615d573ea5ea915b7af7d23e2e072",
+        "metric:aa0ccd867a81459962efca8052d7de446fad1d1a13759e3cd747f5e21091388e"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 20%/50%"
+      ],
+      "downgrade_reasons": [
+        "0 supporting postings fall below 15.",
+        "Coverage of 0.0% falls below 20%.",
+        "No usable observations."
+      ],
+      "available": false,
+      "quality_counts": {
+        "annualized": 0,
+        "flagged": 0,
+        "missing": 0,
+        "unknown_source": 0,
+        "excluded": 0,
+        "currency_exclusions": 0
+      },
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 0,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 0.0,
+      "justification": "Low confidence in provider estimates. 0 of 12 postings support this measure. Finding unavailable.",
+      "limitations": []
+    },
+    "skills.dataset_coverage": {
+      "assessment_id": "confidence:skills.dataset_coverage",
+      "metric_id": "skills.dataset_coverage",
+      "base_level": "Low",
+      "evidence_ids": [
+        "metric:47530b920ea0f4d480acd31d714d9da918a702721a22eda8172f0e0e1a1e8d8f",
+        "metric:d90e158cb0740234528bc29c6d605d1b81bc9ac5b567164d55c11210220467bd"
+      ],
+      "rules": [
+        "Medium/High support thresholds 15/50",
+        "Medium/High coverage thresholds 50%/80%"
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15."
+      ],
+      "available": true,
+      "quality_counts": {
+        "eligible": 12,
+        "failed": 0,
+        "unprocessed": 0,
+        "ineligible": 0,
+        "truncated": 0,
+        "failed_attempts": 0
+      },
+      "eligible_extraction_coverage": 100.0,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in skill extraction. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "skills.mentioned.JavaScript": {
+      "assessment_id": "confidence:skills.mentioned.JavaScript",
+      "metric_id": "skills.mentioned.JavaScript",
+      "base_level": "Medium",
+      "evidence_ids": [
+        "metric:b6bf1810c4e4b5c2d24efc07b587a14d7edab056fb87182c40b36605b91d9528"
+      ],
+      "rules": [
+        "Medium/High support thresholds 5/15",
+        "Cannot exceed extraction confidence."
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15.",
+        "Limited by extraction confidence."
+      ],
+      "available": true,
+      "quality_counts": {},
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in mentioned skill JavaScript. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "skills.mentioned.Docker": {
+      "assessment_id": "confidence:skills.mentioned.Docker",
+      "metric_id": "skills.mentioned.Docker",
+      "base_level": "Medium",
+      "evidence_ids": [
+        "metric:f32db83f9926e183baffe38022379952dcb2eda26063a657029e070a10ccdb3c"
+      ],
+      "rules": [
+        "Medium/High support thresholds 5/15",
+        "Cannot exceed extraction confidence."
+      ],
+      "downgrade_reasons": [
+        "8 supporting postings fall below 15.",
+        "Limited by extraction confidence."
+      ],
+      "available": true,
+      "quality_counts": {},
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 8,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 66.66666666666667,
+      "justification": "Low confidence in mentioned skill Docker. 8 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "skills.required.JavaScript": {
+      "assessment_id": "confidence:skills.required.JavaScript",
+      "metric_id": "skills.required.JavaScript",
+      "base_level": "Medium",
+      "evidence_ids": [
+        "metric:9d474e18e21b50216961aa3f116201aa57b0be6389af13c401d9073a4e51dad4"
+      ],
+      "rules": [
+        "Medium/High support thresholds 5/15",
+        "Cannot exceed extraction confidence."
+      ],
+      "downgrade_reasons": [
+        "12 supporting postings fall below 15.",
+        "Limited by extraction confidence."
+      ],
+      "available": true,
+      "quality_counts": {},
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 12,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 100.0,
+      "justification": "Low confidence in required skill JavaScript. 12 of 12 postings support this measure.",
+      "limitations": []
+    },
+    "skills.preferred.Docker": {
+      "assessment_id": "confidence:skills.preferred.Docker",
+      "metric_id": "skills.preferred.Docker",
+      "base_level": "Medium",
+      "evidence_ids": [
+        "metric:dc8860afecc9f653a043f0d5a38440bba79ba690b657a945c5bb9790a678bc05"
+      ],
+      "rules": [
+        "Medium/High support thresholds 5/15",
+        "Cannot exceed extraction confidence."
+      ],
+      "downgrade_reasons": [
+        "8 supporting postings fall below 15.",
+        "Limited by extraction confidence."
+      ],
+      "available": true,
+      "quality_counts": {},
+      "eligible_extraction_coverage": null,
+      "validation_warnings": [],
+      "level": "Low",
+      "supporting_sample_size": 8,
+      "eligible_sample_size": 12,
+      "coverage_percentage": 66.66666666666667,
+      "justification": "Low confidence in preferred skill Docker. 8 of 12 postings support this measure.",
+      "limitations": []
+    }
+  },
+  "limitations": [
+    {
+      "limitation_id": "demand:3b6a983d1998c4d5",
+      "category": "demand",
+      "severity": "major",
+      "dimensions": [
+        "demand.freshness"
+      ],
+      "description": "12 postings lack valid publication dates.",
+      "counts": {
+        "support": 0,
+        "population": 12,
+        "missing": 12
+      },
+      "evidence_ids": [
+        "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+        "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+        "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+        "metric:5dadae7f78e809bdf28a1bf4f211d03569ca2528555ea8857082daaa76b55e27",
+        "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+        "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+        "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32",
+        "metric:d64c93ff9b18beae2c2f950ea168cc7be23f838a08f57b89cdfe18c18e16d1f9",
+        "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+        "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19"
+      ]
+    },
+    {
+      "limitation_id": "sample:be4b28083d12c5d2",
+      "category": "sample",
+      "severity": "major",
+      "dimensions": [
+        "compensation.estimate",
+        "compensation.salary",
+        "demand.employer_rankings",
+        "demand.freshness",
+        "demand.locations",
+        "demand.titles",
+        "demand.total_relevant_unique",
+        "demand.unique_employers",
+        "skills.dataset_coverage"
+      ],
+      "description": "Only 12 relevant postings were collected.",
+      "counts": {
+        "postings": 12
+      },
+      "evidence_ids": [
+        "metric:04202c49bc39cd4e3d79ea8bbf17b04ec312b4cc573476b5de209c9ef658790d",
+        "metric:0fc03162de0e579cd2a826ba0f05dae64b58b00b5e91f954f031c25d6fbc4319",
+        "metric:0fdd5f8e0197b0d5bfc09d347ab9a1b3de7cca6aa5d21428d42a8937697f96b9",
+        "metric:0ff21ea90a363621229ef8832d86a451a1c615d573ea5ea915b7af7d23e2e072",
+        "metric:1071efdd4fc601084cce380783bc2670c5d17499bf9a3182c3815eb1ff66c398",
+        "metric:134c01d68863b62a24c17055752ac1e87db989157dae88cbc99a4f1b819feb02",
+        "metric:1bf2f686708625ff83fa04692300df730357b232d1107837e122f0d668c5f9bf",
+        "metric:2212b3359ac2c14707cee9d3a417f2992021827e2d5c35e1fb866bae498b65d4",
+        "metric:24195166a0b39d86e332e8bf5d7172a9e70b31001a31958d260bfc1f9bda4578",
+        "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+        "metric:28071233f3037b140777c800179043c6c9ccbeeeee1b3b0de4479a21f51d647a",
+        "metric:300121191709288c7a9d73d47a3afb373c1ef1152a0679c7654fe3aca7829d78",
+        "metric:33eb560398ca35e5d78c551f53c3bf1d1ae472ccebf8a211d5d45ae0b9c8ad1d",
+        "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+        "metric:4692031ee5467852e922c429a342c919cd960fe91c430c86dce57791bdc5550d",
+        "metric:47530b920ea0f4d480acd31d714d9da918a702721a22eda8172f0e0e1a1e8d8f",
+        "metric:4d09031788e81f422a79e1850c3139a40ac3e13aa57c1617c98a086c8d5a67c5",
+        "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+        "metric:53b9078db2e75d9e0f078cfbdd287b7d45c9e49f4b86804335574fc45bc35868",
+        "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+        "metric:5dadae7f78e809bdf28a1bf4f211d03569ca2528555ea8857082daaa76b55e27",
+        "metric:664dc1317fed8181086220613a6a0445135b11ee715fbfc9ef5aa2b8a96474c9",
+        "metric:86cd2de1fbac262f574760387f1e053b0120bf9be0e0dd04789c37a9b1c1d9e4",
+        "metric:8dc2ef92217efe04fda96c31427f14aa2c257a71eb6ae4f64cbc20cb4fada249",
+        "metric:8f2fbc18eb6b13297465c008cf88d77ac3ca2d6e32e95c4a73108cfa0c152a14",
+        "metric:9307e937f38773789c26410f20c4804eb8089edcd8155b61b8b48c8bf990ce15",
+        "metric:9ff6208f7a3015754ee9be3e769df3cd7a3dd97e8399d50654f90167a6184efa",
+        "metric:a13fdc45b0c591efc556f06cab62eea885f1f155b77c40f246438c93e9d55a27",
+        "metric:a22af8ac3f203ab07e605d1e30fc7b7344f5c6e93c00fd91b1790f4e2591b25f",
+        "metric:aa0ccd867a81459962efca8052d7de446fad1d1a13759e3cd747f5e21091388e",
+        "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+        "metric:ad372645d65b01822dee992e4c31837c7d4ecabfff41ccc1e17edf579ca66c1e",
+        "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+        "metric:af51190c265fbc4684fb6c78aaf05c140de6851471feaa9d16763283bb66d3aa",
+        "metric:bd09cdfda203e3cc808d9d7eafec385cc9c69b61ac8d309d17383073104d44ab",
+        "metric:bf87b7da998d51617dfb4740bdbae0d09a0b474f1a511819ec2a64291cbe3abb",
+        "metric:bff39755b8e94f1278eab98ba0d62c81932968bf04cbe5f3c77da64a0f703ee7",
+        "metric:c7018c5779f0ed18074e54263ba8f2fd52e44384acb5a38ba540ce4966b42ec1",
+        "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32",
+        "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+        "metric:cb1739f0f16a893d32ed5b5b8f8d04c1b35e795b85a7d24a01e53c5ac153a85e",
+        "metric:d64c93ff9b18beae2c2f950ea168cc7be23f838a08f57b89cdfe18c18e16d1f9",
+        "metric:d67fa1f38fe4fd424dc847d053c1c5d4e457cde0dd88be5eff42d08e70ccd9fc",
+        "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+        "metric:d90e158cb0740234528bc29c6d605d1b81bc9ac5b567164d55c11210220467bd",
+        "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b",
+        "metric:de95f2b398c820b069d31920fa0e2c714e342d6a4c1f27485c8844e5173a5fb4",
+        "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+        "metric:ef6f3e3d6ca28a26880e338bdeff195f756e1302d0fc28e42fc096edfd254ea3",
+        "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19",
+        "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5",
+        "metric:fb8f286c61139e6eff7494694efa3f04ec5ae569fc0bec74f9d7532b6d1a1b10",
+        "metric:fe2df61cb966a4ea3504591014a6076a523596a7eae9f5e9a822bfee75d649fc"
+      ]
+    },
+    {
+      "limitation_id": "supply:e9b7bcd13e137acb",
+      "category": "supply",
+      "severity": "major",
+      "dimensions": [
+        "hiring_outlook"
+      ],
+      "description": "Candidate supply and a comparable hiring benchmark are unavailable.",
+      "counts": {
+        "postings": 12
+      },
+      "evidence_ids": []
+    },
+    {
+      "limitation_id": "provider:735b2a8208aaf25a",
+      "category": "provider",
+      "severity": "note",
+      "dimensions": [
+        "compensation.estimate",
+        "compensation.salary",
+        "demand.employer_rankings",
+        "demand.freshness",
+        "demand.locations",
+        "demand.titles",
+        "demand.total_relevant_unique",
+        "demand.unique_employers",
+        "skills.dataset_coverage"
+      ],
+      "description": "Collected advertisements cannot establish market-wide demand or candidate skills.",
+      "counts": {
+        "postings": 12
+      },
+      "evidence_ids": [
+        "metric:04202c49bc39cd4e3d79ea8bbf17b04ec312b4cc573476b5de209c9ef658790d",
+        "metric:0fc03162de0e579cd2a826ba0f05dae64b58b00b5e91f954f031c25d6fbc4319",
+        "metric:0fdd5f8e0197b0d5bfc09d347ab9a1b3de7cca6aa5d21428d42a8937697f96b9",
+        "metric:0ff21ea90a363621229ef8832d86a451a1c615d573ea5ea915b7af7d23e2e072",
+        "metric:1071efdd4fc601084cce380783bc2670c5d17499bf9a3182c3815eb1ff66c398",
+        "metric:134c01d68863b62a24c17055752ac1e87db989157dae88cbc99a4f1b819feb02",
+        "metric:1bf2f686708625ff83fa04692300df730357b232d1107837e122f0d668c5f9bf",
+        "metric:2212b3359ac2c14707cee9d3a417f2992021827e2d5c35e1fb866bae498b65d4",
+        "metric:24195166a0b39d86e332e8bf5d7172a9e70b31001a31958d260bfc1f9bda4578",
+        "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+        "metric:28071233f3037b140777c800179043c6c9ccbeeeee1b3b0de4479a21f51d647a",
+        "metric:300121191709288c7a9d73d47a3afb373c1ef1152a0679c7654fe3aca7829d78",
+        "metric:33eb560398ca35e5d78c551f53c3bf1d1ae472ccebf8a211d5d45ae0b9c8ad1d",
+        "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+        "metric:4692031ee5467852e922c429a342c919cd960fe91c430c86dce57791bdc5550d",
+        "metric:47530b920ea0f4d480acd31d714d9da918a702721a22eda8172f0e0e1a1e8d8f",
+        "metric:4d09031788e81f422a79e1850c3139a40ac3e13aa57c1617c98a086c8d5a67c5",
+        "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+        "metric:53b9078db2e75d9e0f078cfbdd287b7d45c9e49f4b86804335574fc45bc35868",
+        "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+        "metric:5dadae7f78e809bdf28a1bf4f211d03569ca2528555ea8857082daaa76b55e27",
+        "metric:664dc1317fed8181086220613a6a0445135b11ee715fbfc9ef5aa2b8a96474c9",
+        "metric:86cd2de1fbac262f574760387f1e053b0120bf9be0e0dd04789c37a9b1c1d9e4",
+        "metric:8dc2ef92217efe04fda96c31427f14aa2c257a71eb6ae4f64cbc20cb4fada249",
+        "metric:8f2fbc18eb6b13297465c008cf88d77ac3ca2d6e32e95c4a73108cfa0c152a14",
+        "metric:9307e937f38773789c26410f20c4804eb8089edcd8155b61b8b48c8bf990ce15",
+        "metric:9ff6208f7a3015754ee9be3e769df3cd7a3dd97e8399d50654f90167a6184efa",
+        "metric:a13fdc45b0c591efc556f06cab62eea885f1f155b77c40f246438c93e9d55a27",
+        "metric:a22af8ac3f203ab07e605d1e30fc7b7344f5c6e93c00fd91b1790f4e2591b25f",
+        "metric:aa0ccd867a81459962efca8052d7de446fad1d1a13759e3cd747f5e21091388e",
+        "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+        "metric:ad372645d65b01822dee992e4c31837c7d4ecabfff41ccc1e17edf579ca66c1e",
+        "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+        "metric:af51190c265fbc4684fb6c78aaf05c140de6851471feaa9d16763283bb66d3aa",
+        "metric:bd09cdfda203e3cc808d9d7eafec385cc9c69b61ac8d309d17383073104d44ab",
+        "metric:bf87b7da998d51617dfb4740bdbae0d09a0b474f1a511819ec2a64291cbe3abb",
+        "metric:bff39755b8e94f1278eab98ba0d62c81932968bf04cbe5f3c77da64a0f703ee7",
+        "metric:c7018c5779f0ed18074e54263ba8f2fd52e44384acb5a38ba540ce4966b42ec1",
+        "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32",
+        "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+        "metric:cb1739f0f16a893d32ed5b5b8f8d04c1b35e795b85a7d24a01e53c5ac153a85e",
+        "metric:d64c93ff9b18beae2c2f950ea168cc7be23f838a08f57b89cdfe18c18e16d1f9",
+        "metric:d67fa1f38fe4fd424dc847d053c1c5d4e457cde0dd88be5eff42d08e70ccd9fc",
+        "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+        "metric:d90e158cb0740234528bc29c6d605d1b81bc9ac5b567164d55c11210220467bd",
+        "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b",
+        "metric:de95f2b398c820b069d31920fa0e2c714e342d6a4c1f27485c8844e5173a5fb4",
+        "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+        "metric:ef6f3e3d6ca28a26880e338bdeff195f756e1302d0fc28e42fc096edfd254ea3",
+        "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19",
+        "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5",
+        "metric:fb8f286c61139e6eff7494694efa3f04ec5ae569fc0bec74f9d7532b6d1a1b10",
+        "metric:fe2df61cb966a4ea3504591014a6076a523596a7eae9f5e9a822bfee75d649fc"
+      ]
+    }
+  ],
+  "generation": {
+    "method": "Deterministic fallback",
+    "fallback_reason": "Report synthesis disabled",
+    "context_bytes": 8952,
+    "calls": 0,
+    "corrections": 0,
+    "errors": [],
+    "usage": [],
+    "verification": "pending"
+  },
+  "summary": "For Python Developer in Bangalore, IN, the sample contains 12 unique relevant postings. The disclosed annual median is INR 755,000 across 12 usable postings. Hiring difficulty remains unknown without comparable candidate data.",
+  "insights": {
+    "demand": [
+      {
+        "insight_id": "insight.demand.total_relevant_unique",
+        "title": "Observed demand",
+        "metric_ids": [
+          "demand.total_relevant_unique"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "12 unique relevant postings in the sample. This count does not measure the whole market.",
+        "evidence_ids": [
+          "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.demand.unique_employers",
+        "title": "Employer reach",
+        "metric_ids": [
+          "demand.unique_employers"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "12 identifiable employers. 0 postings lack a known employer.",
+        "evidence_ids": [
+          "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.demand.freshness",
+        "title": "Posting freshness",
+        "metric_ids": [
+          "demand.freshness"
+        ],
+        "limitations": [
+          "12 postings lack valid publication dates.",
+          "0 supporting postings fall below 15.",
+          "Coverage of 0.0% falls below 50%.",
+          "No usable observations."
+        ],
+        "text": "No valid dates. Posting freshness cannot be assessed.",
+        "evidence_ids": [
+          "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+          "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+          "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+          "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19",
+          "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+          "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+          "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+          "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32"
+        ],
+        "confidence": "Low",
+        "supporting_count": 0
+      },
+      {
+        "insight_id": "insight.demand.employer_rankings",
+        "title": "Leading advertisers",
+        "metric_ids": [
+          "demand.employer_rankings"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "Fixture 0 (1), Fixture 1 (1), Fixture 10 (1), Fixture 11 (1), Fixture 2 (1)",
+        "evidence_ids": [
+          "metric:1bf2f686708625ff83fa04692300df730357b232d1107837e122f0d668c5f9bf",
+          "metric:1071efdd4fc601084cce380783bc2670c5d17499bf9a3182c3815eb1ff66c398",
+          "metric:4692031ee5467852e922c429a342c919cd960fe91c430c86dce57791bdc5550d",
+          "metric:af51190c265fbc4684fb6c78aaf05c140de6851471feaa9d16763283bb66d3aa",
+          "metric:664dc1317fed8181086220613a6a0445135b11ee715fbfc9ef5aa2b8a96474c9",
+          "metric:0fdd5f8e0197b0d5bfc09d347ab9a1b3de7cca6aa5d21428d42a8937697f96b9",
+          "metric:de95f2b398c820b069d31920fa0e2c714e342d6a4c1f27485c8844e5173a5fb4",
+          "metric:9ff6208f7a3015754ee9be3e769df3cd7a3dd97e8399d50654f90167a6184efa",
+          "metric:53b9078db2e75d9e0f078cfbdd287b7d45c9e49f4b86804335574fc45bc35868",
+          "metric:ef6f3e3d6ca28a26880e338bdeff195f756e1302d0fc28e42fc096edfd254ea3",
+          "metric:d67fa1f38fe4fd424dc847d053c1c5d4e457cde0dd88be5eff42d08e70ccd9fc",
+          "metric:fe2df61cb966a4ea3504591014a6076a523596a7eae9f5e9a822bfee75d649fc",
+          "metric:a13fdc45b0c591efc556f06cab62eea885f1f155b77c40f246438c93e9d55a27",
+          "metric:24195166a0b39d86e332e8bf5d7172a9e70b31001a31958d260bfc1f9bda4578",
+          "metric:0fc03162de0e579cd2a826ba0f05dae64b58b00b5e91f954f031c25d6fbc4319",
+          "metric:8dc2ef92217efe04fda96c31427f14aa2c257a71eb6ae4f64cbc20cb4fada249",
+          "metric:2212b3359ac2c14707cee9d3a417f2992021827e2d5c35e1fb866bae498b65d4",
+          "metric:300121191709288c7a9d73d47a3afb373c1ef1152a0679c7654fe3aca7829d78",
+          "metric:86cd2de1fbac262f574760387f1e053b0120bf9be0e0dd04789c37a9b1c1d9e4",
+          "metric:bff39755b8e94f1278eab98ba0d62c81932968bf04cbe5f3c77da64a0f703ee7",
+          "metric:04202c49bc39cd4e3d79ea8bbf17b04ec312b4cc573476b5de209c9ef658790d",
+          "metric:a22af8ac3f203ab07e605d1e30fc7b7344f5c6e93c00fd91b1790f4e2591b25f",
+          "metric:c7018c5779f0ed18074e54263ba8f2fd52e44384acb5a38ba540ce4966b42ec1",
+          "metric:8f2fbc18eb6b13297465c008cf88d77ac3ca2d6e32e95c4a73108cfa0c152a14",
+          "metric:9307e937f38773789c26410f20c4804eb8089edcd8155b61b8b48c8bf990ce15"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.demand.titles",
+        "title": "Observed job titles",
+        "metric_ids": [
+          "demand.titles"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "Python Developer (12)",
+        "evidence_ids": [
+          "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+          "metric:28071233f3037b140777c800179043c6c9ccbeeeee1b3b0de4479a21f51d647a"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      }
+    ],
+    "compensation": [
+      {
+        "insight_id": "insight.compensation.salary",
+        "title": "Employer disclosures",
+        "metric_ids": [
+          "compensation.salary"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15.",
+          "Disclosure may be selective. This sample may not represent the market."
+        ],
+        "text": "Annual midpoint median INR 755,000 from 12 usable disclosures. Middle 50%: 727,500 to 782,500.",
+        "evidence_ids": [
+          "metric:134c01d68863b62a24c17055752ac1e87db989157dae88cbc99a4f1b819feb02",
+          "metric:cb1739f0f16a893d32ed5b5b8f8d04c1b35e795b85a7d24a01e53c5ac153a85e",
+          "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+          "metric:ad372645d65b01822dee992e4c31837c7d4ecabfff41ccc1e17edf579ca66c1e",
+          "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+          "metric:bf87b7da998d51617dfb4740bdbae0d09a0b474f1a511819ec2a64291cbe3abb",
+          "metric:bd09cdfda203e3cc808d9d7eafec385cc9c69b61ac8d309d17383073104d44ab"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.salary.disclosure_percentage",
+        "title": "Disclosure coverage",
+        "metric_ids": [
+          "salary.disclosure_percentage"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "12 of 12 postings provide employer disclosures.",
+        "evidence_ids": [
+          "metric:9cd0bc1ed8157e81d9a07e684c200b4177cc9e9fc5418eb3a9458a27e642f36c"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      }
+    ],
+    "skills": [
+      {
+        "insight_id": "insight.skills.dataset_coverage",
+        "title": "Extraction coverage",
+        "metric_ids": [
+          "skills.dataset_coverage"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "12 of 12 relevant postings analysed. Missing analyses cannot establish absence.",
+        "evidence_ids": [
+          "metric:47530b920ea0f4d480acd31d714d9da918a702721a22eda8172f0e0e1a1e8d8f",
+          "metric:d90e158cb0740234528bc29c6d605d1b81bc9ac5b567164d55c11210220467bd"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.skills.mentioned.JavaScript",
+        "title": "JavaScript",
+        "metric_ids": [
+          "skills.mentioned.JavaScript"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15.",
+          "Limited by extraction confidence."
+        ],
+        "text": "12 of 12 successfully analysed postings. Preferred mentions are optional.",
+        "evidence_ids": [
+          "metric:b6bf1810c4e4b5c2d24efc07b587a14d7edab056fb87182c40b36605b91d9528"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12
+      },
+      {
+        "insight_id": "insight.skills.mentioned.Docker",
+        "title": "Docker",
+        "metric_ids": [
+          "skills.mentioned.Docker"
+        ],
+        "limitations": [
+          "8 supporting postings fall below 15.",
+          "Limited by extraction confidence."
+        ],
+        "text": "8 of 12 successfully analysed postings. Preferred mentions are optional.",
+        "evidence_ids": [
+          "metric:f32db83f9926e183baffe38022379952dcb2eda26063a657029e070a10ccdb3c"
+        ],
+        "confidence": "Low",
+        "supporting_count": 8
+      }
+    ]
+  },
+  "recommendations": {
+    "items": [
+      {
+        "insight_id": "recommendation.job_title",
+        "title": "Job title",
+        "metric_ids": [
+          "demand.title.python developer.count"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "Use the requested wording to align with observed advertisements.",
+        "evidence_ids": [
+          "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12,
+        "recommendation_id": "recommendation.job_title",
+        "category": "job_title",
+        "status": "available",
+        "value": "Python Developer"
+      },
+      {
+        "insight_id": "recommendation.salary_benchmark",
+        "title": "Salary benchmark",
+        "metric_ids": [
+          "compensation.salary"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15.",
+          "Disclosure may be selective. This sample may not represent the market."
+        ],
+        "text": "Use the disclosed middle 50% as an indicative starting point. Check seniority and benefits.",
+        "evidence_ids": [
+          "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+          "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12,
+        "recommendation_id": "recommendation.salary_benchmark",
+        "category": "salary_benchmark",
+        "status": "available",
+        "value": {
+          "minimum": 727500.0,
+          "maximum": 782500.0,
+          "currency": "INR",
+          "period": "annual",
+          "evidence_ids": [
+            "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+            "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129"
+          ]
+        }
+      },
+      {
+        "insight_id": "recommendation.priority_skills",
+        "title": "Priority skills",
+        "metric_ids": [
+          "skills.mentioned.JavaScript",
+          "skills.mentioned.Docker"
+        ],
+        "limitations": [
+          "12 supporting postings fall below 15."
+        ],
+        "text": "Discuss these observed skills with the hiring manager. Keep preferences optional. Overly restrictive requirements may narrow the candidate pool.",
+        "evidence_ids": [
+          "metric:b6bf1810c4e4b5c2d24efc07b587a14d7edab056fb87182c40b36605b91d9528",
+          "metric:f32db83f9926e183baffe38022379952dcb2eda26063a657029e070a10ccdb3c"
+        ],
+        "confidence": "Low",
+        "supporting_count": 12,
+        "recommendation_id": "recommendation.priority_skills",
+        "category": "priority_skills",
+        "status": "available",
+        "value": [
+          "JavaScript",
+          "Docker"
+        ]
+      }
+    ],
+    "recommended_title": "Python Developer",
+    "salary_band": {
+      "minimum": 727500.0,
+      "maximum": 782500.0,
+      "currency": "INR",
+      "period": "annual",
+      "evidence_ids": [
+        "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+        "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129"
+      ]
+    },
+    "priority_skills": [
+      "JavaScript",
+      "Docker"
+    ],
+    "justification": "Use the requested wording to align with observed advertisements. Use the disclosed middle 50% as an indicative starting point. Check seniority and benefits. Discuss these observed skills with the hiring manager. Keep preferences optional. Overly restrictive requirements may narrow the candidate pool.",
+    "evidence_ids": [
+      "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+      "metric:b6bf1810c4e4b5c2d24efc07b587a14d7edab056fb87182c40b36605b91d9528",
+      "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+      "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+      "metric:f32db83f9926e183baffe38022379952dcb2eda26063a657029e070a10ccdb3c"
+    ]
+  },
+  "hiring_outlook": {
+    "level": "Competitive",
+    "reason": "12 observed postings describe employer demand only. Without comparable candidate supply, hiring difficulty is unknown.",
+    "confidence": "Low",
+    "limitations": [
+      "Advertisements cannot establish actual hiring difficulty or predict outcomes."
+    ],
+    "policy_version": "9.1",
+    "evidence_ids": [
+      "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b",
+      "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5"
+    ],
+    "observed_indicators": {
+      "total_relevant_unique": 12,
+      "unique_employers": 12
+    },
+    "missing_indicators": [
+      "Available qualified candidates",
+      "Applicants per posting"
+    ],
+    "rules": [
+      "Use the neutral fallback without matched supply and a comparable benchmark."
+    ],
+    "provisional": true
+  },
+  "run_notes": {
+    "approval": null,
+    "retries": 0,
+    "quality": {
+      "last_7_days": 0,
+      "last_14_days": 0,
+      "last_30_days": 0,
+      "missing_date_count": 12,
+      "raw_received": 12,
+      "normalized": 12,
+      "over_capacity": 0,
+      "rejected_raw": 0,
+      "exact_duplicates": 0,
+      "near_duplicates": 0,
+      "borderline": 0,
+      "insufficient_information": 0,
+      "missing_source_url_count": 12,
+      "unknown_salary_source": 0,
+      "salary_available": 12,
+      "duplicate_rate": 0.0,
+      "acceptance_rate": 100.0,
+      "description_coverage": 100.0,
+      "source_url_coverage": 0.0,
+      "employer_coverage": 100.0,
+      "date_coverage": 0.0,
+      "salary_availability": 100.0,
+      "total_collected": 12,
+      "unique_postings": 12,
+      "relevant_postings": 12,
+      "duplicates": 0,
+      "irrelevant": 0,
+      "missing_description_count": 0,
+      "missing_employer_count": 0,
+      "employer_disclosed": 12,
+      "provider_estimated": 0,
+      "skill_eligible": 12,
+      "skill_successful": 12,
+      "skill_extraction_coverage": 100.0,
+      "warnings": [
+        "Missing source_url on 12 retained postings.",
+        "Missing published_at on 12 retained postings."
+      ]
+    },
+    "reference_time": "2026-12-12T18:24:22.853689Z",
+    "stop_reason": "Collection target reached.",
+    "original_request": "SYNTHETIC ONLY — Python Developer in Bangalore",
+    "clarification_history": [],
+    "search_plan": {
+      "industry": null,
+      "required_skills": [],
+      "additional_constraints": null,
+      "primary_title": "Python Developer",
+      "alternative_titles": [],
+      "location": "Bangalore",
+      "country_code": "IN",
+      "seniority": null,
+      "work_mode": null,
+      "max_age_days": 30,
+      "target_postings": 12,
+      "min_relevant_postings": 12,
+      "preferred_currency": "INR",
+      "strategy": "Search exact role."
+    },
+    "search_attempts": [
+      {
+        "attempt_number": 1,
+        "parameters": [
+          {
+            "keyword": "Python Developer",
+            "location": "Bangalore",
+            "country_code": "IN",
+            "page": 1,
+            "results_per_page": 12,
+            "max_age_days": 30
+          }
+        ],
+        "broadening_reason": null,
+        "api_requests": 1,
+        "returned_postings": 12,
+        "normalized_postings": 12,
+        "outcome": "success",
+        "newly_retained": 12,
+        "duplicates": 0,
+        "irrelevant": 0,
+        "provider_result_count": 12,
+        "status": "completed",
+        "duration_seconds": 0.570921399994404,
+        "warnings": []
+      }
+    ],
+    "relevant_postings_analysed": 12,
+    "assumptions": [
+      "Defaulted currency to INR for IN.",
+      "Configured defaults: 12 collected, 12 relevant desired, last 30 days."
+    ],
+    "warnings": [
+      "Missing source_url on 12 retained postings.",
+      "Missing published_at on 12 retained postings.",
+      "Disclosure may be selective. This sample may not represent the market.",
+      "Only available descriptions analysed. Model interpretation can be wrong."
+    ],
+    "limitations": [
+      "12 postings lack valid publication dates.",
+      "Only 12 relevant postings were collected.",
+      "Candidate supply and a comparable hiring benchmark are unavailable.",
+      "Collected advertisements cannot establish market-wide demand or candidate skills.",
+      "The provisional Competitive label does not establish that this market is competitive."
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "metric:f9d56a9955449128d4fdea04c0ae422cd6eac373d098cad1aa3dc664735e71a5",
+      "metric_id": "demand.total_relevant_unique",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count canonical IDs. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Collected advertisements only. No inference about hires, supply or growth.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:5e8da03139e57523d28d4632c3523422750db99f2d5767e57cd99cf2ad109516",
+      "metric_id": "demand.older_than_30_days",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication more than 30 days before the UTC reference. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:d64c93ff9b18beae2c2f950ea168cc7be23f838a08f57b89cdfe18c18e16d1f9",
+      "metric_id": "demand.missing_date_count",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Missing, invalid or future publication. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:db701b5dfbb1cd490cc715714c498c918d77b4ccd79cf82aa1e32f42e5371b2b",
+      "metric_id": "demand.unique_employers",
+      "computed_value": 12,
+      "unit": "employers",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Distinct normalized names among identified employers. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:c1d0124d95d9273c27de82bc1eccac0b2c26a5036eb4b8a707ac799493f814ef",
+      "metric_id": "demand.employment_type.unknown",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:e7f50ca8e466edaf3cb756fc1f9df862c25cb14a3c27e30e87dce0b653e1bcf0",
+      "metric_id": "demand.freshness.0-7",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:52369b572982ff03f1fb62bf24268b1753b383364bffdd2f13758ad2a6254b96",
+      "metric_id": "demand.freshness.14-21",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:57474a2873da259d6ea1c2b2f8087f107d1bcc4b416fe91a4d068235b7a16327",
+      "metric_id": "demand.freshness.21-30",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:f1ed3a23f0cba561cb9ac33ec008515bd53f7221de6b53a4bc962a047fe52b19",
+      "metric_id": "demand.freshness.7-14",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:af117aff7cd470002391ccef954fd50404a15616dbcb36f760c784d81113d1bd",
+      "metric_id": "demand.freshness.over_30",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:5dadae7f78e809bdf28a1bf4f211d03569ca2528555ea8857082daaa76b55e27",
+      "metric_id": "demand.freshness.unknown",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:1bf2f686708625ff83fa04692300df730357b232d1107837e122f0d668c5f9bf",
+      "metric_id": "demand.known_employer_count",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:ab81130456a78cec0d5cfdbeea31b6af5ff40a60ecce5937e7bd639cb66f9f5b",
+      "metric_id": "demand.last_14_days",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:4190d340bf13ed387f0873201afbc61afe2afc5493b6fad5afa66593a39fded7",
+      "metric_id": "demand.last_30_days",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:c9316bda515d63eaa39650f63634b43b387b6671479a38e1da164adc010bba32",
+      "metric_id": "demand.last_7_days",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Publication in UTC relative to 2026-12-12T18:24:22.853689+00:00, inclusive upper bounds. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:4d09031788e81f422a79e1850c3139a40ac3e13aa57c1617c98a086c8d5a67c5",
+      "metric_id": "demand.location.Bengaluru",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:1f066bdb9aeca665ce9cc6858c720cccfd539bbdc60a87d163f34a2489537c01",
+      "metric_id": "demand.missing_employer_count",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:838aeed58491d28cf3a3f99b0a78de6420c4bcd364eabf17b4c0d873d5262310",
+      "metric_id": "demand.seniority.unknown",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:08b0ade44676b275de4e7f000cb9052af687a86b1a98854f4435dc7ff5116a8f",
+      "metric_id": "demand.work_mode.unknown",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count records in observed category. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:1071efdd4fc601084cce380783bc2670c5d17499bf9a3182c3815eb1ff66c398",
+      "metric_id": "demand.employer.fixture 0.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:4692031ee5467852e922c429a342c919cd960fe91c430c86dce57791bdc5550d",
+      "metric_id": "demand.employer.fixture 0.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:af51190c265fbc4684fb6c78aaf05c140de6851471feaa9d16763283bb66d3aa",
+      "metric_id": "demand.employer.fixture 1.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:664dc1317fed8181086220613a6a0445135b11ee715fbfc9ef5aa2b8a96474c9",
+      "metric_id": "demand.employer.fixture 1.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:0fdd5f8e0197b0d5bfc09d347ab9a1b3de7cca6aa5d21428d42a8937697f96b9",
+      "metric_id": "demand.employer.fixture 10.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:de95f2b398c820b069d31920fa0e2c714e342d6a4c1f27485c8844e5173a5fb4",
+      "metric_id": "demand.employer.fixture 10.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:9ff6208f7a3015754ee9be3e769df3cd7a3dd97e8399d50654f90167a6184efa",
+      "metric_id": "demand.employer.fixture 11.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:53b9078db2e75d9e0f078cfbdd287b7d45c9e49f4b86804335574fc45bc35868",
+      "metric_id": "demand.employer.fixture 11.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:ef6f3e3d6ca28a26880e338bdeff195f756e1302d0fc28e42fc096edfd254ea3",
+      "metric_id": "demand.employer.fixture 2.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:d67fa1f38fe4fd424dc847d053c1c5d4e457cde0dd88be5eff42d08e70ccd9fc",
+      "metric_id": "demand.employer.fixture 2.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:fe2df61cb966a4ea3504591014a6076a523596a7eae9f5e9a822bfee75d649fc",
+      "metric_id": "demand.employer.fixture 3.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:a13fdc45b0c591efc556f06cab62eea885f1f155b77c40f246438c93e9d55a27",
+      "metric_id": "demand.employer.fixture 3.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:24195166a0b39d86e332e8bf5d7172a9e70b31001a31958d260bfc1f9bda4578",
+      "metric_id": "demand.employer.fixture 4.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:0fc03162de0e579cd2a826ba0f05dae64b58b00b5e91f954f031c25d6fbc4319",
+      "metric_id": "demand.employer.fixture 4.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:8dc2ef92217efe04fda96c31427f14aa2c257a71eb6ae4f64cbc20cb4fada249",
+      "metric_id": "demand.employer.fixture 5.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:2212b3359ac2c14707cee9d3a417f2992021827e2d5c35e1fb866bae498b65d4",
+      "metric_id": "demand.employer.fixture 5.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:300121191709288c7a9d73d47a3afb373c1ef1152a0679c7654fe3aca7829d78",
+      "metric_id": "demand.employer.fixture 6.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:86cd2de1fbac262f574760387f1e053b0120bf9be0e0dd04789c37a9b1c1d9e4",
+      "metric_id": "demand.employer.fixture 6.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:bff39755b8e94f1278eab98ba0d62c81932968bf04cbe5f3c77da64a0f703ee7",
+      "metric_id": "demand.employer.fixture 7.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:04202c49bc39cd4e3d79ea8bbf17b04ec312b4cc573476b5de209c9ef658790d",
+      "metric_id": "demand.employer.fixture 7.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:a22af8ac3f203ab07e605d1e30fc7b7344f5c6e93c00fd91b1790f4e2591b25f",
+      "metric_id": "demand.employer.fixture 8.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:c7018c5779f0ed18074e54263ba8f2fd52e44384acb5a38ba540ce4966b42ec1",
+      "metric_id": "demand.employer.fixture 8.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:8f2fbc18eb6b13297465c008cf88d77ac3ca2d6e32e95c4a73108cfa0c152a14",
+      "metric_id": "demand.employer.fixture 9.count",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:9307e937f38773789c26410f20c4804eb8089edcd8155b61b8b48c8bf990ce15",
+      "metric_id": "demand.employer.fixture 9.percentage",
+      "computed_value": 8.333333333333334,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:d83d2ff12f4e1bf76e66e164863f92b755a2c82f961857afe0875e83bf3255f5",
+      "metric_id": "demand.title.python developer.count",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count by canonical group. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:28071233f3037b140777c800179043c6c9ccbeeeee1b3b0de4479a21f51d647a",
+      "metric_id": "demand.title.python developer.percentage",
+      "computed_value": 100.0,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Group count divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:1b66913daa834868cf57c8010f226af650b95bac4cb273b821d45360dcf71ced",
+      "metric_id": "salary.salary_available",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count by recorded salary origin. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:69c0b52663c7133bc52ea719f620d38fdaf71210e7d68f65243ee49d0e482e95",
+      "metric_id": "salary.availability_percentage",
+      "computed_value": 100.0,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "salary_available divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:aa1d2e9dfbdbdf7147fe0f458843a27d8b290726e1dc81cdb6c1b6bf13a06989",
+      "metric_id": "salary.employer_disclosed",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Count by recorded salary origin. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:9cd0bc1ed8157e81d9a07e684c200b4177cc9e9fc5418eb3a9458a27e642f36c",
+      "metric_id": "salary.disclosure_percentage",
+      "computed_value": 100.0,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "employer_disclosed divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:74422925f6d742f713da912c13907e4630e652f0a2e41176bae77aa31b3d3ecf",
+      "metric_id": "salary.provider_estimated",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Count by recorded salary origin. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:a790ced1945b6fdab0ac8b44e0aa22fd54a92f0d35ae95bc42fa01e878acc168",
+      "metric_id": "salary.estimated_percentage",
+      "computed_value": 0.0,
+      "unit": "%",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "provider_estimated divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:7efe8348137c8431b40ab116354979b8e3b56de064310ed32ed179698440549f",
+      "metric_id": "salary.unknown_source",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Count by recorded salary origin. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:d57ce38a6f257640bb046d6e4eba76b1dc89589d8e000ef2f62fa05fce1ae690",
+      "metric_id": "salary.missing_salary",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "Count by recorded salary origin. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:134c01d68863b62a24c17055752ac1e87db989157dae88cbc99a4f1b819feb02",
+      "metric_id": "salary.usable_percentage",
+      "computed_value": 100.0,
+      "unit": "%",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Usable disclosed records divided by population times 100. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:75046be80ec2f29bc5d3267610d120d97279ca214635d70bf1c0e81705447746",
+      "metric_id": "salary.histogram.0",
+      "computed_value": 2,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 2,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [700000.0, 711000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "2 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:38fb11658fdc467ebf80d98534a713521958ece1e3f82343b9207ddd03737dec",
+      "metric_id": "salary.histogram.1",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [711000.0, 722000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:bde64375b63d8a7a2b34eb9534c19680c727b7e6eaf8907875339e484269384f",
+      "metric_id": "salary.histogram.2",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [722000.0, 733000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:cf02fad9e24ed6cae94dadd8fb87dee21e63f4fa9d7924e21497109d6945057f",
+      "metric_id": "salary.histogram.3",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [733000.0, 744000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:5316d5aec32c745f64477913c8a2081a9249601e33372adbaf0260798a57a7f8",
+      "metric_id": "salary.histogram.4",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [744000.0, 755000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:5f8ebef70da1b0b6e12461069faea7d26378decdbd4e5886226322e1b1272a73",
+      "metric_id": "salary.histogram.5",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [755000.0, 766000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:42d10413c4eb67d13c107c3b6a500b11c585a933eee02676569e48648564f646",
+      "metric_id": "salary.histogram.6",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [766000.0, 777000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:83c4327c0d2fb495f81ba0cdfe3aff905037c728a36a49af4ce28df861af8d4b",
+      "metric_id": "salary.histogram.7",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [777000.0, 788000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:1d06258c0681c3f0cad9a625bae8369449f5b813f029d75c414f74c510e32966",
+      "metric_id": "salary.histogram.8",
+      "computed_value": 1,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2"
+      ],
+      "supporting_count": 1,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [788000.0, 799000.0) INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "1 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:9aa04ea098174fc50df6f22c96860223c459ac4b24bce8e0701a03ea5ca053ff",
+      "metric_id": "salary.histogram.9",
+      "computed_value": 2,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117"
+      ],
+      "supporting_count": 2,
+      "eligible_count": 12,
+      "methodology": "Disclosed annual midpoints in [799000.0, 810000.0] INR. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "2 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:cb1739f0f16a893d32ed5b5b8f8d04c1b35e795b85a7d24a01e53c5ac153a85e",
+      "metric_id": "compensation.salary.usable_normalized",
+      "computed_value": 12,
+      "unit": "postings",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:2695ff9d01c9e47550ca491879abf7254353cf2455aea9897c040b2144b30979",
+      "metric_id": "compensation.salary.percentile_25",
+      "computed_value": 727500.0,
+      "unit": "INR/annual",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Disclosure may be selective. This sample may not represent the market.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:ad372645d65b01822dee992e4c31837c7d4ecabfff41ccc1e17edf579ca66c1e",
+      "metric_id": "compensation.salary.median",
+      "computed_value": 755000.0,
+      "unit": "INR/annual",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Disclosure may be selective. This sample may not represent the market.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:cb007e14226e56b4bddf0ea77611435462b03d99c98f2e208599e3bfae207129",
+      "metric_id": "compensation.salary.percentile_75",
+      "computed_value": 782500.0,
+      "unit": "INR/annual",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Disclosure may be selective. This sample may not represent the market.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:bf87b7da998d51617dfb4740bdbae0d09a0b474f1a511819ec2a64291cbe3abb",
+      "metric_id": "compensation.salary.minimum",
+      "computed_value": 700000.0,
+      "unit": "INR/annual",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Disclosure may be selective. This sample may not represent the market.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:bd09cdfda203e3cc808d9d7eafec385cc9c69b61ac8d309d17383073104d44ab",
+      "metric_id": "compensation.salary.maximum",
+      "computed_value": 810000.0,
+      "unit": "INR/annual",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible disclosed posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Disclosure may be selective. This sample may not represent the market.",
+        "12 supporting postings lack a public source link."
+      ]
+    },
+    {
+      "evidence_id": "metric:33eb560398ca35e5d78c551f53c3bf1d1ae472ccebf8a211d5d45ae0b9c8ad1d",
+      "metric_id": "compensation.estimate.sample_count",
+      "computed_value": 0,
+      "unit": "postings",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible estimated posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "metric:fb8f286c61139e6eff7494694efa3f04ec5ae569fc0bec74f9d7532b6d1a1b10",
+      "metric_id": "compensation.estimate.percentile_25",
+      "computed_value": null,
+      "unit": "N/A",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible estimated posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Provider predictions only. These are not employer offers."
+      ]
+    },
+    {
+      "evidence_id": "metric:0ff21ea90a363621229ef8832d86a451a1c615d573ea5ea915b7af7d23e2e072",
+      "metric_id": "compensation.estimate.median",
+      "computed_value": null,
+      "unit": "N/A",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible estimated posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Provider predictions only. These are not employer offers."
+      ]
+    },
+    {
+      "evidence_id": "metric:aa0ccd867a81459962efca8052d7de446fad1d1a13759e3cd747f5e21091388e",
+      "metric_id": "compensation.estimate.percentile_75",
+      "computed_value": null,
+      "unit": "N/A",
+      "supporting_posting_ids": [],
+      "supporting_count": 0,
+      "eligible_count": 12,
+      "methodology": "One annual midpoint per compatible estimated posting. Linear interpolation at (n - 1) times the quantile. No FX or trimming. Population: all relevant unique postings.",
+      "references": [],
+      "limitations": [
+        "Provider predictions only. These are not employer offers."
+      ]
+    },
+    {
+      "evidence_id": "metric:47530b920ea0f4d480acd31d714d9da918a702721a22eda8172f0e0e1a1e8d8f",
+      "metric_id": "skills.coverage",
+      "computed_value": 100.0,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Validated results including empty lists divided by eligible descriptions.",
+      "references": [
+        {
+          "posting_id": "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:d90e158cb0740234528bc29c6d605d1b81bc9ac5b567164d55c11210220467bd",
+      "metric_id": "skills.dataset_coverage",
+      "computed_value": 100.0,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Validated results divided by all relevant postings.",
+      "references": [
+        {
+          "posting_id": "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": null,
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:b6bf1810c4e4b5c2d24efc07b587a14d7edab056fb87182c40b36605b91d9528",
+      "metric_id": "skills.mentioned.JavaScript",
+      "computed_value": 100.0,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Distinct mentioned postings divided by successful extractions. Required precedes preferred.",
+      "references": [
+        {
+          "posting_id": "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:f32db83f9926e183baffe38022379952dcb2eda26063a657029e070a10ccdb3c",
+      "metric_id": "skills.mentioned.Docker",
+      "computed_value": 66.66666666666667,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 8,
+      "eligible_count": 12,
+      "methodology": "Distinct mentioned postings divided by successful extractions. Required precedes preferred.",
+      "references": [
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:9d474e18e21b50216961aa3f116201aa57b0be6389af13c401d9073a4e51dad4",
+      "metric_id": "skills.required.JavaScript",
+      "computed_value": 100.0,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Distinct required postings divided by successful extractions. Required precedes preferred.",
+      "references": [
+        {
+          "posting_id": "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:dc8860afecc9f653a043f0d5a38440bba79ba690b657a945c5bb9790a678bc05",
+      "metric_id": "skills.preferred.Docker",
+      "computed_value": 66.66666666666667,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 8,
+      "eligible_count": 12,
+      "methodology": "Distinct preferred postings divided by successful extractions. Required precedes preferred.",
+      "references": [
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:e025b0664e9a1431dd75a40ab1827806085f37bc96ec15861c9aa8f78832ed35",
+      "metric_id": "skills.category.devops",
+      "computed_value": 66.66666666666667,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749"
+      ],
+      "supporting_count": 8,
+      "eligible_count": 12,
+      "methodology": "Postings mentioning any skill in this category divided by successful extractions.",
+      "references": [
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "Docker a plus.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    },
+    {
+      "evidence_id": "metric:0d5546f93bb4692843a26eddca7db3265afa5c7a71d40430a808521d03c82b72",
+      "metric_id": "skills.category.language",
+      "computed_value": 100.0,
+      "unit": "percent",
+      "supporting_posting_ids": [
+        "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+        "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+        "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+        "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+        "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+        "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+        "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+        "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+        "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+        "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+        "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+        "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f"
+      ],
+      "supporting_count": 12,
+      "eligible_count": 12,
+      "methodology": "Postings mentioning any skill in this category divided by successful extractions.",
+      "references": [
+        {
+          "posting_id": "adzuna:0607c9a55c6efe427ef30d779e8f9854ae5a6fb90ecf96610be164a081fc864e",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:07cff3ce47be9c49547b3627a6e2c6827e1183c0a641f47f79f0134c69799704",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:2e77782a20a10317282766850cb510d475f1bad940a18c32019020f247bbb37b",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:761caceaebd8f3f5f4adcc7f5e8646d8adf8cbdca4fe70863e0846d8a1ca64e2",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:77640c25bf7789d43e9d8d0cae07822158107859747d9f40d01bfbff6ec82729",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:7ef5c76d347a38c35914d3494a35a5aa7d625d768851cc0475b3d4bd935b2117",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:a3a14aaeb8f1e06853ce16ea38595a075563bb9b52f1cf2683b029f3d6300dda",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:af07ab0429d4d31ea59818febc9dd53a1cd6c9f0286038f39e54a4eb0336baae",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:b824aa9f0adf7e5566e10d86dff0cb8babe4f754ac92f43a4ba1b53f888fb24d",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:bc1127f0e018a97e1d621b9da211a9dfd309f4966fc2c1fbee06ebd1c5e1a3c7",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:cbf7819ddb9b767284c9a6a21461e9d551bbf2f1c1ad1579c9d8e7c44a40f749",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JS required.",
+          "field_reference": "description"
+        },
+        {
+          "posting_id": "adzuna:e358f4ddd79a34ce8913c74b5bf0f6827961d3ce73cfbd553df99368f7e3308f",
+          "provider": "adzuna",
+          "source_url": null,
+          "excerpt": "JavaScript required.",
+          "field_reference": "description"
+        }
+      ],
+      "limitations": [
+        "Only available descriptions analysed. Model interpretation can be wrong."
+      ]
+    }
+  ]
+}

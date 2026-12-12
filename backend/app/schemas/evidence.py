@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, Field, model_validator
+from pydantic import JsonValue, AfterValidator, Field, model_validator
 
 from .common import IDs, ConfidenceLevel, Count, DomainModel, Percentage, Text, check_sample, vacancy_url
 
@@ -61,7 +61,67 @@ class ConfidenceAssessment(DomainModel):
         return self
 
 
+Severity = Literal["critical", "warning", "informational"]
+
+
+class VerificationClaim(DomainModel):
+    claim_id: Text
+    category: Text
+    section: Text
+    metric_id: Text
+    reported: JsonValue
+    unit: Text | None = None
+    evidence_ids: list[Text] = Field(default_factory=list)
+    posting_ids: list[Text] = Field(default_factory=list)
+    confidence: ConfidenceLevel | None = None
+
+
+class VerificationCheck(DomainModel):
+    check_id: Text
+    claim_id: Text
+    rule: Text
+    reported: JsonValue
+    expected: JsonValue
+    status: Literal["passed", "failed", "not_automatically_verifiable", "not_applicable"]
+    severity: Severity
+    explanation: Text
+    evidence_ids: list[Text]
+
+
+class VerificationIssue(DomainModel):
+    issue_id: Text
+    posting_id: Text | None = None
+    claim_id: Text
+    category: Text
+    severity: Severity
+    description: Text
+    strategy: Text
+    blocks_publication: bool
+
+
+class Correction(DomainModel):
+    strategy: Literal["rebuild", "fallback"]
+    affected_ids: IDs
+    corrected_ids: IDs = Field(default_factory=list)
+
+
 class VerificationResult(DomainModel):
+    policy_version: Text = "11.1"
+    claims: list[VerificationClaim] = Field(default_factory=list)
+    checks: list[VerificationCheck] = Field(default_factory=list)
+    issues: list[VerificationIssue] = Field(default_factory=list)
+    history: list[Correction] = Field(default_factory=list)
+    inspected: Count = 0
+    passed: Count = 0
+    failed: Count = 0
+    unverified: Count = 0
+    not_applicable: Count = 0
+    critical_count: Count = 0
+    warning_count: Count = 0
+    duration_seconds: float = Field(default=0, ge=0)
+    publication_eligible: bool = False
+    limitations: list[Text] = Field(default_factory=list)
+    digest: str = ""
     status: Literal["pending", "verified", "failed"]
     verified_claim_ids: IDs
     invalid_claim_ids: IDs
@@ -70,6 +130,24 @@ class VerificationResult(DomainModel):
 
     @model_validator(mode="after")
     def consistent_status(self):
+        if self.claims:
+            ids = {c.claim_id for c in self.claims}
+            checks = {c.claim_id: c.status for c in self.checks}
+            if (len(ids) != len(self.claims) or ids != checks.keys() or self.inspected != len(ids)
+                    or len(checks) != len(self.checks)
+                    or self.passed != len(self.verified_claim_ids) or self.failed != len(self.invalid_claim_ids)
+                    or self.critical_count != sum(i.severity == "critical" for i in self.issues)
+                    or self.warning_count != sum(i.severity == "warning" for i in self.issues)
+                    or {k for k, v in checks.items() if v == "passed"} != set(self.verified_claim_ids)
+                    or {k for k, v in checks.items() if v == "failed"} != set(self.invalid_claim_ids)):
+                raise ValueError("Audit totals do not reconcile")
+        if self.publication_eligible and (
+            self.status != "verified" or self.failed or self.critical_count or not self.digest
+            or any(i.blocks_publication for i in self.issues)
+            or not self.passed or self.inspected != len(self.claims)
+            or self.inspected != self.passed + self.failed + self.unverified + self.not_applicable
+        ):
+            raise ValueError("Invalid publication decision")
         if set(self.verified_claim_ids).intersection(self.invalid_claim_ids):
             raise ValueError("Conflicting claim statuses")
         if self.status == "verified" and (self.invalid_claim_ids or self.validation_errors):

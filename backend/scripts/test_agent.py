@@ -15,6 +15,7 @@ from app.agent.nodes.retrieval import budget
 from app.config import Settings
 from app.schemas.common import RunStatus
 from app.services.agent import AgentService
+from app.services.report_export import save
 
 
 def display_number(value, suffix=""):
@@ -192,6 +193,7 @@ def synthetic_run(n=250, respond=synthetic_response, **options):
     import httpx
     from langchain_core.messages import AIMessage
 
+    demo_pay = options.pop("demo_pay", False)
     size = min(50, n)
     cfg = Settings(_env_file=None, adzuna_app_id="demo", adzuna_app_key="demo", skills_enabled=True,
                    require_plan_approval=False, results_per_page=size, target_postings=n,
@@ -213,15 +215,29 @@ def synthetic_run(n=250, respond=synthetic_response, **options):
     def send(client, request, **kwargs):
         offset = next(pages)
         rows = [dict(id=str(i), title=role, location={"display_name": "Bengaluru"},
+                     **(dict(salary_min=600000+i*10000, salary_max=800000+i*10000,
+                             salary_is_predicted="0") if demo_pay else {}),
                      company={"display_name": f"Fixture {i}"},
                      description=("JS" if i % 2 else "JavaScript") + " required."
                      + (" Docker a plus." if i % 3 else ""))
                 for i in range(offset, min(offset+size, n))]
         return httpx.Response(200, json={"results": rows, "count": n}, request=request)
 
+    from app.services.normalization import normalize
+    from app.schemas import SalaryRecord
+
+    def fixture_normalize(rows, country):
+        records, warnings = normalize(rows, country)
+        if demo_pay:
+            for job in records:
+                job.salary = SalaryRecord(minimum=job.salary.minimum, maximum=job.salary.maximum,
+                                          source="employer-disclosed", currency="INR", period="annual")
+        return records, warnings
+
     with patch("app.providers.gemini.create_model", side_effect=lambda cfg, **kw: worker if kw else model), \
+            patch("app.tools.jobs_search.normalize", fixture_normalize), \
             patch.object(httpx.Client, "send", send):
-        return AgentService(cfg).start("Python Developer in Bangalore")
+        return AgentService(cfg).start(("SYNTHETIC ONLY — " if demo_pay else "") + "Python Developer in Bangalore")
 
 
 def show_confidence(state):
@@ -250,8 +266,55 @@ def show_confidence(state):
         print(" -", issue.description)
 
 
+def show_verification(result):
+    print(f"Verification {result.status} | policy {result.policy_version} | {result.duration_seconds:.6f}s")
+    print(f"Inspected {result.inspected} | passed {result.passed} | failed {result.failed} | "
+          f"not automatically verifiable {result.unverified} | unavailable {result.not_applicable}")
+    print(f"Critical {result.critical_count} | warnings {result.warning_count} | "
+          f"corrections {result.correction_attempt_count} | publication eligible {result.publication_eligible}")
+    for change in result.history:
+        print(change.strategy, "corrected", change.corrected_ids)
+    for issue in result.issues:
+        print(issue.severity, issue.claim_id, issue.description)
+
+
+def verification_demo(adversarial):
+    from unittest.mock import patch
+    from app.services.report_generation import assemble
+
+    print("SYNTHETIC ONLY | mocked providers | no live calls")
+    corrupt = adversarial
+
+    def generate(state, cfg):
+        nonlocal corrupt
+        brief = assemble(state, cfg)
+        if corrupt:
+            corrupt = False
+            brief.demand.total_relevant_unique += 100
+            brief.compensation.median *= 2
+            brief.summary = "There is a talent shortage. Hiring will take two weeks."
+            brief.recommendations.priority_skills.append("InventedSkill")
+            brief.evidence[0].evidence_id = "invented"
+        return brief
+
+    with patch("socket.socket.connect", side_effect=AssertionError("Offline demo")), patch(
+            "app.services.report_generation.assemble", side_effect=generate):
+        state = synthetic_run(12, reports_enabled=True, report_llm=False, demo_pay=True)
+    if adversarial:
+        print("Corrupted candidate")
+        show_verification(state["initial_verification"])
+        print("After deterministic correction and reverification")
+    show_verification(state["verification_result"])
+    return int(not state["publication_eligible"] or (adversarial and not state["initial_verification"].failed))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verification-demo", action="store_true", help="Offline synthetic audit")
+    parser.add_argument("--adversarial-demo", action="store_true", help="Offline corrupted synthetic audit")
+    parser.add_argument("--report-demo", action="store_true", help="Offline synthetic brief and exports")
+    parser.add_argument("--deterministic", action="store_true", help="Disable Gemini report synthesis")
+    parser.add_argument("--export-dir", type=Path, help="Save JSON and Markdown")
     parser.add_argument("--confidence-demo", action="store_true", help="Offline synthetic confidence run")
     parser.add_argument("--skills", action="store_true", help="Enable Gemini skill extraction")
     parser.add_argument("--skills-demo", action="store_true", help="250 synthetic postings, mocked providers")
@@ -261,6 +324,18 @@ def main() -> int:
     parser.add_argument("--analytics-demo", action="store_true", help="Local synthetic 300-posting benchmark")
     parser.add_argument("request", nargs="*")
     options = parser.parse_args()
+    if options.verification_demo or options.adversarial_demo:
+        return verification_demo(options.adversarial_demo)
+    if options.report_demo:
+        print("SYNTHETIC ONLY | mocked providers | no live calls")
+        state = synthetic_run(12, reports_enabled=True, report_llm=False, demo_pay=True)
+        show_verification(state["verification_result"])
+        if not state["publication_eligible"]:
+            return 1
+        print(state["report_exports"]["md"])
+        for path in save(state["final_brief"], (options.export_dir or Path("reports")) / "synthetic"):
+            print(path)
+        return 0
     if options.confidence_demo:
         print("SYNTHETIC ONLY | mocked providers | no live calls")
         state = synthetic_run(60)
@@ -271,6 +346,9 @@ def main() -> int:
     if options.offline_demo:
         return offline_demo()
     cfg = Settings()
+    cfg.reports_enabled = True
+    if options.deterministic or options.smoke or options.skills_smoke:
+        cfg.report_llm = False
     if options.skills_demo:
         print("SYNTHETIC ONLY | mocked Gemini and Adzuna | no live calls")
         start = perf_counter()
@@ -364,7 +442,17 @@ def main() -> int:
     show_skills(state)
     ready = state["status"] in (RunStatus.RETRIEVAL_COMPLETE, RunStatus.CANCELLED)
     show_confidence(state)
-    print(f"Active time  {elapsed:.2f}s   Gemini calls  {len(state['provider_usage'])}")
+    if state.get("verification_result"):
+        show_verification(state["verification_result"])
+        if not state["publication_eligible"]:
+            return 1
+    if state["final_brief"]:
+        print(state["report_exports"]["md"])
+        if options.export_dir:
+            for path in save(state["final_brief"], options.export_dir):
+                print(path)
+    calls = len(state["provider_usage"])
+    print(f"Active time  {elapsed:.2f}s   Gemini calls  {calls}")
     print(state["stop_reason"] or state["status"])
     if options.skills_smoke and not (state["skill_analysis"] and state["skill_analysis"].successfully_analysed):
         return 1

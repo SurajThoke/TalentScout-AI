@@ -2,7 +2,8 @@
 
 from .analysis import BatchAnalysisResult, CompensationAnalysis, DataQualityReport, DemandAnalysis, SkillAnalysis
 from .clarification import ClarificationExchange, ClarificationResult, InterruptPayload
-from .evidence import ConfidenceAssessment, EvidenceRecord, VerificationResult
+from .evidence import (ConfidenceAssessment, EvidenceRecord, VerificationResult,
+                       VerificationClaim, VerificationCheck, VerificationIssue)
 from .execution import AgentExecutionEvent, ProviderUsage
 from .hiring_request import HiringRequest, ResearchReadyRequest
 from .job_posting import JobPosting, NormalizedSalary, SalaryRecord
@@ -15,4 +16,5 @@ __all__ = [
     "DemandAnalysis", "EvidenceRecord", "HiringRequest", "InterruptPayload", "JobPosting",
     "MarketBrief", "NormalizedSalary", "ProviderUsage", "ResearchReadyRequest", "SalaryRecord",
     "SearchAttempt", "SearchPlan", "SearchPlanApproval", "SkillAnalysis", "VerificationResult",
+    "VerificationClaim", "VerificationCheck", "VerificationIssue",
 ]

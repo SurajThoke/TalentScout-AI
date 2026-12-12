@@ -83,7 +83,12 @@ class AgentState(TypedDict):
     confidence_warnings: list[str]
     hiring_outlook: QualifiedOutlook | None
     confidence_summary: ConfidenceSummary | None
+    report: dict
+    report_exports: dict
     final_brief: s.MarketBrief | None
+    candidate_brief: s.MarketBrief | None
+    initial_verification: s.VerificationResult | None
+    publication_eligible: bool
     assumptions: list[str]
     warnings: Annotated[list[str], merge_warnings]
     errors: list[str]
@@ -129,7 +134,9 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         confidence_assessments={},
         confidence_policy_version=None, confidence_limitations=[], confidence_warnings=[],
         hiring_outlook=None, confidence_summary=None,
+        report={}, report_exports={},
         final_brief=None,
+        candidate_brief=None, initial_verification=None, publication_eligible=False,
         assumptions=[],
         warnings=[],
         errors=[],

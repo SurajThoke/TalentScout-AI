@@ -13,7 +13,22 @@ pending due to quota availability.
 [Phase 9](docs/confidence_and_hiring_outlook.md) assesses evidence strength per
 metric and records a provisional hiring outlook locally. It runs with or without
 skill extraction. Demand data alone leaves actual hiring difficulty unknown.
-Final market brief generation remains planned.
+[Phase 10](docs/report_generation.md) produces an evidence-backed customer brief,
+with structured Gemini synthesis and a deterministic fallback.
+[Phase 11](docs/evidence_verification.md) audits each candidate locally before
+publication. Failed candidates get one correction and one fallback at most.
+The CLI exposes unverified interpretations separately. Run offline from the repository root.
+
+~~~powershell
+Set-Location backend
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe scripts\test_agent.py --report-demo
+Set-Location ..
+~~~
+
+The demo writes UTF-8 JSON and Markdown to `backend/reports/synthetic`.
+For an interactive run add `--export-dir reports/real` to the research CLI.
+`--deterministic` disables only report synthesis. Earlier live stages still need credentials.
 
 Run the offline confidence demo from the repository root with mocked providers.
 
@@ -150,6 +165,13 @@ edit thresholds and approve, or c to cancel. Leave edits blank to keep values.
 Use the same CLI process throughout. Checkpoints live in memory.
 
 ## Verification
+
+Run the synthetic audit and corruption demonstrations from backend with no keys.
+
+~~~powershell
+.\.venv\Scripts\python.exe scripts\test_agent.py --verification-demo
+.\.venv\Scripts\python.exe scripts\test_agent.py --adversarial-demo
+~~~
 
 From backend run `.\.venv\Scripts\python.exe -m pytest -q` and
 `.\.venv\Scripts\python.exe -m pip check`.

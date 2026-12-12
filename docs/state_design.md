@@ -1,6 +1,6 @@
 # TalentScout agent state
 
-## Implemented through Phase 9
+## Implemented through Phase 11
 
 The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
 AgentService creates a run and thread. Begin sets running. Intake and reassess
@@ -44,7 +44,19 @@ flowchart TD
     ExtractSkills -->|fan in| ScheduleSkills
     ScheduleSkills -->|done or blocked| AggregateSkills --> EvaluateConfidence
     EvaluateConfidence --> BuildUncertainty --> DetermineOutlook --> ValidateConfidence
-    ValidateConfidence --> ReportInputsReady --> End
+    ValidateConfidence -->|reports disabled| End
+    ValidateConfidence -->|reports enabled| PrepareReport
+    PrepareReport -->|eligible| GenerateBrief --> ValidateBrief
+    PrepareReport -->|offline or blocked| Fallback
+    ValidateBrief -->|one correction| GenerateBrief
+    ValidateBrief -->|failed| Fallback --> FinalizeBrief
+    ValidateBrief -->|accepted| FinalizeBrief
+    FinalizeBrief --> VerifyBrief
+    VerifyBrief -->|first failure| CorrectBrief --> VerifyBrief
+    VerifyBrief -->|second failure| VerificationFallback --> VerifyBrief
+    VerifyBrief -->|eligible or exhausted| FinalizeVerifiedBrief
+    FinalizeVerifiedBrief -->|eligible| Export --> End
+    FinalizeVerifiedBrief -->|blocked| Diagnostics --> End
 ```
 
 [Skill intelligence](skill_intelligence.md) runs on dataset.postings. The retrieval
@@ -54,8 +66,10 @@ A populated skill_analysis marks the end of this optional stage.
 
 [Confidence and hiring outlook](confidence_and_hiring_outlook.md) consume the
 same checkpoint on both paths. A validated confidence_summary indicates that
-report inputs are ready. The graph leaves final_brief and verification_result
-unset. It preserves the retrieval status and provider ledger.
+report inputs are ready. [Report generation](report_generation.md) runs in the
+same checkpoint chain when enabled. A brief_generated candidate proceeds to
+[verification](evidence_verification.md). Terminal report.status is published or
+blocked. The outer retrieval status remains unchanged.
 
 ## Future pipeline
 
@@ -127,19 +141,24 @@ TypedDict gives each graph channel a name and type while letting a node submit o
 | compensation_analysis | Compensation | Evidence, enrich | Replace | Retain comparable statistics and exclusions |
 | skill_analysis | Aggregate skills | Evidence, quality | Replace | Track skill frequencies and failures |
 | data_quality | Quality, aggregate skills | Evidence, enrich | Replace | Show missingness and coverage |
-| evidence_records | Build evidence, aggregate skills | CLI, future verification | Replace | Stable metric IDs, computation and posting references |
-| verification_result | Verify | Router, publish | Replace | Record invalid claims and corrections |
+| evidence_records | Build evidence, aggregate skills | CLI, report assembly | Replace | Stable metric IDs, computation and posting references |
+| candidate_brief | Assembly and repair | Verify brief | Replace | Unpublished input |
+| initial_verification | First audit | Diagnostics | Replace per generation | Initial claims, checks and issues |
+| verification_result | Audit and repair | Router, CLI, exporter | Replace | Policy, claims, checks, issues, history, totals, digest and timing |
+| publication_eligible | Terminal verification | CLI | Replace | False until approved |
 | confidence_assessments, confidence_policy_version | Evaluate confidence | Uncertainty, outlook, validation | Replace | Stable metric keys, evidence IDs, counts, base and final strength |
 | confidence_warnings | Evaluate confidence | Validation, CLI | Replace | Per-metric evidence mismatches also enter the deduplicated warnings channel |
 | confidence_limitations | Build uncertainty | Validation | Replace | Prioritized limitations with counts and affected metrics |
 | hiring_outlook | Determine outlook | Validation | Replace | One qualified label, indicators and missing comparisons |
-| confidence_summary | Validate confidence | CLI, future reporting | Replace | Validated assessments, outlook, major limitations and evidence IDs |
-| final_brief | Enrich | Verify, publish | Replace | Hold complete report pending verification |
+| confidence_summary | Validate confidence | CLI, reporting | Replace | Validated assessments, outlook, major limitations and evidence IDs |
+| report | Report nodes | Router, CLI | Replace | Context size, validated draft, errors, usage, corrections, fallback, status and export sizes |
+| report_exports | Finalize verified brief | CLI | Replace | JSON and Markdown together or empty |
+| final_brief | Finalize verified brief | CLI, exporter | Replace | Audited MarketBrief or null |
 | assumptions | Coordinator | Enrich | Replace | Record explicit decisions |
 | warnings | Any node | Monitor, enrich | Merge distinct text | Keep nonfatal issues across retries |
 | errors | Coordinator | Monitor, router | Replace | Record sanitized failures |
 | execution_events | Event coordinator | Monitor, SSE | Merge by ID and sequence | Replay public progress in order |
-| provider_usage | Intake, planning, retrieval, skill scheduler | Monitor | Replace map by call ID | Preserve measured usage without double counting |
+| provider_usage | Intake, planning, retrieval, skill scheduler, generate brief | Monitor | Replace map by call ID | Preserve measured usage without double counting |
 
 ## Checkpoints and interaction
 
@@ -154,4 +173,4 @@ At a pause, save the assessment or plan and set the corresponding awaiting statu
 - Map provider data into JobPosting with a stable provider-scoped ID and public permalink. Never copy request URLs or raw provider dictionaries. Supply clean public text, remove secrets from free text upstream and use trusted templates for event messages. Metadata permits only selected counters and a retry flag. Format an event with model_dump_json() for a future SSE data line.
 - Retain missing or malformed salary inputs for review. Use explicit exclusions for unusable ranges. Percentages are on a 0–100 scale and null for empty denominators. Disclosure uses all eligible compensation postings, skills use eligible analysed postings, extraction coverage uses eligible extraction inputs and confidence uses the eligible sample.
 - Generate BriefDraft using compact metric IDs. Enrich it with application-owned counts, confidence, notes and EvidenceRecord objects. Each insight cites evidence IDs and counts distinct supporting postings across its citations. Follow those IDs to field references, excerpts and public posting URLs. A salary band requires populated numeric compensation.salary.* evidence with matching currency/period units such as USD/annual. Omit it when unsupported.
-- Structural checks do not establish factual accuracy. The future verifier must recompute claims from the identified sample, check denominators, units, rounding, time windows and quotations, and block publication on unresolved discrepancies.
+- Structural checks do not establish factual accuracy. Verification recomputes claims from the retained sample, checks denominators, units, rounding, time windows and quotations, and blocks publication on unresolved critical issues.

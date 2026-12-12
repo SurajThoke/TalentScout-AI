@@ -70,4 +70,8 @@ def attach(graph, previous, settings):
         graph.add_node(node.__name__, action)
         graph.add_edge(previous, node.__name__)
         previous = node.__name__
-    graph.add_edge(previous, END)
+    if settings.reports_enabled:
+        from app.agent.nodes import report
+        report.attach(graph, previous, settings)
+    else:
+        graph.add_edge(previous, END)

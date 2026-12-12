@@ -1,12 +1,16 @@
 import re
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import AfterValidator, Field, model_validator
+from pydantic import AfterValidator, AwareDatetime, Field, model_validator
 
+from .analysis import DemandAnalysis, CompensationAnalysis, SkillAnalysis, DataQualityReport
+from .confidence import Outlook, QualifiedOutlook, Limitation
+from .hiring_request import ResearchReadyRequest
+from .execution import ProviderUsage
 from .clarification import ClarificationExchange
-from .common import IDs, Amount, ConfidenceLevel, Count, Currency, DomainModel, HiringOutlook, SalaryPeriod, Text
-from .evidence import EvidenceRecord
-from .search_plan import SearchAttempt, SearchPlan
+from .common import IDs, Amount, ConfidenceLevel, Count, Currency, DomainModel, SalaryPeriod, Text
+from .evidence import ConfidenceAssessment, EvidenceRecord, VerificationResult
+from .search_plan import SearchAttempt, SearchPlan, SearchPlanApproval
 
 
 def _summary(value: str) -> str:
@@ -19,26 +23,35 @@ Summary = Annotated[Text, AfterValidator(_summary), Field(description="Two or th
 
 
 class DraftInsight(DomainModel):
+    metric_id: Text
+    employer: Text | None = None
     text: Text
-    evidence_ids: IDs = Field(min_length=1, description="Existing metric evidence IDs only")
+    evidence_ids: IDs
 
 
 class BriefDraft(DomainModel):
     """Structured generation target. Application code supplies samples, bands and run history."""
 
     summary: Summary
-    demand: list[DraftInsight] = Field(min_length=1)
-    compensation: list[DraftInsight] = Field(min_length=1)
-    skills: list[DraftInsight] = Field(min_length=1)
+    demand: DraftInsight
+    compensation: DraftInsight
+    skills: DraftInsight
     recommended_title: Text
-    priority_skills: list[Text]
-    justification: Text
-    recommendation_evidence_ids: IDs = Field(min_length=1)
-    outlook: HiringOutlook
-    outlook_reason: Text
+    salary_reference: Literal["compensation.salary"] | None
+    priority_skills: IDs
+    title_reason: Text
+    salary_reason: Text
+    skills_reason: Text
+    additional_limitations: list[Text] = Field(default_factory=list, max_length=3)
 
 
-class Insight(DraftInsight):
+class Insight(DomainModel):
+    insight_id: Text | None = None
+    title: Text | None = None
+    metric_ids: IDs = Field(default_factory=list)
+    limitations: list[Text] = Field(default_factory=list)
+    text: Text
+    evidence_ids: IDs
     confidence: ConfidenceLevel
     supporting_count: Count
 
@@ -63,22 +76,28 @@ class SalaryBand(DomainModel):
         return self
 
 
+class Recommendation(Insight):
+    recommendation_id: Text
+    category: Literal["job_title", "salary_benchmark", "priority_skills"]
+    status: Literal["available", "unavailable", "unvalidated"]
+    value: Text | SalaryBand | list[Text] | None
+
+
 class Recommendations(DomainModel):
+    items: list[Recommendation] = Field(default_factory=list)
     recommended_title: Text
     salary_band: SalaryBand | None = None
     priority_skills: list[Text]
     justification: Text
-    evidence_ids: IDs = Field(min_length=1)
-
-
-class Outlook(DomainModel):
-    level: HiringOutlook
-    reason: Text
-    confidence: ConfidenceLevel
-    limitations: list[Text]
+    evidence_ids: IDs
 
 
 class RunNotes(DomainModel):
+    approval: SearchPlanApproval | None = None
+    retries: Count = 0
+    quality: DataQualityReport | None = None
+    reference_time: AwareDatetime | None = None
+    stop_reason: Text | None = None
     original_request: Text
     clarification_history: list[ClarificationExchange]
     search_plan: SearchPlan
@@ -89,11 +108,32 @@ class RunNotes(DomainModel):
     limitations: list[Text]
 
 
+class Generation(DomainModel):
+    method: Literal["LLM-assisted", "Deterministic fallback"]
+    fallback_reason: Text | None
+    context_bytes: Count
+    calls: Count
+    corrections: Count
+    errors: list[Text]
+    usage: list[ProviderUsage]
+    verification: Literal["pending", "verified"] = "pending"
+
+
 class MarketBrief(DomainModel):
+    verification: VerificationResult | None = None
+    schema_version: Literal["1.0"] = "1.0"
+    report_id: Text | None = None
+    request: ResearchReadyRequest | None = None
+    demand: DemandAnalysis | None = None
+    compensation: CompensationAnalysis | None = None
+    skills: SkillAnalysis | None = None
+    confidence: dict[str, ConfidenceAssessment] = Field(default_factory=dict)
+    limitations: list[Limitation] = Field(default_factory=list)
+    generation: Generation | None = None
     summary: Summary
     insights: Insights
     recommendations: Recommendations
-    hiring_outlook: Outlook
+    hiring_outlook: QualifiedOutlook | Outlook
     run_notes: RunNotes
     evidence: list[EvidenceRecord] = Field(description="Application-supplied records indexed by evidence ID")
 
@@ -104,7 +144,15 @@ class MarketBrief(DomainModel):
             raise ValueError("Duplicate evidence ID")
         if not set(self.recommendations.evidence_ids) <= records.keys():
             raise ValueError("Missing recommendation evidence")
-        for item in self.insights.demand + self.insights.compensation + self.insights.skills:
+        if self.generation:
+            if not self.report_id or not self.request or not isinstance(self.hiring_outlook, QualifiedOutlook):
+                raise ValueError("Incomplete generated report")
+            if [r.category for r in self.recommendations.items] != ["job_title", "salary_benchmark", "priority_skills"]:
+                raise ValueError("Missing recommendation category")
+            for row in [self.hiring_outlook, *self.confidence.values(), *self.limitations]:
+                if not set(row.evidence_ids) <= records.keys():
+                    raise ValueError("Unresolved evidence")
+        for item in self.insights.demand + self.insights.compensation + self.insights.skills + self.recommendations.items:
             if not set(item.evidence_ids) <= records.keys():
                 raise ValueError("Missing insight evidence")
             ids = {pid for key in item.evidence_ids for pid in records[key].supporting_posting_ids}
