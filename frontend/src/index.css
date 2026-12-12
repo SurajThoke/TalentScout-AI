@@ -1,0 +1,16 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-navy: #0B1220;
+  --color-primary: #6366F1;
+  --color-intelligence: #14B8A6;
+  --color-canvas: #F8FAFC;
+  --color-secondary: #64748B;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #e0e7ff88, transparent 60%), var(--color-canvas);
+  color: var(--color-navy);
+}
