@@ -40,8 +40,9 @@ def ai(*calls):
 def setup(monkeypatch):
     def build(replies, responses=(), approval=False, **options):
         cfg = Settings(_env_file=None, adzuna_app_id="private", adzuna_app_key="secret",
-                       require_plan_approval=approval, results_per_page=2, target_postings=4,
-                       min_relevant_postings=1, **options)
+                       require_plan_approval=approval, results_per_page=options.pop("results_per_page", 2),
+                       target_postings=options.pop("target_postings", 4),
+                       min_relevant_postings=options.pop("min_relevant_postings", 1), **options)
         model = Mock()
         model.with_structured_output.return_value = model.bind_tools.return_value = model
         model.invoke.side_effect = [dict(parsed=r, raw=None) if isinstance(r, dict) else r
@@ -284,3 +285,157 @@ def test_smoke_cli(setup, monkeypatch, role, place, action, ask_location):
     request, = requests
     assert request.url.params["max_days_old"] == str(age)
     assert request.url.params["where"] == location and request.url.params["what"] == title
+
+
+GOOD = dict(title=ROLE, id="good", description="Remote Django", location={"display_name": "Bengaluru"},
+            salary_min=10, salary_max=20, salary_is_predicted=1)
+
+
+def test_sufficient_initial_results(setup):
+    svc, _, requests = setup([PLAN, ai(call())], [{"results": [GOOD, None]}])
+    state = svc.start(REQUEST)
+    q = state["dataset"].quality
+    assert state["sufficiency"].minimum_met and not state["search_retry_count"]
+    assert (q.raw_received, q.total_collected, q.rejected_raw) == (2, 1, 1)
+    assert q.provider_estimated == q.salary_available == q.missing_source_url_count == 1
+    assert q.source_url_coverage == 0 and q.acceptance_rate == q.salary_availability == 100
+    assert len(requests) == 1
+
+
+def test_cumulative_retry(setup):
+    other = PLAN["alternative_titles"][0]
+    svc, model, requests = setup([PLAN, ai(call()), ai(call("repeat"), call("bad", location="Delhi"),
+                                                      call("next", keyword=other))],
+                                 [PAGE, {"results": [ROW, GOOD]}], initial_tool_calls=1)
+    state = svc.start(REQUEST)
+    dataset = state["dataset"]
+    assert len(requests) == 2 and state["search_retry_count"] == 1
+    assert dataset.status == "evidence_ready" and dataset.sufficiency.minimum_met
+    assert dataset.attempts[1].new_relevant == dataset.attempts[1].duplicates == 1
+    assert dataset.quality.duplicate_rate == 25 and dataset.quality.acceptance_rate == 33.33
+    assert dataset.source_calls[dataset.postings[0].posting_id] == 2
+    assert dataset.duplicates[0].duplicate_id == dataset.duplicates[0].canonical_id
+    assert ROW["description"] not in str(model.invoke.call_args)
+    assert "Django" in str(model.invoke.call_args) and "remote" in str(model.invoke.call_args)
+    assert len({e.sequence_number for e in state["execution_events"]}) == len(state["execution_events"])
+    saved = TypeAdapter(AgentState).dump_json(state)
+    assert b"secret" not in saved and TypeAdapter(AgentState).validate_json(saved) == state
+
+
+@pytest.mark.parametrize("limits,expected", [({}, 3), ({"max_http_requests": 2}, 2),
+                                            ({"max_tool_calls": 1}, 1), ({"max_selection_rounds": 2}, 2)])
+def test_bounded_pages(setup, limits, expected):
+    plan = {**PLAN, "alternative_titles": []}
+    svc, _, requests = setup([plan, *(ai(call(str(i), page=i)) for i in range(1, 4))],
+                             [PAGE]*3, initial_tool_calls=1, **limits)
+    state = svc.start(REQUEST)
+    data = state["dataset"]
+    assert data.status == "no_evidence" and data.sufficiency.reasons
+    assert len(requests) == expected == len(data.attempts)
+    assert state["search_retry_count"] == expected-1
+    assert data.quality.unique_postings == 2 and data.quality.duplicates == 2*(expected-1)
+    assert [int(r.url.path.split("/")[-1]) for r in requests] == list(range(1, expected+1))
+
+
+def test_empty_no_adaptation(setup):
+    svc, _, requests = setup([{**PLAN, "alternative_titles": []}, ai(call())], [{"results": []}])
+    data = svc.start(REQUEST)["dataset"]
+    assert len(requests) == 1 and "No unused" in data.sufficiency.reasons[-1]
+    assert data.quality.duplicate_rate is data.quality.acceptance_rate is data.quality.salary_availability is None
+
+
+def test_transport_retry_shares_ledger(setup):
+    svc, _, requests = setup([PLAN, ai(call()), ai(call("next", keyword=PLAN["alternative_titles"][0]))],
+                             ["timeout", PAGE, 503], max_http_requests=3)
+    data = svc.start(REQUEST)["dataset"]
+    assert data.resources.http_requests == len(requests) == 3
+    assert data.resources.tool_calls == data.resources.selection_rounds == 2
+    assert data.sufficiency.remaining["http"] == 0
+    assert [a.http for a in data.attempts] == [2, 1]
+    assert data.resources.gemini_calls == 4
+
+
+def test_capacity_is_not_malformed(setup):
+    svc, _, _ = setup([PLAN, ai(call(), call("b", page=2))],
+                      [PAGE, {"results": [dict(ROW, id="9"), dict(ROW, id="10")]}],
+                      max_postings_per_run=3)
+    q = svc.start(REQUEST)["data_quality"]
+    assert q.raw_received == q.normalized == 4
+    assert q.over_capacity == 1 and q.rejected_raw == 0 and q.total_collected == 3
+
+
+def test_early_stop_and_skill_scope(setup):
+    svc, model, requests = setup([], [{"results": [GOOD, ROW], "count": 20}])
+    model.invoke.side_effect = [dict(parsed={**INTAKE, "required_skills": ["Django", "Invented"]}, raw=None),
+                                dict(parsed=PLAN, raw=None), ai(call(), call("b", page=2))]
+    state = svc.start(REQUEST+" with Django")
+    assert state["search_plan"].required_skills == ["Django"]
+    assert len(requests) == 1 and state["sufficiency"].minimum_met
+
+
+def test_failure_after_initial_evidence(setup):
+    svc, _, requests = setup([PLAN, ai(call()), ai(call("b", keyword=PLAN["alternative_titles"][0]))],
+                             [{"results": [GOOD]}, 401], approval=True)
+    paused = svc.start(REQUEST)
+    plan = {**svc.pending(paused["thread_id"])["payload"], "min_relevant_postings": 2}
+    data = svc.resume(paused["thread_id"], dict(approved=True, edited_plan=plan))["dataset"]
+    assert len(data.postings) == 1 and len(requests) == 2
+    assert "authentication" in data.sufficiency.reasons[-1]
+
+
+def test_retry_exhaustion_preserves_partial_evidence(setup):
+    # A fourth page is available and affordable. Only the adaptive limit stops retrieval.
+    replies = [{**PLAN, "alternative_titles": []},
+               *(ai(call(f"page{i}", page=i)) for i in range(1, 4))]
+    pages = [dict(count=100, results=[dict(GOOD, id=f"keep{i}"),
+                                      dict(GOOD, id=f"reject{i}", title="Sales Manager")])
+             for i in range(1, 4)]
+    svc, _, requests = setup(replies, pages, min_relevant_postings=4, max_search_retries=2)
+    state = svc.start(REQUEST)
+    data = state["dataset"]
+    assert len(requests) == 3 and state["search_retry_count"] == 2
+    assert [a.number for a in data.attempts] == [0, 1, 2]
+    assert [a.new_relevant for a in data.attempts] == [1, 1, 1]
+    assert {p.provider_job_id for p in data.postings} == {"keep1", "keep2", "keep3"}
+    assert data.status == "evidence_ready" and not data.sufficiency.minimum_met
+    assert data.sufficiency.remaining_retries == 0 and all(data.sufficiency.remaining.values())
+    assert "Adaptive retry budget exhausted." in data.sufficiency.reasons
+    assert "Need 1 more relevant unique postings." in data.warnings
+    events = [e.event_type for e in state["execution_events"]]
+    assert events.count("adaptive_retry_started") == 2
+    assert events.count("retry_budget_exhausted") == events.count("evidence_finalized") == 1
+
+
+@pytest.fixture
+def synthetic_duplicate_pages():
+    """Test-only synthetic observations. Never use as market evidence."""
+    description = ("Remote Django engineers build reliable Python services with distributed teams "
+                   "supporting clients across multiple regions using automated testing and monitoring")
+    originals = [dict(GOOD, id=f"original{i}", company={"display_name": f"Fixture Employer {i}"},
+                      title=ROLE if i < 55 else "Sales Manager", description=description)
+                 for i in range(70)]
+    exact = [row.copy() for row in originals[:20]]
+    near = [dict(originals[i], id=f"near{i}", description=description+" worldwide")
+            for i in range(20, 30)]
+    # Place enough relevant originals on page four to exercise all 100 observations.
+    rows = originals[:30] + exact + near + originals[55:] + originals[30:55]
+    return [dict(count=100, results=rows[i:i+25]) for i in range(0, 100, 25)]
+
+
+def test_duplicate_heavy_final_evidence(setup, synthetic_duplicate_pages):
+    batch = ai(*(call(f"page{i}", page=i, results_per_page=25) for i in range(1, 5)))
+    svc, _, requests = setup([PLAN, batch], synthetic_duplicate_pages, results_per_page=25,
+                             target_postings=100, min_relevant_postings=50)
+    state = svc.start(REQUEST)
+    data = state["dataset"]
+    q = data.quality
+    assert len(requests) == 4 and state["search_retry_count"] == 0
+    assert q.raw_received == q.normalized == q.total_collected == 100
+    assert (q.exact_duplicates, q.near_duplicates, q.unique_postings) == (20, 10, 70)
+    assert q.duplicates == len(data.duplicates) == 30 and q.duplicate_rate == 30
+    assert q.irrelevant == 15 and q.borderline == q.insufficient_information == 0
+    assert q.relevant_postings == data.sufficiency.relevant == len(data.postings) == 55
+    assert len({p.posting_id for p in data.postings}) == 55
+    assert len({p.company_name for p in data.postings}) == 55
+    assert all(p.title == ROLE for p in data.postings)
+    assert q.acceptance_rate == 78.57 and data.sufficiency.minimum_met

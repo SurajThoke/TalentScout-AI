@@ -8,6 +8,7 @@ from .common import (
 
 class SearchPlan(DomainModel):
     industry: Label | None = None
+    required_skills: list[Label] = Field(default_factory=list, max_length=40)
     additional_constraints: Text | None = None
     primary_title: Label
     alternative_titles: list[Label] = Field(default_factory=list, max_length=10)

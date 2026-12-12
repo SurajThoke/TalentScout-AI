@@ -1,10 +1,11 @@
 import math
-from typing import Literal
+from typing import Annotated, Literal
+from pydantic import AfterValidator
 
 from pydantic import AwareDatetime, Field, TypeAdapter, ValidationError, model_validator
 
 from .common import (
-    Amount, Country, Currency, DomainModel, Label, Percentage, PublicURL,
+    Amount, Country, Currency, DomainModel, Label, Percentage, vacancy_url,
     SalaryPeriod, SalarySource, SeniorityLevel, Text, WorkMode,
 )
 
@@ -112,7 +113,8 @@ class JobPosting(DomainModel):
     location: Label | None = None
     country_code: Country | None = None
     description: Text | None = None
-    source_url: PublicURL | None = None
+    source_url: Annotated[str, AfterValidator(vacancy_url)] | None = None
+    url_identity_safe: bool = True
     published_at: AwareDatetime | None = None
     retrieved_at: AwareDatetime
     employment_type: Label | None = None

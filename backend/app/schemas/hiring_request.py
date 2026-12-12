@@ -12,6 +12,7 @@ class HiringRequest(DomainModel):
     work_mode: WorkMode | None = None
     preferred_currency: Currency | None = None
     industry: Label | None = None
+    required_skills: list[Label] = Field(default_factory=list, max_length=40)
     additional_constraints: Text | None = None
 
     def research_ready(self) -> "ResearchReadyRequest":

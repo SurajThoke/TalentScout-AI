@@ -3,8 +3,15 @@
 Evidence-driven intelligence. Smarter hiring decisions.
 
 The React status page and FastAPI health endpoint run without provider keys.
-The [Phase 5 research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
-It ends after initial collection. Relevance filtering, analytics and reports are future work.
+The [research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
+[Phase 6](docs/adaptive_search_and_data_quality.md) produces traceable, filtered evidence.
+Market analytics and report generation are future work.
+
+Run the synthetic offline walkthrough from the repository root after backend setup.
+
+```powershell
+.\backend\.venv\Scripts\python.exe backend\scripts\test_agent.py --offline-demo
+```
 
 ## Local setup (PowerShell)
 
@@ -81,11 +88,12 @@ the backend file. Timeouts are in seconds.
 | LLM_TEMPERATURE, LLM_TIMEOUT, LLM_MAX_RETRIES | Sampling (0–2, ignored by fixed-sampling models), timeout (1–180), SDK retries (0–5) |
 | ADZUNA_BASE_URL, DEFAULT_COUNTRY | Restricted to the official HTTPS API base to protect credentials, plus the default search market |
 | REQUEST_TIMEOUT, HTTP_MAX_RETRIES | HTTP timeout (1–120), additional transient attempts (0–5), waits capped at 10 seconds |
-| TARGET_POSTINGS, MIN_RELEVANT_POSTINGS, MAX_POSTINGS_PER_RUN | Default collection goal 100, future relevance goal 50, hard cap 300 |
+| TARGET_POSTINGS, MIN_RELEVANT_POSTINGS, MAX_POSTINGS_PER_RUN | Target 100, minimum 50 relevant, hard cap 300 |
 | REQUIRE_PLAN_APPROVAL | true pauses before retrieval. false skips only plan review |
-| RESULTS_PER_PAGE, MAX_AGE_DAYS | 25 jobs (1–50), last 30 days (1–365) |
-| MAX_TOOL_CALLS, MAX_SELECTION_ROUNDS, MAX_HTTP_REQUESTS | 8 executed searches, 4 model selection turns, 12 Adzuna attempts including retries |
-| MAX_SEARCH_RETRIES, BATCH_SIZE, LOG_LEVEL | Reserved for workflow retries (0–5), batches (1–50) and logging verbosity |
+| RESULTS_PER_PAGE, MAX_AGE_DAYS | 25 jobs, example window 90 days, fallback 30 days |
+| INITIAL_TOOL_CALLS, MAX_TOOL_CALLS, MAX_SELECTION_ROUNDS, MAX_HTTP_REQUESTS | 8 initial searches, 16 total, 4 model selection turns, 24 Adzuna requests including retries |
+| MAX_SEARCH_RETRIES, BATCH_SIZE, LOG_LEVEL | Up to two adaptive retries, future batch size and logging verbosity |
+| RELEVANCE_THRESHOLD, BORDERLINE_THRESHOLD, NEAR_DUPLICATE_THRESHOLD, RELEVANCE_WEIGHTS | 70, 50, 0.90 and five positive JSON weights |
 
 For access errors check key validity, project permissions and model access.
 For 400 or 404 verify market and parameters. For 429 wait for quota recovery.

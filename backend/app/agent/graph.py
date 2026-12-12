@@ -7,7 +7,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from app.agent.nodes import planning, retrieval
+from app.agent.nodes import planning, preparation, retrieval
 from app.agent.nodes.intake import evaluate, events
 from app.agent.policy import CURRENCIES
 from app.agent.routing import route
@@ -101,6 +101,17 @@ def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
             graph.add_conditional_edges(name, partial(retrieval.route_retrieval, cfg=settings),
                                         ["select", "execute", "finish"])
         graph.add_node("finish", partial(retrieval.finish, cfg=settings))
-        graph.add_edge("finish", END)
+        for node in (preparation.deduplicate, preparation.evaluate_relevance, preparation.assess_quality,
+                     preparation.assess_sufficiency, preparation.adapt, preparation.finalize_evidence):
+            graph.add_node(node.__name__, partial(node, cfg=settings))
+        graph.add_edge("finish", "deduplicate")
+        graph.add_edge("deduplicate", "evaluate_relevance")
+        graph.add_edge("evaluate_relevance", "assess_quality")
+        graph.add_edge("assess_quality", "assess_sufficiency")
+        graph.add_conditional_edges("assess_sufficiency", preparation.route_evidence,
+                                    ["adapt", "finalize_evidence"])
+        graph.add_conditional_edges("adapt", lambda s: "select" if s["strategy"] else "finalize_evidence",
+                                    ["select", "finalize_evidence"])
+        graph.add_edge("finalize_evidence", END)
     graph.add_edge("unresolved", END)
     return graph.compile(checkpointer=saver)

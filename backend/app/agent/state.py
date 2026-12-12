@@ -7,6 +7,7 @@ from uuid import uuid4
 from pydantic import AwareDatetime, TypeAdapter
 
 from app import schemas as s
+from app.schemas import preparation as prep
 from app.schemas.common import RunStatus, Text
 
 
@@ -52,6 +53,16 @@ class AgentState(TypedDict):
     search_plan: s.SearchPlan | None
     search_attempts: list[s.SearchAttempt]
     search_retry_count: int
+    observations: list[prep.Observation]
+    canonical: list[prep.Observation]
+    duplicates: list[prep.Duplicate]
+    assessments: list[prep.RelevanceAssessment]
+    attempts: list[prep.Attempt]
+    strategy: dict[str, int]
+    adjustment: str
+    attempt_started: float
+    sufficiency: prep.EvidenceSufficiencyResult | None
+    dataset: prep.EvidenceDataset | None
     raw_postings: list[s.JobPosting]
     relevant_postings: list[s.JobPosting]
     batch_results: Annotated[list[s.BatchAnalysisResult], merge_batches]
@@ -92,6 +103,9 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         search_plan=None,
         search_attempts=[],
         search_retry_count=0,
+        observations=[], canonical=[], duplicates=[], assessments=[], attempts=[],
+        strategy={}, adjustment="Initial approved search", attempt_started=0.0,
+        sufficiency=None, dataset=None,
         raw_postings=[],
         relevant_postings=[],
         batch_results=[],

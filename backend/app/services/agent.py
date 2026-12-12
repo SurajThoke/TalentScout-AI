@@ -7,6 +7,7 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.types import Command, StateSnapshot
 
 from app import schemas as s
+from app.schemas import preparation as prep
 from app.agent.graph import build_graph, exchange_for
 from app.agent.nodes.planning import decision
 from app.agent.state import AgentState, create_initial_state
@@ -25,6 +26,8 @@ class AgentService:
     def __init__(self, settings: Settings | None = None, *, intake_only=False):
         self.settings = settings or Settings()
         types = (RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
+                 prep.Observation, prep.Duplicate, prep.RelevanceAssessment, prep.Attempt,
+                 prep.EvidenceDataset, prep.EvidenceSufficiencyResult, s.DataQualityReport,
                  s.HiringRequest, s.ResearchReadyRequest, s.ClarificationResult,
                  s.SearchPlan, s.SearchPlanApproval, s.SearchAttempt, s.JobPosting,
                  s.ClarificationExchange, s.AgentExecutionEvent, s.ProviderUsage)

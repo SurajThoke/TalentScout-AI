@@ -30,7 +30,8 @@ def record_usage(usage, start, tokens):
 
 
 def limits(cfg):
-    return cfg.model_dump(include={"max_postings_per_run", "max_tool_calls", "max_http_requests",
+    return cfg.model_dump(include={"initial_tool_calls", "max_search_retries",
+                                   "max_postings_per_run", "max_tool_calls", "max_http_requests",
                                    "max_age_days", "results_per_page", "max_selection_rounds"})
 
 
@@ -51,7 +52,7 @@ def validate_plan(data, req, cfg):
     if (plan.primary_title != req.job_role or plan.max_age_days > cfg.max_age_days
             or plan.country_code not in COUNTRIES or len(plan.alternative_titles) > 4):
         raise ValueError("Invalid search scope")
-    for key in ("country_code", "location", "industry", "additional_constraints",
+    for key in ("country_code", "location", "industry", "additional_constraints", "required_skills",
                 "seniority", "work_mode", "preferred_currency"):
         if getattr(req, key) != getattr(plan, key):
             raise ValueError("Changed confirmed requirement")
@@ -121,7 +122,7 @@ are provider filters. Other constraints await relevance review. No numbers or UR
     return dict(search_plan=plan, plan_fallback=fallback, warnings=warnings, provider_usage=usage,
                 assumptions=state["assumptions"] + [
                     f"Configured defaults: {target} collected, {plan.min_relevant_postings} "
-                    f"relevant desired, last {plan.max_age_days} days. Relevance pending."],
+                    f"relevant desired, last {plan.max_age_days} days."],
                 status=RunStatus.AWAITING_PLAN_APPROVAL if cfg.require_plan_approval else RunStatus.RUNNING,
                 execution_events=log)
 

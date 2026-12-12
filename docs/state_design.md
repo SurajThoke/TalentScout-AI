@@ -1,6 +1,6 @@
 # TalentScout agent state
 
-## Implemented through Phase 5
+## Implemented through Phase 6
 
 The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
 AgentService creates a run and thread. Begin sets running. Intake and reassess
@@ -11,7 +11,9 @@ marks the exchange resolved only when the request passes all checks.
 Finalize writes the validated ResearchReadyRequest, assumptions and ready_for_search.
 Unresolved requests end with a warning. Planning and retrieval use the same
 checkpoint chain. See [search and tool calling](search_and_tool_calling.md).
-No current path sets completed or updates search_retry_count.
+The [evidence preparation nodes](adaptive_search_and_data_quality.md) reuse this chain.
+The outer status preserves retrieval_complete or failed for existing callers.
+Read dataset.status for evidence_ready or no_evidence. No node sets completed.
 
 ```mermaid
 flowchart TD
@@ -28,7 +30,12 @@ flowchart TD
     Execute -->|continue| Select
     Select -->|stop| Finish
     Execute -->|stop| Finish
-    Finish --> RetrievalCompleteOrFailed
+    Finish --> Deduplicate --> EvaluateRelevance --> AssessQuality --> AssessSufficiency
+    AssessSufficiency -->|minimum met or blocked| FinalizeEvidence
+    AssessSufficiency -->|short and resources available| Adapt
+    Adapt -->|permitted pages| Select
+    Adapt -->|no useful change| FinalizeEvidence
+    FinalizeEvidence --> End
 ```
 
 ## Future pipeline
@@ -81,9 +88,15 @@ TypedDict gives each graph channel a name and type while letting a node submit o
 | tool_summaries | Execute | Select, router | Replace | Page history and paired call IDs without artifacts |
 | stop_reason | Select, execute, finish | Router, CLI | Replace | Explain partial runs and completion |
 | plan_approval | Approve | Router, search | Replace | Record edits and explicit consent |
-| search_plan | Plan, approve, broaden | Search, enrich | Replace | Current scope and thresholds |
+| search_plan | Plan, approve | Search, relevance | Replace | Frozen scope and thresholds |
 | search_attempts | Search coordinator | Broaden, enrich | Replace by attempt snapshot | Distinguish provider totals from sample yield |
-| search_retry_count | Broaden | Router | Replace | Limit extra requests |
+| search_retry_count, strategy, adjustment | Adapt | Select | Replace | Logical retry and allowed pages |
+| attempt_started | Select, adapt | Assess sufficiency | Replace | Monotonic timer within the service process |
+| observations | Execute | Deduplicate | Cumulative snapshot | Normalized records with call and attempt numbers |
+| canonical, duplicates | Deduplicate | Relevance, quality | Replace | Winners and decision provenance |
+| assessments | Evaluate relevance | Quality, adapt | Replace | One assessment per canonical ID |
+| attempts, sufficiency | Assess sufficiency | Adapt, finalize evidence | Replace | Batch measurements and remaining budgets |
+| dataset | Finalize evidence | CLI | Replace | Validated evidence with source call IDs and diagnostics |
 | raw_postings | Execute | Filter, quality | Replace | Normalized postings keyed by exact ID before storage |
 | relevant_postings | Filter | Analyse, quality, verify | Replace | Unique sample keyed logically by posting ID |
 | batch_results | Batch workers | Skills, quality | Merge by batch ID | Collect independent extraction results |

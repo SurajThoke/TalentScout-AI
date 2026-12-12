@@ -4,15 +4,15 @@ import hashlib
 import json
 import re
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from pydantic import AwareDatetime, TypeAdapter, ValidationError
 
 from app.schemas import JobPosting, SalaryRecord
-from app.schemas.common import PublicURL, SalarySource
+from app.schemas.common import SalarySource, vacancy_url
 
 DATE = TypeAdapter(AwareDatetime)
-URL = TypeAdapter(PublicURL)
+
 
 
 def text(value):
@@ -44,13 +44,18 @@ def normalize(rows, country):
         company, place = display(row.get("company")), display(row.get("location"))
         description = text(row.get("description"))
         url, published = None, None
+        safe = True
         if isinstance(row.get("redirect_url"), str) and (link := row["redirect_url"].strip()):
             try:
                 parts = urlsplit(link)
                 if parts.hostname == "api.adzuna.com":
                     raise ValueError
-                url = URL.validate_python(parts._replace(query="", fragment="").geturl())
-                if parts.query or parts.fragment:
+                url = vacancy_url(link, sanitize=True)
+                retained = parse_qsl(urlsplit(url).query)
+                safe = not parts.fragment and all(
+                    (k, v) in retained or k.lower().startswith("utm_") or k.lower() in {"gclid", "fbclid"}
+                    for k, v in parse_qsl(parts.query, keep_blank_values=True))
+                if not safe:
                     warn("Removed source URL parameters. Link may require them.")
             except ValueError:
                 warn("Excluded invalid source URL.")
@@ -77,7 +82,7 @@ def normalize(rows, country):
             provider="adzuna", provider_job_id=key, title=title,
             posting_id="adzuna:" + hashlib.sha256(identity.encode()).hexdigest(),
             company_name=company, location=place, country_code=country, description=description,
-            source_url=url, published_at=published, retrieved_at=now, salary=salary,
+            source_url=url, url_identity_safe=safe, published_at=published, retrieved_at=now, salary=salary,
             employment_type=text(row.get("contract_type")) or text(row.get("contract_time")),
         ))
     return records, warnings

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from typing import Literal
 
-from pydantic import AliasChoices, AnyHttpUrl, Field, SecretStr
+from pydantic import AliasChoices, AnyHttpUrl, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -37,14 +37,35 @@ class Settings(BaseSettings):
     min_relevant_postings: int = Field(50, ge=1, le=1000)
     require_plan_approval: bool = True
     results_per_page: int = Field(25, ge=1, le=50)
-    max_tool_calls: int = Field(8, ge=1, le=50)
-    max_http_requests: int = Field(12, ge=1, le=300)
+    initial_tool_calls: int = Field(8, ge=1, le=50)
+    max_tool_calls: int = Field(16, ge=1, le=50)
+    max_http_requests: int = Field(24, ge=1, le=300)
+    relevance_threshold: int = Field(70, ge=1, le=100)
+    borderline_threshold: int = Field(50, ge=0, le=99)
+    near_duplicate_threshold: float = Field(.90, gt=0, le=1)
+    relevance_weights: dict[str, int] = {
+        "title": 40, "location": 25, "seniority": 15, "skills": 15, "work_mode": 5
+    }
     max_selection_rounds: int = Field(4, ge=1, le=20)
     max_age_days: int = Field(30, ge=1, le=365)
     max_clarification_rounds: int = Field(2, ge=1, le=5)
-    max_search_retries: int = Field(2, ge=0, le=5)
+    max_search_retries: int = Field(2, ge=0, le=2)
     max_postings_per_run: int = Field(300, ge=1, le=1000)
     batch_size: int = Field(5, ge=1, le=50)
     request_timeout: float = Field(15, ge=1, le=120)
     http_max_retries: int = Field(2, ge=0, le=5)
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+
+    @model_validator(mode="after")
+    def consistent(self):
+        if self.borderline_threshold >= self.relevance_threshold:
+            raise ValueError("Borderline must be below acceptance")
+        if (set(self.relevance_weights) != {"title", "location", "seniority", "skills", "work_mode"}
+                or min(self.relevance_weights.values()) <= 0):
+            raise ValueError("Supply all five positive relevance weights")
+        if self.min_relevant_postings > self.target_postings:
+            raise ValueError("Minimum exceeds target")
+        self.initial_tool_calls = min(self.initial_tool_calls, self.max_tool_calls, self.max_http_requests)
+        self.target_postings = min(self.target_postings, self.max_postings_per_run)
+        self.min_relevant_postings = min(self.min_relevant_postings, self.target_postings)
+        return self

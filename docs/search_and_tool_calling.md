@@ -64,11 +64,11 @@ them as native provider filters.
 ## Limits and observations
 
 - Defaults are 100 unique postings, 50 desired relevant postings, a hard cap of
-  300 retained postings and a 30-day window. Check existing backend/.env overrides.
+  300 distinct posting IDs and a configurable age window. Check backend/.env overrides.
 - Use a constant page size of min(25 by default, target), at most 50. Each title
   starts at page one. A short or empty page or reached query total closes that
   title. Recheck queued pages after every response. Multiple calls run sequentially.
-- Defaults permit eight executed calls, four selection rounds and twelve HTTP
+- Defaults permit eight initial calls, sixteen total, four selection rounds and 24 HTTP
   requests. Only the provider retries transient failures. Remaining HTTP capacity
   caps each page's retries. Gemini graph calls disable SDK retries. Configuration
   limits are application controls and do not describe provider quotas.
@@ -78,7 +78,7 @@ them as native provider filters.
   rows than fit the target. The graph saves only the remaining sample capacity.
   Count actual Adzuna requests by summing api_requests across attempts. Count
   Gemini invocations using provider_usage. Each query total stays independent.
-- Stop at target, exhaustion, model stop or provider failure. Empty results are
+- Evaluate each batch for [adaptive retrieval](adaptive_search_and_data_quality.md). Empty results are
   successful. A failure after a successful page preserves evidence and produces
   retrieval_complete with warnings. A failure before any success produces failed.
   Authentication, configuration, quota, timeout, unavailability and malformed
@@ -90,12 +90,12 @@ The posting ID is an Adzuna prefix and SHA-256 of a tagged provider ID. Without
 an ID the hash uses a distinct tag and JSON array of country, public URL, title,
 company, place, publication timestamp and description. Content changes can change
 the fallback ID. Exact IDs retain the first observation. Invalid titles are skipped.
-Missing fields stay null. Redirect parameters and fragments are stripped and
+Missing fields stay null. Only recognized vacancy query parameters survive and
 credentialed links excluded. A stripped link may no longer work. Retrieval time
 uses UTC and publication dates require a timezone. Treat descriptions as untrusted.
 
 SalaryRecord isolates malformed scalars. A positive prediction flag marks a
 provider estimate. A negative flag alone cannot prove employer disclosure.
 Currency and period remain unknown without reliable evidence. Results are an
-initial sample with no coverage guarantee. Adaptive broadening, semantic
-deduplication, relevance checks, analytics and report generation remain future work.
+observed sample with no coverage guarantee. Phase 6 reevaluates all admitted
+observations, including repeated IDs. Analytics and reports remain future work.

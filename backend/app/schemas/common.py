@@ -1,5 +1,7 @@
 """Shared validation rules for durable domain data."""
 
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit
 from enum import StrEnum
 from typing import Annotated
 
@@ -15,6 +17,21 @@ class DomainModel(BaseModel):
 
 def _spaces(value):
     return " ".join(value.split()) if isinstance(value, str) else value
+
+
+def vacancy_url(value: str, *, sanitize=False) -> str:
+    url = HttpUrl(value)
+    if url.username or url.password:
+        raise ValueError("Private URL")
+    parts = urlsplit(str(url))
+    keep = []
+    for key, val in parse_qsl(parts.query, keep_blank_values=True):
+        if (key.lower() in {"id", "job", "jobid", "job_id", "vacancy", "vacancyid", "jk", "gh_jid", "vjk"}
+                and re.fullmatch(r"[\w.-]{1,128}", val)):
+            keep.append((key, val))
+        elif not sanitize and not key.lower().startswith("utm_") and key.lower() not in {"gclid", "fbclid"}:
+            raise ValueError("Unsafe URL parameter")
+    return parts._replace(query=urlencode(sorted(keep)), fragment="").geturl()
 
 
 def _public_url(url: HttpUrl) -> str:
@@ -115,6 +132,21 @@ class SearchAttemptStatus(StrEnum):
 
 
 class ExecutionEventType(StrEnum):
+    DEDUPLICATION_STARTED = "deduplication_started"
+    EXACT_DUPLICATES_IDENTIFIED = "exact_duplicates_identified"
+    NEAR_DUPLICATES_IDENTIFIED = "near_duplicates_identified"
+    DEDUPLICATION_COMPLETED = "deduplication_completed"
+    RELEVANCE_STARTED = "relevance_started"
+    RELEVANCE_COMPLETED = "relevance_completed"
+    QUALITY_COMPLETED = "quality_completed"
+    THRESHOLD_EVALUATED = "threshold_evaluated"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    ADAPTIVE_RETRY_STARTED = "adaptive_retry_started"
+    STRATEGY_ADAPTED = "strategy_adapted"
+    ADAPTIVE_RETRIEVAL_COMPLETED = "adaptive_retrieval_completed"
+    RETRY_BUDGET_EXHAUSTED = "retry_budget_exhausted"
+    RESOURCE_BUDGET_EXHAUSTED = "resource_budget_exhausted"
+    EVIDENCE_FINALIZED = "evidence_finalized"
     PLANNING_STARTED = "planning_started"
     APPROVAL_REQUESTED = "approval_requested"
     PLAN_EDITED = "plan_edited"

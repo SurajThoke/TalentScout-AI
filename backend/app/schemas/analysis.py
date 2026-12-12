@@ -131,6 +131,24 @@ class BatchAnalysisResult(DomainModel):
 class DataQualityReport(Freshness):
     """Missing fields and freshness are measured over relevant postings."""
 
+    raw_received: Count = 0
+    normalized: Count = 0
+    over_capacity: Count = 0
+    rejected_raw: Count = 0
+    exact_duplicates: Count = 0
+    near_duplicates: Count = 0
+    borderline: Count = 0
+    insufficient_information: Count = 0
+    missing_source_url_count: Count = 0
+    unknown_salary_source: Count = 0
+    salary_available: Count = 0
+    duplicate_rate: Percentage | None = None
+    acceptance_rate: Percentage | None = None
+    description_coverage: Percentage | None = None
+    source_url_coverage: Percentage | None = None
+    employer_coverage: Percentage | None = None
+    date_coverage: Percentage | None = None
+    salary_availability: Percentage | None = None
     total_collected: Count
     unique_postings: Count
     relevant_postings: Count
@@ -149,7 +167,14 @@ class DataQualityReport(Freshness):
     def check_quality(self):
         check_sample(self.skill_successful, self.skill_eligible, self.skill_extraction_coverage)
         if (self.unique_postings + self.duplicates != self.total_collected
-                or self.relevant_postings + self.irrelevant != self.unique_postings):
+                or self.relevant_postings + self.irrelevant + self.borderline
+                + self.insufficient_information != self.unique_postings
+                or self.raw_received != self.normalized + self.rejected_raw
+                or self.normalized != self.total_collected + self.over_capacity
+                or self.duplicates != self.exact_duplicates + self.near_duplicates
+                or self.salary_available != self.employer_disclosed + self.provider_estimated
+                + self.unknown_salary_source
+                or max(self.salary_available, self.missing_source_url_count) > self.relevant_postings):
             raise ValueError("Collection counts do not reconcile")
         if max(self.skill_eligible, self.missing_description_count, self.missing_employer_count,
                self.last_30_days + self.missing_date_count,

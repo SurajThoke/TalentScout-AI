@@ -117,6 +117,11 @@ def merge(state: AgentState, answers: dict, parsed: Interpretation) -> HiringReq
         ):
             fields["additional_constraints"] = f"{existing}; {extra}" if existing else extra
 
+    wording = " ".join(answers.values()) if answers else state["original_input"]
+    previous_skills = fields["required_skills"] if answers else []
+    fields["required_skills"] = list(dict.fromkeys([
+        *previous_skills, *(skill for skill in parsed.required_skills if skill.casefold() in wording.casefold())
+    ]))
     source = answers or {"location": state["original_input"], "job_role": state["original_input"]}
     if "location" in answers and "location" not in parsed.corrections:
         previous = state["hiring_request"].location
