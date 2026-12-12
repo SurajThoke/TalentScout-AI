@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidence inspector · TalentScout AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff4f6;color:#172c40;font:16px/1.5 system-ui,sans-serif}
+main{width:min(720px,94%);margin:4vh auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{flex-wrap:wrap;color:#516475;font-size:13px;padding:12px 2px}
+header b{color:#12685e;font-size:16px}
+article{background:white;border:1px solid #d8e2e7;border-radius:22px;padding:clamp(16px,4vw,36px);box-shadow:0 14px 45px #15344c09}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,5vw,31px);letter-spacing:-1px}
+h2{font-size:16px;margin:22px 0 6px}
+nav{background:#eef3f6;border-radius:12px;padding:5px;margin:20px 0}
+button,select{font:inherit;cursor:pointer;color:inherit;border-radius:8px;padding:8px;border:1px solid #ccd9de;background:white}
+button{border:0;flex:1;background:transparent;font-size:14px;font-weight:600}
+button[aria-pressed=true]{color:white;background:#173750}
+button:focus-visible,select:focus-visible{outline:3px solid #138e80}
+select{max-width:100%;margin-bottom:17px;font-size:14px}
+small{display:block;color:#506779;font-size:14px}
+strong{display:block;font-size:30px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hero{flex-wrap:wrap}.hero strong{font-size:36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.stats div{background:#f3f7fa;padding:14px;border-radius:12px}
+mark{font-size:14px;font-weight:650;border-radius:20px;color:#865000;background:#fff0ce;padding:6px 12px}
+mark.High,.pass{color:#006955}mark.High{background:#dcf6ec}mark.Low{background:#ffe9e4;color:#953520}
+#rules .row{border-bottom:1px solid #e6ecef;padding:10px 0;font-size:14px}
+#rules b{white-space:nowrap;font-weight:600}.miss{color:#82512a}
+aside{padding:16px;background:#edf6f5;border-radius:12px;margin-top:20px;font-size:15px;color:#174e49}
+aside p{margin-top:5px}
+@media(max-width:430px){nav{gap:0}button{padding:9px 4px}.stats div{padding:10px}strong{font-size:25px}}
+</style>
+<main>
+  <header><b>TalentScout AI</b><span>Offline prototype · Synthetic evidence</span></header>
+  <article>
+    <h1>Confidence inspector</h1>
+    <nav aria-label="Evidence type">
+      <button>Salary</button><button>Skills</button><button>Employers</button>
+    </nav>
+    <select aria-label="Synthetic finding" id="finding"></select>
+    <section aria-live="polite">
+      <div class="row hero"><div><small id="metric"></small><strong id="value"></strong></div><mark id="level"></mark></div>
+      <div class="stats">
+        <div><small id="supportLabel">Usable evidence</small><strong id="support"></strong></div>
+        <div><small id="rateLabel"></small><strong id="rate"></strong></div>
+      </div>
+      <small id="basis"></small>
+      <h2>Applied confidence rules</h2>
+      <div id="rules"></div>
+      <aside><b>Why this confidence level?</b><p id="reason"></p></aside>
+    </section>
+  </article>
+  <footer><span>Policy 9.1 · Deterministic evidence assessment</span><span>Evidence strength only</span></footer>
+</main>
+<script>
+// Fixed synthetic snapshots verified by backend/tests/test_confidence_scenarios.py.
+const examples = [
+  [
+    ['Median salary · 142 postings','Annual median salary','₹8.4 LPA',32,142,
+      'Only compatible employer disclosures count toward the median.',
+      'The 32 salaries and 22.5% coverage meet both Medium thresholds. High requires at least 50 salaries and 50% coverage.'],
+    ['Limited disclosures · 100 postings','Usable employer disclosures','12 salaries',12,100,
+      '60 postings have salary information. Of those, 48 contain provider estimates.',
+      'Only 12 disclosures qualify. This falls short of both Medium thresholds. The 48 estimates are assessed separately.']
+  ],[
+    ['Overall extraction','Successfully analysed','60 postings',60,100,
+      '40 postings remain unprocessed. Missing results cannot establish skill absence.',
+      'The sample clears the High count threshold, but extraction covers only 60% of relevant postings. Unprocessed work also caps confidence at Medium.'],
+    ['Python · mentioned','Python mentions','40 postings',40,60,
+      'Frequency uses the 60 analysed postings. Extraction covered 60 of 100 relevant postings.',
+      'Python meets the High support threshold. Overall extraction confidence limits the finding to Medium.'],
+    ['Kubernetes · mentioned','Kubernetes mentions','3 postings',3,60,
+      'Frequency uses the 60 analysed postings. Extraction covered 60 of 100 relevant postings.',
+      'Three supporting postings fall below the Medium threshold of five. This says nothing about candidate availability.']
+  ],[
+    ['Strong evidence · 100 postings','Identifiable employers','95 employers',95,100,
+      'Each of the 95 identified postings belongs to a different synthetic employer.',
+      'Both High thresholds are met for observed employer rankings. Candidate supply remains unknown, so confidence in hiring difficulty stays Low.']
+  ]
+];
+const el = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('button')];
+const picker = el('finding');
+let tab = 0;
+function render(){
+  const [,metric,value,n,total,basis,reason] = examples[tab][picker.selectedIndex];
+  const individual = tab === 1 && picker.selectedIndex > 0;
+  const rate = n * 100 / total;
+  const rows = [];
+  let level = 'Low';
+  for(const [name,count,coverage] of [['High',individual?15:50,tab===0?50:80],
+                                    ['Medium',individual?5:15,tab===0?20:50]]){
+    rows.push([name+' sample threshold · '+count+'+',n>=count]);
+    if(!individual) rows.push([name+' coverage threshold · '+coverage+'%',rate>=coverage]);
+    if(level==='Low' && n>=count && (individual || rate>=coverage)) level=name;
+  }
+  if(individual){
+    rows.push(['Overall extraction confidence',null]);
+    if(level==='High') level='Medium';
+  }
+  el('rules').replaceChildren();
+  for(const [label,passed] of rows){
+    const row=document.createElement('div'), status=document.createElement('b');
+    row.className='row';
+    status.className=passed?'pass':'miss';
+    status.textContent=passed===null?'Medium ceiling':passed?'✓ Passed':'Not met';
+    row.append(label,status);
+    el('rules').append(row);
+  }
+  el('level').className=level;
+  const fields={metric,value,basis,reason,level:level+' confidence',support:n+' / '+total,
+    supportLabel:individual?'Supporting postings':'Usable evidence',
+    rateLabel:individual?'Mention frequency':'Evidence coverage',rate:Number(rate.toFixed(1))+'%'};
+  for(const [id,text] of Object.entries(fields)) el(id).textContent=text;
+}
+function choose(index){
+  tab=index;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  picker.replaceChildren(...examples[tab].map(([label])=>new Option(label)));
+  picker.hidden=examples[tab].length===1;
+  picker.selectedIndex=0;
+  render();
+}
+buttons.forEach((button,i)=>button.onclick=()=>choose(i));
+picker.onchange=render;
+choose(0);
+</script>
+</html>

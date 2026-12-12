@@ -7,6 +7,7 @@ from uuid import uuid4
 from pydantic import AwareDatetime, TypeAdapter
 
 from app import schemas as s
+from app.schemas.confidence import ConfidenceSummary, Limitation, QualifiedOutlook
 from app.schemas import preparation as prep
 from app.schemas.common import RunStatus, Text
 
@@ -65,6 +66,7 @@ class AgentState(TypedDict):
     dataset: prep.EvidenceDataset | None
     raw_postings: list[s.JobPosting]
     relevant_postings: list[s.JobPosting]
+    skill_plan: dict
     batch_results: Annotated[list[s.BatchAnalysisResult], merge_batches]
     analytics_status: Literal["analytics_ready", "partial"] | None
     analysis_reference: AwareDatetime | None
@@ -76,6 +78,11 @@ class AgentState(TypedDict):
     evidence_records: list[s.EvidenceRecord]
     verification_result: s.VerificationResult | None
     confidence_assessments: dict[str, s.ConfidenceAssessment]
+    confidence_policy_version: str | None
+    confidence_limitations: list[Limitation]
+    confidence_warnings: list[str]
+    hiring_outlook: QualifiedOutlook | None
+    confidence_summary: ConfidenceSummary | None
     final_brief: s.MarketBrief | None
     assumptions: list[str]
     warnings: Annotated[list[str], merge_warnings]
@@ -111,7 +118,7 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         sufficiency=None, dataset=None,
         raw_postings=[],
         relevant_postings=[],
-        batch_results=[],
+        skill_plan={}, batch_results=[],
         analytics_status=None, analysis_reference=None, normalized_salaries=[],
         demand_analysis=None,
         compensation_analysis=None,
@@ -120,6 +127,8 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         evidence_records=[],
         verification_result=None,
         confidence_assessments={},
+        confidence_policy_version=None, confidence_limitations=[], confidence_warnings=[],
+        hiring_outlook=None, confidence_summary=None,
         final_brief=None,
         assumptions=[],
         warnings=[],

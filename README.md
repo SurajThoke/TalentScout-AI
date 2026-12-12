@@ -6,7 +6,31 @@ The React status page and FastAPI health endpoint run without provider keys.
 The [research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
 [Phase 6](docs/adaptive_search_and_data_quality.md) produces traceable, filtered evidence.
 [Phase 7](docs/analytics_methodology.md) calculates demand, compatible annual salary
-statistics and metric evidence locally. Skill extraction and final reporting remain future work.
+statistics and metric evidence locally. [Phase 8](docs/skill_intelligence.md) adds optional Gemini skill
+extraction and posting-level evidence. Live Phase 8 Gemini verification remains
+pending due to quota availability.
+
+[Phase 9](docs/confidence_and_hiring_outlook.md) assesses evidence strength per
+metric and records a provisional hiring outlook locally. It runs with or without
+skill extraction. Demand data alone leaves actual hiring difficulty unknown.
+Final market brief generation remains planned.
+
+Run the offline confidence demo from the repository root with mocked providers.
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe backend\scripts\test_agent.py --confidence-demo
+~~~
+
+Run the 250-posting synthetic graph from the repository root.
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe backend\scripts\test_agent.py --skills-demo
+~~~
+
+For live extraction add --skills to the research CLI or set SKILLS_ENABLED=true.
+Use --skills-smoke for up to five real postings and at most one skill call.
+Intake, planning and search selection also consume Gemini quota. Configure the
+skill request and token limits in backend/.env before running live.
 
 Run the synthetic offline walkthrough from the repository root after backend setup.
 

@@ -149,19 +149,140 @@ def offline_demo():
     return 0 if state["sufficiency"].minimum_met and state["search_retry_count"] == 1 else 1
 
 
+def show_skills(state):
+    a = state["skill_analysis"]
+    if not a:
+        return
+    plan, results = state["skill_plan"], state["batch_results"]
+    completed = sum(set(ids) <= set(a.successful_ids) for ids in plan["initial"].values())
+    print(f"Skills | relevant {a.total_relevant}, eligible {a.total_eligible}, "
+          f"planned {len(plan['initial'])}, fully analysed batches {completed}, attempts {len(results)}")
+    print(f"Successful {a.successfully_analysed}, failed {a.failed_extractions}, "
+          f"unprocessed {len(a.unprocessed_ids)}, coverage {display_number(a.extraction_coverage, '%')}, "
+          f"unique skills {len(a.frequencies)}")
+    print("Top ten | % of successful postings | required / preferred / unspecified | aliases")
+    for row in a.frequencies[:10]:
+        counts = row.classification_counts
+        print(row.canonical_name, display_number(row.percentage, "%"),
+              " / ".join(str(counts[k]) for k in ("required", "preferred", "unspecified")),
+              ", ".join(row.aliases))
+    tokens = [r.usage.total_tokens for r in results if r.usage.total_tokens is not None]
+    print("Skill evidence", sum(r.metric_id.startswith("skills.") for r in state["evidence_records"]),
+          "Gemini invocations", sum(r.usage.api_requests for r in results),
+          "reported tokens", sum(tokens) if tokens else "N/A", f"({len(tokens)} attempts reporting)",
+          f"skill duration {a.duration_seconds:.3f}s")
+
+
+def synthetic_response(prompt):
+    data = json.loads(prompt[-1][1])
+    for row in data["postings"]:
+        alias = row["description"].split()[0]
+        row["skills"] = [dict(name=alias, requirement="required", category="language",
+                              excerpt=f"{alias} required.")]
+        if "Docker" in row["description"]:
+            row["skills"].append(dict(name="Docker", requirement="preferred", category="devops",
+                                      excerpt="Docker a plus."))
+        row["status"] = "ok"
+        del row["description"], row["title"]
+    return dict(parsed=data, raw=None)
+
+
+def synthetic_run(n=250, respond=synthetic_response, **options):
+    from unittest.mock import Mock, patch
+    import httpx
+    from langchain_core.messages import AIMessage
+
+    size = min(50, n)
+    cfg = Settings(_env_file=None, adzuna_app_id="demo", adzuna_app_key="demo", skills_enabled=True,
+                   require_plan_approval=False, results_per_page=size, target_postings=n,
+                   min_relevant_postings=n, **options)
+    role = "Python Developer"
+    market = dict(location="Bangalore", country_code="IN")
+    model, worker = Mock(), Mock()
+    model.with_structured_output.return_value = model.bind_tools.return_value = model
+    worker.with_structured_output.return_value = worker
+    worker.invoke.side_effect = respond
+    model.invoke.side_effect = [
+        dict(parsed=dict(job_role=role, ambiguous=[], **market), raw=None),
+        dict(parsed=dict(primary_title=role, alternative_titles=[], strategy="Search exact role."), raw=None),
+        AIMessage(content="", tool_calls=[dict(name="search_jobs", id=f"demo{i}",
+            args=dict(keyword=role, page=i+1, results_per_page=size, max_age_days=30, **market))
+            for i in range((n+size-1)//size)])]
+    pages = iter(range(0, n, size))
+
+    def send(client, request, **kwargs):
+        offset = next(pages)
+        rows = [dict(id=str(i), title=role, location={"display_name": "Bengaluru"},
+                     company={"display_name": f"Fixture {i}"},
+                     description=("JS" if i % 2 else "JavaScript") + " required."
+                     + (" Docker a plus." if i % 3 else ""))
+                for i in range(offset, min(offset+size, n))]
+        return httpx.Response(200, json={"results": rows, "count": n}, request=request)
+
+    with patch("app.providers.gemini.create_model", side_effect=lambda cfg, **kw: worker if kw else model), \
+            patch.object(httpx.Client, "send", send):
+        return AgentService(cfg).start("Python Developer in Bangalore")
+
+
+def show_confidence(state):
+    summary = state.get("confidence_summary")
+    if not summary:
+        return
+    print(f"Evidence strength | policy {summary.policy_version} | 0 additional LLM calls")
+    for key, item in summary.assessments.items():
+        rate = item.coverage_percentage
+        coverage = "N/A" if rate is None else f"{rate:.1f}%"
+        print(f"{key} | {item.justification} Coverage {coverage}")
+        for reason in item.downgrade_reasons:
+            print("  ", reason)
+    a = state["skill_analysis"]
+    if a:
+        print("Eligible extraction coverage", display_number(a.extraction_coverage, "%"),
+              f"({a.successfully_analysed}/{a.total_eligible}), {len(a.ineligible_ids)} ineligible")
+        for note in summary.assessments["skills.dataset_coverage"].limitations:
+            print("  ", note)
+    o = summary.outlook
+    print(f"Outlook | {o.level} | {o.confidence} confidence | provisional fallback {o.provisional}")
+    print(o.reason, o.observed_indicators)
+    print("Missing supply indicators", ", ".join(o.missing_indicators))
+    print("Major limitations")
+    for issue in summary.major_limitations:
+        print(" -", issue.description)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--confidence-demo", action="store_true", help="Offline synthetic confidence run")
+    parser.add_argument("--skills", action="store_true", help="Enable Gemini skill extraction")
+    parser.add_argument("--skills-demo", action="store_true", help="250 synthetic postings, mocked providers")
+    parser.add_argument("--skills-smoke", action="store_true", help="Live search and one extraction call at most")
     parser.add_argument("--smoke", action="store_true", help="One live search of up to five jobs")
     parser.add_argument("--offline-demo", action="store_true", help="Synthetic adaptive run without network")
     parser.add_argument("--analytics-demo", action="store_true", help="Local synthetic 300-posting benchmark")
     parser.add_argument("request", nargs="*")
     options = parser.parse_args()
+    if options.confidence_demo:
+        print("SYNTHETIC ONLY | mocked providers | no live calls")
+        state = synthetic_run(60)
+        show_confidence(state)
+        return int(bool(state["confidence_warnings"]))
     if options.analytics_demo:
         return analytics_demo()
     if options.offline_demo:
         return offline_demo()
     cfg = Settings()
-    if options.smoke:
+    if options.skills_demo:
+        print("SYNTHETIC ONLY | mocked Gemini and Adzuna | no live calls")
+        start = perf_counter()
+        state = synthetic_run()
+        show_skills(state)
+        print(f"Full graph {perf_counter()-start:.3f}s")
+        return 0 if state["skill_analysis"].successfully_analysed == 250 else 1
+    if options.skills or options.skills_smoke:
+        cfg.skills_enabled = True
+    if options.skills_smoke:
+        cfg.skill_calls = min(1, cfg.skill_calls)
+    if options.smoke or options.skills_smoke:
         cfg = cfg.model_copy(update=dict(target_postings=min(5, cfg.target_postings),
                                          min_relevant_postings=1, max_postings_per_run=min(5, cfg.max_postings_per_run),
                                          results_per_page=min(5, cfg.results_per_page),
@@ -240,9 +361,13 @@ def main() -> int:
     print("Remaining", budget(state, cfg), "Adzuna HTTP requests",
           sum(a.api_requests for a in state["search_attempts"]), "selection rounds", state["selection_rounds"])
     show_evidence(state)
+    show_skills(state)
     ready = state["status"] in (RunStatus.RETRIEVAL_COMPLETE, RunStatus.CANCELLED)
+    show_confidence(state)
     print(f"Active time  {elapsed:.2f}s   Gemini calls  {len(state['provider_usage'])}")
     print(state["stop_reason"] or state["status"])
+    if options.skills_smoke and not (state["skill_analysis"] and state["skill_analysis"].successfully_analysed):
+        return 1
     return 0 if ready else 1
 
 

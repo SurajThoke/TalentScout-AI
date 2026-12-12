@@ -5,8 +5,11 @@ from typing import Literal
 from pydantic import AliasChoices, AnyHttpUrl, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.analytics.confidence_policy import DEFAULT, Policy
+
 
 class Settings(BaseSettings):
+    confidence_policy: Policy = DEFAULT
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[1] / ".env",
         env_file_encoding="utf-8",
@@ -58,6 +61,24 @@ class Settings(BaseSettings):
     salary_range_ratio: float = Field(3, gt=1, allow_inf_nan=False)
     salary_iqr_multiplier: float = Field(1.5, gt=0, allow_inf_nan=False)
     salary_iqr_min_sample: int = Field(8, ge=4)
+    skills_enabled: bool = False
+    enable_parallel_skill_extraction: bool = True
+    skill_top_n: int = Field(20, ge=1, le=1000)
+    skill_batch_size: int = Field(25, ge=1, le=25)
+    skill_workers: int = Field(2, ge=1, le=8,
+        validation_alias=AliasChoices("SKILL_MAX_CONCURRENCY", "SKILL_WORKERS"))
+    skill_chars: int = Field(6000, ge=1, le=1000000,
+        validation_alias=AliasChoices("SKILL_MAX_DESCRIPTION_CHARS", "SKILL_CHARS"))
+    skill_input_tokens: int = Field(12000, ge=1, le=1000000,
+        validation_alias=AliasChoices("SKILL_MAX_ESTIMATED_INPUT_TOKENS", "SKILL_INPUT_TOKENS"))
+    skill_output_tokens: int = Field(8192, ge=1, le=1000000,
+        validation_alias=AliasChoices("SKILL_MAX_OUTPUT_TOKENS", "SKILL_OUTPUT_TOKENS"))
+    skill_attempts: int = Field(2, ge=1, le=2,
+        validation_alias=AliasChoices("SKILL_MAX_BATCH_ATTEMPTS", "SKILL_ATTEMPTS"))
+    skill_calls: int = Field(24, ge=0, le=1000,
+        validation_alias=AliasChoices("SKILL_MAX_TOTAL_LLM_CALLS", "SKILL_CALLS"))
+    skill_rpm: int = Field(0, ge=0, le=1000000)
+    skill_tpm: int = Field(0, ge=0, le=1000000)
     batch_size: int = Field(5, ge=1, le=50)
     request_timeout: float = Field(15, ge=1, le=120)
     http_max_retries: int = Field(2, ge=0, le=5)
@@ -65,6 +86,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def consistent(self):
+        if not self.enable_parallel_skill_extraction:
+            self.skill_workers = 1
         if self.borderline_threshold >= self.relevance_threshold:
             raise ValueError("Borderline must be below acceptance")
         if (set(self.relevance_weights) != {"title", "location", "seniority", "skills", "work_mode"}

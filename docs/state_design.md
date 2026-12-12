@@ -1,6 +1,6 @@
 # TalentScout agent state
 
-## Implemented through Phase 7
+## Implemented through Phase 9
 
 The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
 AgentService creates a run and thread. Begin sets running. Intake and reassess
@@ -37,8 +37,25 @@ flowchart TD
     Adapt -->|permitted pages| Select
     Adapt -->|no useful change| FinalizeEvidence
     FinalizeEvidence --> AnalyzeDemand --> NormalizeSalaries
-    NormalizeSalaries --> AnalyzeCompensation --> BuildEvidence --> End
+    NormalizeSalaries --> AnalyzeCompensation --> BuildEvidence
+    BuildEvidence -->|disabled| EvaluateConfidence
+    BuildEvidence -->|enabled| PrepareSkills --> ScheduleSkills
+    ScheduleSkills -->|bounded Send wave| ExtractSkills
+    ExtractSkills -->|fan in| ScheduleSkills
+    ScheduleSkills -->|done or blocked| AggregateSkills --> EvaluateConfidence
+    EvaluateConfidence --> BuildUncertainty --> DetermineOutlook --> ValidateConfidence
+    ValidateConfidence --> ReportInputsReady --> End
 ```
+
+[Skill intelligence](skill_intelligence.md) runs on dataset.postings. The retrieval
+dataset remains a snapshot. AggregateSkills updates the top-level quality report,
+preserves demand and compensation evidence, and replaces the skills.* metrics.
+A populated skill_analysis marks the end of this optional stage.
+
+[Confidence and hiring outlook](confidence_and_hiring_outlook.md) consume the
+same checkpoint on both paths. A validated confidence_summary indicates that
+report inputs are ready. The graph leaves final_brief and verification_result
+unset. It preserves the retrieval status and provider ledger.
 
 ## Future pipeline
 
@@ -64,7 +81,7 @@ flowchart TD
     Filter --> Quality
     Skills --> Quality
     Quality --> Evidence
-    Evidence --> Draft --> Enrich --> Verify
+    Evidence --> Confidence --> Uncertainty --> Outlook --> Validate --> Draft --> Enrich --> Verify
     Verify -->|verified| Publish
     Verify -->|unresolved| Review
 ```
@@ -101,23 +118,28 @@ TypedDict gives each graph channel a name and type while letting a node submit o
 | dataset | Finalize evidence | CLI | Replace | Validated evidence with source call IDs and diagnostics |
 | raw_postings | Execute | Filter, quality | Replace | Normalized postings keyed by exact ID before storage |
 | relevant_postings | Filter | Analyse, quality, verify | Replace | Unique sample keyed logically by posting ID |
-| batch_results | Batch workers | Skills, quality | Merge by batch ID | Collect independent extraction results |
+| skill_plan | Prepare and schedule skills | Send, aggregate | Replace | Submitted text, original batches, pending and active IDs, blocked and truncated IDs, budget |
+| batch_results | Extract skills | Scheduler, aggregate skills | Merge by batch ID | Collect independent extraction results |
 | analysis_reference | Analyze demand | Demand, evidence | Set once | UTC timestamp of evidence finalization |
 | analytics_status | Build evidence | CLI, consumers | Replace | Distinguish analytics readiness from retrieval status |
 | demand_analysis | Analyze demand | Build evidence, CLI | Replace | Ranked groups, distributions and membership |
 | normalized_salaries | Normalize salaries | Analyze compensation, build evidence | Replace | One record per retained posting including exclusions |
 | compensation_analysis | Compensation | Evidence, enrich | Replace | Retain comparable statistics and exclusions |
-| skill_analysis | Skills | Evidence, quality | Replace | Track skill frequencies and failures |
-| data_quality | Quality | Evidence, enrich | Replace | Show missingness and coverage |
-| evidence_records | Build evidence | CLI, future verification | Replace | Stable metric IDs, computation and posting references |
+| skill_analysis | Aggregate skills | Evidence, quality | Replace | Track skill frequencies and failures |
+| data_quality | Quality, aggregate skills | Evidence, enrich | Replace | Show missingness and coverage |
+| evidence_records | Build evidence, aggregate skills | CLI, future verification | Replace | Stable metric IDs, computation and posting references |
 | verification_result | Verify | Router, publish | Replace | Record invalid claims and corrections |
-| confidence_assessments | Evidence | Enrich, verify | Replace | Map metric or claim ID to coverage and limitations |
+| confidence_assessments, confidence_policy_version | Evaluate confidence | Uncertainty, outlook, validation | Replace | Stable metric keys, evidence IDs, counts, base and final strength |
+| confidence_warnings | Evaluate confidence | Validation, CLI | Replace | Per-metric evidence mismatches also enter the deduplicated warnings channel |
+| confidence_limitations | Build uncertainty | Validation | Replace | Prioritized limitations with counts and affected metrics |
+| hiring_outlook | Determine outlook | Validation | Replace | One qualified label, indicators and missing comparisons |
+| confidence_summary | Validate confidence | CLI, future reporting | Replace | Validated assessments, outlook, major limitations and evidence IDs |
 | final_brief | Enrich | Verify, publish | Replace | Hold complete report pending verification |
 | assumptions | Coordinator | Enrich | Replace | Record explicit decisions |
 | warnings | Any node | Monitor, enrich | Merge distinct text | Keep nonfatal issues across retries |
 | errors | Coordinator | Monitor, router | Replace | Record sanitized failures |
 | execution_events | Event coordinator | Monitor, SSE | Merge by ID and sequence | Replay public progress in order |
-| provider_usage | Usage coordinator | Monitor | Replace map by call ID | Preserve measured usage without double counting |
+| provider_usage | Intake, planning, retrieval, skill scheduler | Monitor | Replace map by call ID | Preserve measured usage without double counting |
 
 ## Checkpoints and interaction
 
@@ -127,7 +149,7 @@ At a pause, save the assessment or plan and set the corresponding awaiting statu
 
 ## Replay and provenance
 
-- Return only worker deltas. Assign one stable batch ID per fixed partition of posting IDs. A retry supplies the complete replacement for that ID. Sort by ID for reproducible ordering. Schedule only one writer per batch in a step and discard stale results before merging. Start a new run if the sample changes after dispatch.
+- Return only worker deltas. Assign one stable batch ID per fixed partition of posting IDs. Replay replaces that ID. Recovery subsets receive child IDs and preserve the parent successes. Sort by ID for reproducible ordering. Schedule only one writer per batch in a step and discard stale results before merging. Start a new run if the sample changes after dispatch.
 - Assign a unique sequence slot per logical event before dispatch. Reuse the ID and slot on replay. The first event wins on either collision. Repeated warning strings collapse. Rebuild history snapshots by round or attempt and replace posting lists so a replay cannot append a page twice.
 - Map provider data into JobPosting with a stable provider-scoped ID and public permalink. Never copy request URLs or raw provider dictionaries. Supply clean public text, remove secrets from free text upstream and use trusted templates for event messages. Metadata permits only selected counters and a retry flag. Format an event with model_dump_json() for a future SSE data line.
 - Retain missing or malformed salary inputs for review. Use explicit exclusions for unusable ranges. Percentages are on a 0–100 scale and null for empty denominators. Disclosure uses all eligible compensation postings, skills use eligible analysed postings, extraction coverage uses eligible extraction inputs and confidence uses the eligible sample.

@@ -7,7 +7,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from app.agent.nodes import analytics, planning, preparation, retrieval
+from app.agent.nodes import analytics, confidence_analysis, planning, preparation, retrieval, skill_analysis
 from app.agent.nodes.intake import evaluate, events
 from app.agent.policy import CURRENCIES
 from app.agent.routing import route
@@ -118,6 +118,9 @@ def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
             graph.add_node(node.__name__, partial(node, cfg=settings))
             graph.add_edge(previous, node.__name__)
             previous = node.__name__
-        graph.add_edge(previous, END)
+        if settings.skills_enabled:
+            skill_analysis.attach(graph, previous, settings)
+            previous = "aggregate_skills"
+        confidence_analysis.attach(graph, previous, settings)
     graph.add_edge("unresolved", END)
     return graph.compile(checkpointer=saver)

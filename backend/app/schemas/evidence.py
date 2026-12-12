@@ -8,7 +8,7 @@ from .common import IDs, ConfidenceLevel, Count, DomainModel, Percentage, Text, 
 class EvidenceReference(DomainModel):
     posting_id: Text
     provider: Text
-    source_url: Annotated[str, AfterValidator(vacancy_url)]
+    source_url: Annotated[str, AfterValidator(vacancy_url)] | None
     excerpt: Text | None = None
     field_reference: Text | None = None
 
@@ -36,6 +36,16 @@ class EvidenceRecord(DomainModel):
 
 
 class ConfidenceAssessment(DomainModel):
+    assessment_id: Text
+    metric_id: Text
+    base_level: ConfidenceLevel
+    evidence_ids: IDs
+    rules: list[Text]
+    downgrade_reasons: list[Text]
+    available: bool
+    quality_counts: dict[Text, Count] = Field(default_factory=dict)
+    eligible_extraction_coverage: Percentage | None = None
+    validation_warnings: list[Text] = Field(default_factory=list)
     level: ConfidenceLevel
     supporting_sample_size: Count
     eligible_sample_size: Count
@@ -46,6 +56,8 @@ class ConfidenceAssessment(DomainModel):
     @model_validator(mode="after")
     def validate_coverage(self):
         check_sample(self.supporting_sample_size, self.eligible_sample_size, self.coverage_percentage)
+        if self.eligible_sample_size and self.coverage_percentage != 100 * self.supporting_sample_size / self.eligible_sample_size:
+            raise ValueError("Incorrect confidence denominator")
         return self
 
 

@@ -7,6 +7,8 @@ from .common import (
     IDs, Amount, Count, Currency, DomainModel, Label, Percentage, SalaryPeriod,
     Text, check_sample,
 )
+from .skill_extraction import ExtractedSkill
+from .execution import ProviderUsage
 from .job_posting import NormalizedSalary
 
 
@@ -153,6 +155,11 @@ class CompensationAnalysis(DomainModel):
 
 
 class SkillFrequency(DomainModel):
+    category: Label = "other"
+    classification_ids: dict[str, IDs] = Field(default_factory=dict)
+    classification_counts: dict[str, Count] = Field(default_factory=dict)
+    excerpts: dict[str, list[Text]] = Field(default_factory=dict)
+    dataset_percentage: Percentage | None = None
     canonical_name: Label
     aliases: list[Label] = Field(default_factory=list)
     supporting_count: Count
@@ -162,6 +169,14 @@ class SkillFrequency(DomainModel):
 
     @model_validator(mode="after")
     def check_counts(self):
+        if self.classification_ids:
+            if not self.eligible_analysed or self.percentage != 100 * self.supporting_count / self.eligible_analysed:
+                raise ValueError("Invalid skill frequency")
+            ids = self.classification_ids
+            if (set(ids) != {"required", "preferred", "unspecified"}
+                    or sorted(sum(ids.values(), [])) != sorted(self.supporting_posting_ids)
+                    or self.classification_counts != {k: len(v) for k, v in ids.items()}):
+                raise ValueError("Skill classification totals disagree")
         check_sample(self.supporting_count, self.eligible_analysed, self.percentage)
         if len(self.supporting_posting_ids) != self.supporting_count:
             raise ValueError("Skill support must match posting IDs")
@@ -169,6 +184,17 @@ class SkillFrequency(DomainModel):
 
 
 class SkillAnalysis(DomainModel):
+    total_relevant: Count = 0
+    successful_ids: IDs = Field(default_factory=list)
+    failed_ids: IDs = Field(default_factory=list)
+    unprocessed_ids: IDs = Field(default_factory=list)
+    ineligible_ids: IDs = Field(default_factory=list)
+    extraction_coverage: Percentage | None = None
+    dataset_coverage: Percentage | None = None
+    category_counts: dict[str, Count] = Field(default_factory=dict)
+    technical: list[Label] = Field(default_factory=list)
+    soft: list[Label] = Field(default_factory=list)
+    duration_seconds: Amount = 0
     total_eligible: Count
     successfully_analysed: Count
     failed_extractions: Count
@@ -179,21 +205,41 @@ class SkillAnalysis(DomainModel):
 
     @model_validator(mode="after")
     def sample_bounds(self):
+        if self.total_relevant:
+            ids = self.successful_ids + self.failed_ids + self.unprocessed_ids + self.ineligible_ids
+            if (len(set(ids)) != len(ids) or len(ids) != self.total_relevant
+                    or self.total_eligible + len(self.ineligible_ids) != self.total_relevant
+                    or len(self.successful_ids) != self.successfully_analysed
+                    or len(self.failed_ids) != self.failed_extractions):
+                raise ValueError("Invalid skill population")
         if self.successfully_analysed + self.failed_extractions > self.total_eligible:
             raise ValueError("Extractions exceed eligible postings")
+        success = set(self.successful_ids)
+        if self.total_relevant:
+            if (self.dataset_coverage != 100 * len(success) / self.total_relevant
+                    or self.extraction_coverage != (100 * len(success) / self.total_eligible
+                                                   if self.total_eligible else None)):
+                raise ValueError("Invalid coverage")
         for skill in self.frequencies + self.required + self.preferred:
+            if self.total_relevant and (skill.eligible_analysed != len(success)
+                                        or not set(skill.supporting_posting_ids) <= success):
+                raise ValueError("Skill support outside successful sample")
             if skill.eligible_analysed > self.successfully_analysed:
                 raise ValueError("Skill denominator exceeds successful extractions")
         return self
 
 
 class SkillExtraction(DomainModel):
+    mentions: list[ExtractedSkill] = Field(default_factory=list)
     required: list[Label] = Field(default_factory=list)
     preferred: list[Label] = Field(default_factory=list)
     unspecified: list[Label] = Field(default_factory=list)
 
 
 class BatchAnalysisResult(DomainModel):
+    usage: ProviderUsage | None = None
+    issue: Text | None = None
+    started_at: AwareDatetime | None = None
     batch_id: Text
     posting_ids: IDs = Field(min_length=1)
     extraction_results: dict[Text, SkillExtraction]

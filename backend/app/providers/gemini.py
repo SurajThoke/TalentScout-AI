@@ -16,7 +16,7 @@ from app.providers.errors import (
 )
 
 
-def create_model(settings: Settings) -> ChatGoogleGenerativeAI:
+def create_model(settings: Settings, *, output_tokens: int | None = None) -> ChatGoogleGenerativeAI:
     """Return a bindable model. The Google SDK counts the initial attempt."""
     key = settings.google_api_key
     if not key or not key.get_secret_value().strip() or not settings.gemini_model:
@@ -25,6 +25,7 @@ def create_model(settings: Settings) -> ChatGoogleGenerativeAI:
         return ChatGoogleGenerativeAI(
             model=settings.gemini_model, api_key=key, vertexai=False,
             temperature=settings.llm_temperature, timeout=settings.llm_timeout,
+            **({"max_output_tokens": output_tokens} if output_tokens else {}),
             max_retries=settings.llm_max_retries + 1,
         )
     except Exception:
@@ -41,13 +42,24 @@ def invoke(model: Runnable, prompt: str | list) -> tuple[Any, dict | None]:
         raise ProviderRateLimitError() from None
     except (GoogleTimeoutError, TimeoutError):
         raise ProviderTimeoutError() from None
-    except (GoogleConnectionError, GoogleAPIError, OSError):
+    except (GoogleConnectionError, GoogleAPIError, OSError) as exc:
+        if any(word in str(exc).lower() for word in ("api_key_invalid", "api key not valid")):
+            raise ProviderAuthenticationError() from None
+        if any(word in str(exc).lower() for word in ("context length", "token limit", "too many tokens")):
+            raise ProviderResponseError() from None
         raise ProviderUnavailableError() from None
     except Exception:
         raise ProviderResponseError("Gemini request failed. Verify model access and input.") from None
 
     if isinstance(result, dict) and "raw" in result:
+        metadata = getattr(result["raw"], "response_metadata", None) or {}
+        if str(metadata.get("finish_reason", "")).upper().endswith("MAX_TOKENS"):
+            result = {**result, "parsed": None}
         if result.get("parsing_error") or result.get("parsed") is None:
-            raise ProviderResponseError()
+            error = ProviderResponseError()
+            usage = getattr(result["raw"], "usage_metadata", None) or {}
+            error.tokens = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
+                            if isinstance(usage.get(k), int) and usage[k] >= 0}
+            raise error
         return result["parsed"], getattr(result["raw"], "usage_metadata", None)
     return result, getattr(result, "usage_metadata", None)

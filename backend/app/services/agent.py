@@ -7,17 +7,18 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.types import Command, StateSnapshot
 
 from app import schemas as s
+from app.schemas.confidence import ConfidenceSummary, Limitation, QualifiedOutlook
 from app.schemas import preparation as prep
 from app.agent.graph import build_graph, exchange_for
 from app.agent.nodes.planning import decision
 from app.agent.state import AgentState, create_initial_state
 from app.config import Settings
-from app.schemas.common import (ExecutionEventType, RunStatus, SalarySource, SearchAttemptStatus,
+from app.schemas.common import (ConfidenceLevel, HiringOutlook, ExecutionEventType, RunStatus, SalarySource, SearchAttemptStatus,
                                 SeniorityLevel, WorkMode)
 
 
 def config(thread_id: str) -> dict:
-    return {"configurable": {"thread_id": thread_id}, "recursion_limit": 128}
+    return {"configurable": {"thread_id": thread_id}, "recursion_limit": 2200}
 
 
 class AgentService:
@@ -25,8 +26,9 @@ class AgentService:
 
     def __init__(self, settings: Settings | None = None, *, intake_only=False):
         self.settings = settings or Settings()
-        types = (RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
-                 s.NormalizedSalary, s.DemandAnalysis, s.CompensationAnalysis, s.EvidenceRecord,
+        types = (ConfidenceLevel, HiringOutlook, ConfidenceSummary, Limitation, QualifiedOutlook, s.ConfidenceAssessment,
+                 RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
+                 s.BatchAnalysisResult, s.SkillAnalysis, s.NormalizedSalary, s.DemandAnalysis, s.CompensationAnalysis, s.EvidenceRecord,
                  prep.Observation, prep.Duplicate, prep.RelevanceAssessment, prep.Attempt,
                  prep.EvidenceDataset, prep.EvidenceSufficiencyResult, s.DataQualityReport,
                  s.HiringRequest, s.ResearchReadyRequest, s.ClarificationResult,
