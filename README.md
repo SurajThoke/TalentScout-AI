@@ -3,7 +3,7 @@
 Evidence-driven intelligence. Smarter hiring decisions.
 
 This initialization includes a React status page and a FastAPI health endpoint.
-The agent modules are empty placeholders. No external accounts or credentials are required.
+The agent modules are placeholders. Only the optional live provider checks need credentials.
 
 ## Local setup (PowerShell)
 
@@ -34,15 +34,60 @@ the unreachable state. Restart it to restore the connection.
 
 ## Configuration
 
-Defaults work locally. To override them, copy the relevant .env.example to
-.env in the same directory and restart the server.
+Defaults work locally. Merge settings from the relevant .env.example into
+.env in the same directory and restart the server. Preserve existing values.
 
 - Frontend VITE_API_BASE_URL is the API origin without /api. Vite exposes
   VITE_ variables to the browser. Never place secrets there.
 - Backend ALLOWED_ORIGINS is a JSON array of frontend origins including
-  scheme and port. Keep any future Gemini and Adzuna keys in backend/.env.
+  scheme and port. Keep Gemini and Adzuna credentials in backend/.env.
 - Tailwind v4 runs through @tailwindcss/vite. Theme colors are in
   frontend/src/index.css. The local shadcn-style button lives in components/ui.
+
+## Live provider checks
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey)
+   for a free-tier project. Set `GOOGLE_API_KEY` (legacy `GEMINI_API_KEY` also
+   accepted) and `GEMINI_MODEL`. Choose a [free-tier model](https://ai.google.dev/gemini-api/docs/pricing)
+   supporting structured output and function calling. Leave billing disabled.
+2. [Register with Adzuna](https://developer.adzuna.com/) and copy the application
+   ID and key into `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. Verify the two-letter
+   country code in the [interactive API reference](https://developer.adzuna.com/activedocs)
+   for [job search](https://developer.adzuna.com/docs/search). The checks use
+   IN and US independently of `DEFAULT_COUNTRY`.
+3. From backend run any of these commands.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_apis.py --gemini
+.\.venv\Scripts\python.exe scripts/check_apis.py --adzuna
+.\.venv\Scripts\python.exe scripts/check_apis.py --all
+```
+
+Each full run requests three Gemini responses and two search pages of up to
+five jobs each, plus any retries. Check account quotas before repeating.
+The checks use synthetic prompts and local addition, without Search grounding.
+No checks run at startup. Exit code 1 indicates a failed capability.
+Empty coverage or absent salaries produce warnings. Salary fields can be
+estimates. URL availability counts Adzuna redirect links.
+
+### Backend settings
+
+See [the example](backend/.env.example) for defaults. Process variables override
+the backend file. Timeouts are in seconds.
+
+| Variables | Use |
+| --- | --- |
+| LLM_TEMPERATURE, LLM_TIMEOUT, LLM_MAX_RETRIES | Sampling (0–2, ignored by fixed-sampling models), timeout (1–180), SDK retries (0–5) |
+| ADZUNA_BASE_URL, DEFAULT_COUNTRY | Restricted to the official HTTPS API base to protect credentials, plus the default search market |
+| REQUEST_TIMEOUT, HTTP_MAX_RETRIES | HTTP timeout (1–120), additional transient attempts (0–5), waits capped at 10 seconds |
+| TARGET_POSTINGS, MIN_RELEVANT_POSTINGS, MAX_POSTINGS_PER_RUN | Future collection targets and cap (1–1000 each) |
+| MAX_SEARCH_RETRIES, BATCH_SIZE, LOG_LEVEL | Reserved for workflow retries (0–5), batches (1–50) and logging verbosity |
+
+For access errors check key validity, project permissions and model access.
+For 400 or 404 verify market and parameters. For 429 wait for quota recovery.
+For timeouts check outbound HTTPS and proxy settings. Keep .env untracked.
+Adzuna authenticates in the query string. Disable URL capture in proxies and
+tracing, avoid sharing raw tracebacks, and rotate exposed keys.
 
 ## Verification
 
