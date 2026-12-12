@@ -1,1 +1,88 @@
+"""Phase 4 graph. All work before interrupt is replay-safe."""
 
+from functools import partial
+from time import perf_counter
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import interrupt
+
+from app.agent.nodes.intake import evaluate, events
+from app.agent.policy import CURRENCIES
+from app.agent.routing import route
+from app.agent.state import AgentState
+from app.config import Settings
+from app.schemas import ClarificationExchange, InterruptPayload, ResearchReadyRequest
+from app.schemas.common import RunStatus
+
+
+def begin(state: AgentState) -> dict:
+    return dict(status=RunStatus.RUNNING, execution_events=events(
+        state, "intake", ("run_started", "Run started."), ("node_started", "Intake started.")))
+
+
+def prepare(state: AgentState) -> dict:
+    return dict(status=RunStatus.AWAITING_CLARIFICATION,
+                clarification_round=state["clarification_round"] + 1,
+                execution_events=events(state, "prepare",
+                    ("clarification_requested", "Questions ready."),
+                    ("run_paused", "Waiting for clarification.")))
+
+
+def exchange_for(state: AgentState, answers: list[dict]) -> ClarificationExchange:
+    """Use the resolved invariant to check completeness before committing a resume."""
+    return ClarificationExchange(questions=state["clarification_assessment"].questions,
+                                 answers=answers, round_number=state["clarification_round"],
+                                 resolved=True).model_copy(update={"resolved": False})
+
+
+def clarify(state: AgentState) -> dict:
+    payload = InterruptPayload(
+        run_id=state["run_id"], thread_id=state["thread_id"], interrupt_type="clarification",
+        clarification_round=state["clarification_round"], hiring_request=state["hiring_request"],
+        payload=state["clarification_assessment"],
+    )
+    answers = interrupt(payload.model_dump(mode="json"))
+    return dict(status=RunStatus.RUNNING,
+                clarification_history=[*state["clarification_history"], exchange_for(state, answers)],
+                execution_events=events(state, "clarify", ("clarification_received", "Answers received.")))
+
+
+def finalize(state: AgentState) -> dict:
+    started = perf_counter()
+    request = state["hiring_request"].research_ready()
+    assumptions = list(state["assumptions"])
+    if not request.preferred_currency:
+        currency = CURRENCIES[request.country_code]
+        request = ResearchReadyRequest(**{**request.model_dump(), "preferred_currency": currency})
+        assumptions.append(f"Defaulted currency to {currency} for {request.country_code}.")
+    return dict(status=RunStatus.READY_FOR_SEARCH, hiring_request=request, assumptions=assumptions,
+                execution_events=events(state, "finalize",
+                    ("request_finalized", "Hiring request validated."),
+                    ("phase_completed", "Ready for search planning."), started=started))
+
+
+def unresolved(state: AgentState) -> dict:
+    message = "Clarification limit reached. Start again with a specific job title, region and country."
+    return dict(status=RunStatus.UNRESOLVED, warnings=[message],
+                execution_events=events(state, "unresolved", ("run_failed", message)))
+
+
+def build_graph(settings: Settings, saver: InMemorySaver):
+    graph = StateGraph(AgentState)
+    graph.add_node("begin", begin)
+    graph.add_edge(START, "begin")
+    graph.add_edge("begin", "intake")
+    for name in ("intake", "reassess"):
+        graph.add_node(name, partial(evaluate, settings=settings))
+        graph.add_conditional_edges(name, partial(route, limit=settings.max_clarification_rounds),
+                                    ["prepare", "finalize", "unresolved", END])
+    graph.add_node("prepare", prepare)
+    graph.add_node("clarify", clarify)
+    graph.add_edge("prepare", "clarify")
+    graph.add_edge("clarify", "reassess")
+    graph.add_node("finalize", finalize)
+    graph.add_node("unresolved", unresolved)
+    graph.add_edge("finalize", END)
+    graph.add_edge("unresolved", END)
+    return graph.compile(checkpointer=saver)

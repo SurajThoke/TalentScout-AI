@@ -49,6 +49,7 @@ def test_checkpoint_and_safe_keys():
     assert json.loads(payload)["thread_id"] == "t"
     serializer = JsonPlusSerializer(allowed_msgpack_modules=[
         (type(obj).__module__, type(obj).__name__)
-        for obj in (state["status"], state["hiring_request"], batch(), event(), ProviderUsage())
+        for obj in (state["status"], state["hiring_request"], batch(), event(),
+                    event().event_type, ProviderUsage())
     ])
     assert serializer.loads_typed(serializer.dumps_typed(state)) == state

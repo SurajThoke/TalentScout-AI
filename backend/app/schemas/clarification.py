@@ -1,6 +1,7 @@
 from pydantic import Field, model_validator
 
 from .common import DomainModel, InterruptType, Positive, Text
+from .hiring_request import HiringRequest
 from .search_plan import SearchPlan
 
 
@@ -58,6 +59,8 @@ class InterruptPayload(DomainModel):
     run_id: Text
     thread_id: Text
     interrupt_type: InterruptType
+    clarification_round: Positive | None = None
+    hiring_request: HiringRequest | None = None
     payload: ClarificationResult | SearchPlan
 
     @model_validator(mode="after")

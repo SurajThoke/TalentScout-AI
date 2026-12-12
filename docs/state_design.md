@@ -1,8 +1,21 @@
-# Phase 3 agent state
+# TalentScout agent state
 
-## Planned architecture
+## Implemented in Phase 4
 
-These nodes describe future work. Phase 3 supplies contracts and reducers only.
+The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
+AgentService creates a run and thread. Begin sets running. Intake and reassess
+write hiring_request, clarification_assessment and measured provider_usage.
+Prepare increments clarification_round and sets awaiting_clarification.
+Clarify records the validated exchange after interrupt returns. Reassess
+marks the exchange resolved only when the request passes all checks.
+Finalize writes the validated ResearchReadyRequest, assumptions and ready_for_search.
+Unresolved requests end with a warning. Provider failures end with failed and a
+sanitized error. No Phase 4 path sets completed or updates search_retry_count.
+
+## Future pipeline
+
+The diagram below sketches later stages. The implemented clarification loop
+returns to reassessment and the current graph ends before planning.
 
 ```mermaid
 flowchart TD

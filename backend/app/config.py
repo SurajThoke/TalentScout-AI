@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     default_country: str = Field("in", pattern="^[a-zA-Z]{2}$")
     target_postings: int = Field(30, ge=1, le=1000)
     min_relevant_postings: int = Field(10, ge=1, le=1000)
+    max_clarification_rounds: int = Field(2, ge=1, le=5)
     max_search_retries: int = Field(2, ge=0, le=5)
     max_postings_per_run: int = Field(50, ge=1, le=1000)
     batch_size: int = Field(5, ge=1, le=50)
