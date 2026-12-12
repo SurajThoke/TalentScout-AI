@@ -1,6 +1,6 @@
 # TalentScout agent state
 
-## Implemented through Phase 6
+## Implemented through Phase 7
 
 The [interactive graph](human_in_the_loop.md) uses AgentState with InMemorySaver.
 AgentService creates a run and thread. Begin sets running. Intake and reassess
@@ -13,7 +13,9 @@ Unresolved requests end with a warning. Planning and retrieval use the same
 checkpoint chain. See [search and tool calling](search_and_tool_calling.md).
 The [evidence preparation nodes](adaptive_search_and_data_quality.md) reuse this chain.
 The outer status preserves retrieval_complete or failed for existing callers.
-Read dataset.status for evidence_ready or no_evidence. No node sets completed.
+Read dataset.status for evidence_ready or no_evidence. The separate analytics_status
+becomes analytics_ready or partial after [local calculations](analytics_methodology.md).
+An empty sample still has valid counts. No node sets completed.
 
 ```mermaid
 flowchart TD
@@ -27,15 +29,15 @@ flowchart TD
     Select -->|one correction| Select
     Select -->|valid calls| Execute[Execute and normalize one page]
     Execute -->|queued| Execute
-    Execute -->|continue| Select
-    Select -->|stop| Finish
+    Select -->|no valid calls| Finish
     Execute -->|stop| Finish
     Finish --> Deduplicate --> EvaluateRelevance --> AssessQuality --> AssessSufficiency
     AssessSufficiency -->|minimum met or blocked| FinalizeEvidence
     AssessSufficiency -->|short and resources available| Adapt
     Adapt -->|permitted pages| Select
     Adapt -->|no useful change| FinalizeEvidence
-    FinalizeEvidence --> End
+    FinalizeEvidence --> AnalyzeDemand --> NormalizeSalaries
+    NormalizeSalaries --> AnalyzeCompensation --> BuildEvidence --> End
 ```
 
 ## Future pipeline
@@ -71,7 +73,7 @@ flowchart TD
 
 TypedDict gives each graph channel a name and type while letting a node submit only its changed keys. Pydantic validates nested domain objects at intake, provider mapping, model output and persistence boundaries. A TypedDict alone performs no runtime validation. Use TypeAdapter(AgentState) for full JSON snapshots. Use a single owner for each replacement channel per graph step.
 
-| State field | Future writer | Future readers | Update | Purpose |
+| State field | Writer | Readers | Update | Purpose |
 |---|---|---|---|---|
 | run_id | Start | All | Set once | Correlate one execution |
 | thread_id | Start | Resume, monitor | Set once | Select the session checkpoint chain |
@@ -100,11 +102,14 @@ TypedDict gives each graph channel a name and type while letting a node submit o
 | raw_postings | Execute | Filter, quality | Replace | Normalized postings keyed by exact ID before storage |
 | relevant_postings | Filter | Analyse, quality, verify | Replace | Unique sample keyed logically by posting ID |
 | batch_results | Batch workers | Skills, quality | Merge by batch ID | Collect independent extraction results |
-| demand_analysis | Demand | Evidence, draft | Replace | Retain counts and distributions |
+| analysis_reference | Analyze demand | Demand, evidence | Set once | UTC timestamp of evidence finalization |
+| analytics_status | Build evidence | CLI, consumers | Replace | Distinguish analytics readiness from retrieval status |
+| demand_analysis | Analyze demand | Build evidence, CLI | Replace | Ranked groups, distributions and membership |
+| normalized_salaries | Normalize salaries | Analyze compensation, build evidence | Replace | One record per retained posting including exclusions |
 | compensation_analysis | Compensation | Evidence, enrich | Replace | Retain comparable statistics and exclusions |
 | skill_analysis | Skills | Evidence, quality | Replace | Track skill frequencies and failures |
 | data_quality | Quality | Evidence, enrich | Replace | Show missingness and coverage |
-| evidence_records | Evidence | Draft, enrich, verify | Replace | Resolve metric IDs to samples and sources |
+| evidence_records | Build evidence | CLI, future verification | Replace | Stable metric IDs, computation and posting references |
 | verification_result | Verify | Router, publish | Replace | Record invalid claims and corrections |
 | confidence_assessments | Evidence | Enrich, verify | Replace | Map metric or claim ID to coverage and limitations |
 | final_brief | Enrich | Verify, publish | Replace | Hold complete report pending verification |

@@ -17,6 +17,79 @@ from app.schemas.common import RunStatus
 from app.services.agent import AgentService
 
 
+def display_number(value, suffix=""):
+    return "N/A" if value is None else f"{value:,.2f}{suffix}"
+
+
+def show_analytics(demand, pay, salaries, evidence):
+    print("Relevant postings", demand.total_relevant_unique, "unique employers", demand.unique_employers)
+    print("UTC reference", demand.reference_time.isoformat(), "search windows (days)", demand.search_windows_days)
+    print("Last 7 / 14 / 30 days", demand.last_7_days, demand.last_14_days, demand.last_30_days)
+    print("Exclusive age buckets (days)", demand.freshness_buckets)
+    for label, groups in (("Top employers", demand.employers), ("Top titles", demand.titles)):
+        print(label, "(% of all retained postings)")
+        for group in groups[:5]:
+            print(" ", json.dumps(group.display_name), group.count, display_number(group.percentage, "%"))
+    for note in demand.limitations:
+        print(note)
+    if pay:
+        print("Any salary", display_number(pay.availability_percentage, "%"),
+              "disclosed", display_number(pay.disclosure_percentage, "%"),
+              "estimated", pay.provider_estimated, display_number(pay.estimated_percentage, "%"))
+        print("Usable disclosed", pay.usable_normalized, display_number(pay.usable_percentage, "%"),
+              "units", pay.currency or "N/A", pay.period or "N/A")
+        print("Median", display_number(pay.median), "middle 50% (P25 to P75)",
+              display_number(pay.percentile_25), "to", display_number(pay.percentile_75))
+        print("Primary exclusions", pay.exclusion_counts)
+        print("Flags", {name: len(ids) for name, ids in pay.diagnostics.items()})
+        est = pay.estimates
+        print("Usable estimates only", est.sample_count, "median", display_number(est.median),
+              est.currency or "N/A", est.period or "N/A")
+        print(pay.methodology, *pay.limitations, est.limitation)
+        for note in sorted({a for row in salaries for a in row.conversion_assumptions}):
+            print(note)
+    else:
+        print("Compensation N/A")
+    print("Metric evidence records", len(evidence))
+    for item in evidence:
+        if item.metric_id in {"demand.total_relevant_unique", "demand.unique_employers",
+                              "salary.disclosure_percentage", "compensation.salary.median",
+                              "compensation.estimate.median"}:
+            print(item.metric_id, "support", item.supporting_count, "/", item.eligible_count,
+                  "source links", len(item.references))
+
+
+def analytics_demo():
+    from datetime import datetime, timedelta, timezone
+
+    from app.analytics import compensation, demand, evidence_builder, salary_normalization
+    from app.schemas import JobPosting, SearchPlan
+
+    print("SYNTHETIC OFFLINE ANALYTICS ONLY - no real market evidence")
+    cfg = Settings(_env_file=None)
+    now = datetime(2026, 1, 31, tzinfo=timezone.utc)
+    plan = SearchPlan(primary_title="Data Analyst", alternative_titles=["Analyst Data"],
+                      location="Bangalore", country_code="IN", preferred_currency="INR",
+                      target_postings=300, min_relevant_postings=50, max_age_days=90, strategy="Fixture only")
+    rows = []
+    for i in range(300):
+        salary = dict(minimum=40000+i*100, maximum=50000+i*100, period="monthly", currency="INR",
+                      source="provider-estimated" if i % 5 == 1 else "employer-disclosed")
+        rows.append(JobPosting(posting_id=f"demo-{i}", provider="synthetic", retrieved_at=now,
+                               title="Data Analyst" if i % 3 else "Analyst Data",
+                               published_at=now-timedelta(days=i % 45), location=plan.location,
+                               company_name=f"Fixture {i % 12}", salary=salary if i % 5 else None))
+    start = perf_counter()
+    result = demand.analyze(rows, plan, now, [90])
+    records = salary_normalization.normalize_all(rows, plan.preferred_currency, cfg)
+    pay = compensation.analyze(records, plan.preferred_currency, cfg)
+    evidence = evidence_builder.build(rows, result, records, pay)
+    elapsed = perf_counter()-start
+    show_analytics(result, pay, records, evidence)
+    print(f"Local analytics including evidence for {len(rows)} synthetic postings took {elapsed:.6f}s")
+    return 0
+
+
 def show_evidence(state):
     data = state["dataset"]
     if not data:
@@ -34,6 +107,10 @@ def show_evidence(state):
         group = [a for a in data.assessments if (a.classification == "relevant") == keep]
         for a in group[:3]:
             print(a.classification, a.score, json.dumps(titles[a.posting_id][:100]), a.explanation)
+
+
+    show_analytics(state["demand_analysis"], state["compensation_analysis"],
+                   state["normalized_salaries"], state["evidence_records"])
 
 
 def offline_demo():
@@ -76,8 +153,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true", help="One live search of up to five jobs")
     parser.add_argument("--offline-demo", action="store_true", help="Synthetic adaptive run without network")
+    parser.add_argument("--analytics-demo", action="store_true", help="Local synthetic 300-posting benchmark")
     parser.add_argument("request", nargs="*")
     options = parser.parse_args()
+    if options.analytics_demo:
+        return analytics_demo()
     if options.offline_demo:
         return offline_demo()
     cfg = Settings()

@@ -1,6 +1,7 @@
 from datetime import date
+from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
 from .common import (
     IDs, Amount, Count, Currency, DomainModel, Label, Percentage, SalaryPeriod,
@@ -22,7 +23,33 @@ class Freshness(DomainModel):
         return self
 
 
+class Frequency(DomainModel):
+    canonical: Text
+    display_name: Text
+    aliases: list[Text]
+    category: Literal["employer", "primary", "alternative", "other"]
+    count: Count
+    percentage: Percentage
+    supporting_posting_ids: IDs
+
+    @model_validator(mode="after")
+    def check_ids(self):
+        if self.count != len(self.supporting_posting_ids):
+            raise ValueError("Frequency count differs from support")
+        return self
+
+
 class DemandAnalysis(Freshness):
+    reference_time: AwareDatetime | None = None
+    search_windows_days: list[int] = Field(default_factory=list)
+    known_employer_count: Count = 0
+    older_than_30_days: Count = 0
+    freshness_buckets: dict[Text, Count] = Field(default_factory=dict)
+    employers: list[Frequency] = Field(default_factory=list)
+    titles: list[Frequency] = Field(default_factory=list)
+    distributions: dict[Text, dict[Text, Count]] = Field(default_factory=dict)
+    metric_support: dict[Text, IDs] = Field(default_factory=dict)
+    limitations: list[Text] = Field(default_factory=list)
     total_relevant_unique: Count
     unique_employers: Count
     top_employers: dict[Label, Count]
@@ -36,10 +63,50 @@ class DemandAnalysis(Freshness):
         if max(self.unique_employers + self.missing_employer_count,
                self.last_30_days + self.missing_date_count) > self.total_relevant_unique:
             raise ValueError("Employer or date counts exceed sample")
+        if self.reference_time is not None and (
+                len(self.supporting_posting_ids) != self.total_relevant_unique
+                or self.known_employer_count + self.missing_employer_count != self.total_relevant_unique
+                or self.last_30_days + self.older_than_30_days + self.missing_date_count != self.total_relevant_unique
+                or sum(self.freshness_buckets.values()) != self.total_relevant_unique
+                or sum(self.title_distribution.values()) != self.total_relevant_unique
+                or len(self.employers) != self.unique_employers
+                or sum(g.count for g in self.employers) != self.known_employer_count):
+            raise ValueError("Demand distributions do not reconcile")
         return self
 
 
+class EstimateSummary(DomainModel):
+    sample_count: Count
+    supporting_posting_ids: IDs
+    median: Amount | None
+    percentile_25: Amount | None
+    percentile_75: Amount | None
+    currency: Currency | None
+    period: SalaryPeriod | None
+    limitation: Text
+
+
+class SalaryBin(DomainModel):
+    lower: Amount
+    upper: Amount
+    upper_inclusive: bool
+    count: Count
+    supporting_posting_ids: IDs
+
+
 class CompensationAnalysis(DomainModel):
+    histogram: list[SalaryBin] = Field(default_factory=list)
+    salary_available: Count = 0
+    missing_salary: Count = 0
+    unknown_source: Count = 0
+    availability_percentage: Percentage | None = None
+    usable_percentage: Percentage | None = None
+    estimated_percentage: Percentage | None = None
+    middle_50: tuple[Amount, Amount] | None = None
+    estimates: EstimateSummary | None = None
+    source_distribution: dict[Text, Count] = Field(default_factory=dict)
+    exclusion_counts: dict[Text, Count] = Field(default_factory=dict)
+    diagnostics: dict[Text, IDs] = Field(default_factory=dict)
     total_eligible: Count
     employer_disclosed: Count
     provider_estimated: Count
@@ -68,6 +135,20 @@ class CompensationAnalysis(DomainModel):
             raise ValueError("Invalid statistics or sample size")
         if any(not row.exclusion_reason for row in self.excluded_records):
             raise ValueError("Missing exclusion reason")
+        if self.estimates is not None and (
+                self.salary_available + self.missing_salary != self.total_eligible
+                or self.salary_available != self.employer_disclosed + self.provider_estimated + self.unknown_source
+                or self.usable_normalized != len(self.supporting_posting_ids)
+                or self.usable_normalized > self.employer_disclosed
+                or self.estimates.sample_count != len(self.estimates.supporting_posting_ids)
+                or self.estimates.sample_count > self.provider_estimated
+                or len(self.excluded_records) + self.usable_normalized != self.total_eligible):
+            raise ValueError("Inconsistent compensation counts")
+        if self.estimates is not None:
+            ids = [pid for bucket in self.histogram for pid in bucket.supporting_posting_ids]
+            if (sorted(ids) != sorted(self.supporting_posting_ids)
+                    or any(b.count != len(b.supporting_posting_ids) for b in self.histogram)):
+                raise ValueError("Histogram differs from disclosed sample")
         return self
 
 

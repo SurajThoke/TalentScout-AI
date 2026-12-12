@@ -439,3 +439,38 @@ def test_duplicate_heavy_final_evidence(setup, synthetic_duplicate_pages):
     assert len({p.company_name for p in data.postings}) == 55
     assert all(p.title == ROLE for p in data.postings)
     assert q.acceptance_rate == 78.57 and data.sufficiency.minimum_met
+    assert state["demand_analysis"].total_relevant_unique == state["compensation_analysis"].total_eligible == 55
+
+
+@pytest.mark.parametrize("empty,fail", [(False, False), (True, False), (False, True)])
+def test_local_analytics_after_approval(setup, monkeypatch, empty, fail):
+    from app.agent.nodes.analytics import build_evidence
+
+    if fail:
+        def broken(*args):
+            raise ValueError("private provider detail")
+        monkeypatch.setattr("app.analytics.compensation.analyze", broken)
+    from datetime import datetime, timezone
+
+    dated = dict(GOOD, created=datetime.now(timezone.utc).isoformat(),
+                 redirect_url="https://example.org/jobs?id=77")
+    svc, model, requests = setup([{**PLAN, "alternative_titles": []}, ai(call())],
+                                 [{"results": [] if empty else [dated]}], approval=True)
+    pause = svc.start(REQUEST)
+    assert not pause["evidence_records"] and not pause["demand_analysis"]
+    state = svc.resume(pause["thread_id"], {"approved": True})
+    assert len(requests) == 1 and model.invoke.call_count == 3
+    assert state["analytics_status"] == ("partial" if fail else "analytics_ready")
+    assert state["demand_analysis"].total_relevant_unique == (0 if empty else 1)
+    assert (state["compensation_analysis"] is None) == fail
+    assert sum(state["demand_analysis"].date_distribution.values()) == (0 if empty else 1)
+    assert state["final_brief"] is None
+    assert state["evidence_records"] == build_evidence(state, svc.settings)["evidence_records"]
+    events = [e.event_type for e in state["execution_events"]]
+    sequence = ["evidence_finalized", "demand_started", "demand_completed", "salary_normalization_started",
+                "salary_normalization_completed", "compensation_started", "compensation_completed",
+                "evidence_generated", "analytics_completed"]
+    assert [name for name in events if name in sequence] == sequence
+    adapter = TypeAdapter(AgentState)
+    saved = adapter.dump_json(state)
+    assert b"private provider detail" not in saved and adapter.validate_json(saved) == state

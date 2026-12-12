@@ -1,7 +1,7 @@
 """Checkpoint data only. Nodes return partial updates to the declared channels."""
 
 from datetime import datetime, timezone
-from typing import Annotated, TypedDict
+from typing import Annotated, Literal, TypedDict
 from uuid import uuid4
 
 from pydantic import AwareDatetime, TypeAdapter
@@ -66,6 +66,9 @@ class AgentState(TypedDict):
     raw_postings: list[s.JobPosting]
     relevant_postings: list[s.JobPosting]
     batch_results: Annotated[list[s.BatchAnalysisResult], merge_batches]
+    analytics_status: Literal["analytics_ready", "partial"] | None
+    analysis_reference: AwareDatetime | None
+    normalized_salaries: list[s.NormalizedSalary]
     demand_analysis: s.DemandAnalysis | None
     compensation_analysis: s.CompensationAnalysis | None
     skill_analysis: s.SkillAnalysis | None
@@ -109,6 +112,7 @@ def create_initial_state(original_input: str, *, thread_id: str | None = None) -
         raw_postings=[],
         relevant_postings=[],
         batch_results=[],
+        analytics_status=None, analysis_reference=None, normalized_salaries=[],
         demand_analysis=None,
         compensation_analysis=None,
         skill_analysis=None,

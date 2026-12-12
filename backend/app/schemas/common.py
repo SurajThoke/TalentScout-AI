@@ -132,6 +132,16 @@ class SearchAttemptStatus(StrEnum):
 
 
 class ExecutionEventType(StrEnum):
+    DEMAND_STARTED = "demand_started"
+    DEMAND_COMPLETED = "demand_completed"
+    SALARY_NORMALIZATION_STARTED = "salary_normalization_started"
+    SALARY_NORMALIZATION_COMPLETED = "salary_normalization_completed"
+    COMPENSATION_STARTED = "compensation_started"
+    COMPENSATION_COMPLETED = "compensation_completed"
+    SALARY_COVERAGE_WARNING = "salary_coverage_warning"
+    SALARY_EXCLUSION_SUMMARY = "salary_exclusion_summary"
+    EVIDENCE_GENERATED = "evidence_generated"
+    ANALYTICS_COMPLETED = "analytics_completed"
     DEDUPLICATION_STARTED = "deduplication_started"
     EXACT_DUPLICATES_IDENTIFIED = "exact_duplicates_identified"
     NEAR_DUPLICATES_IDENTIFIED = "near_duplicates_identified"

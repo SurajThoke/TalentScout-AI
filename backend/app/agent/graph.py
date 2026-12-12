@@ -7,7 +7,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
-from app.agent.nodes import planning, preparation, retrieval
+from app.agent.nodes import analytics, planning, preparation, retrieval
 from app.agent.nodes.intake import evaluate, events
 from app.agent.policy import CURRENCIES
 from app.agent.routing import route
@@ -112,6 +112,12 @@ def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
                                     ["adapt", "finalize_evidence"])
         graph.add_conditional_edges("adapt", lambda s: "select" if s["strategy"] else "finalize_evidence",
                                     ["select", "finalize_evidence"])
-        graph.add_edge("finalize_evidence", END)
+        previous = "finalize_evidence"
+        for node in (analytics.analyze_demand, analytics.normalize_salaries,
+                     analytics.analyze_compensation, analytics.build_evidence):
+            graph.add_node(node.__name__, partial(node, cfg=settings))
+            graph.add_edge(previous, node.__name__)
+            previous = node.__name__
+        graph.add_edge(previous, END)
     graph.add_edge("unresolved", END)
     return graph.compile(checkpointer=saver)

@@ -5,13 +5,20 @@ Evidence-driven intelligence. Smarter hiring decisions.
 The React status page and FastAPI health endpoint run without provider keys.
 The [research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
 [Phase 6](docs/adaptive_search_and_data_quality.md) produces traceable, filtered evidence.
-Market analytics and report generation are future work.
+[Phase 7](docs/analytics_methodology.md) calculates demand, compatible annual salary
+statistics and metric evidence locally. Skill extraction and final reporting remain future work.
 
 Run the synthetic offline walkthrough from the repository root after backend setup.
 
 ```powershell
 .\backend\.venv\Scripts\python.exe backend\scripts\test_agent.py --offline-demo
+.\backend\.venv\Scripts\python.exe backend\scripts\test_agent.py --analytics-demo
 ```
+
+The first command exercises the graph with mocked providers. The second times
+the deterministic services on 300 synthetic postings. Neither accesses live job
+data. Live runs show N/A when employer disclosure, pay period or currency
+cannot be established. See the methodology for settings and denominators.
 
 ## Local setup (PowerShell)
 

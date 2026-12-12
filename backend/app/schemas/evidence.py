@@ -1,14 +1,14 @@
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import AfterValidator, Field, model_validator
 
-from .common import IDs, ConfidenceLevel, Count, DomainModel, Percentage, PublicURL, Text, check_sample
+from .common import IDs, ConfidenceLevel, Count, DomainModel, Percentage, Text, check_sample, vacancy_url
 
 
 class EvidenceReference(DomainModel):
     posting_id: Text
     provider: Text
-    source_url: PublicURL
+    source_url: Annotated[str, AfterValidator(vacancy_url)]
     excerpt: Text | None = None
     field_reference: Text | None = None
 

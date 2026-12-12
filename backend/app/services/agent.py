@@ -26,6 +26,7 @@ class AgentService:
     def __init__(self, settings: Settings | None = None, *, intake_only=False):
         self.settings = settings or Settings()
         types = (RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
+                 s.NormalizedSalary, s.DemandAnalysis, s.CompensationAnalysis, s.EvidenceRecord,
                  prep.Observation, prep.Duplicate, prep.RelevanceAssessment, prep.Attempt,
                  prep.EvidenceDataset, prep.EvidenceSufficiencyResult, s.DataQualityReport,
                  s.HiringRequest, s.ResearchReadyRequest, s.ClarificationResult,

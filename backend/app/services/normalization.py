@@ -84,5 +84,6 @@ def normalize(rows, country):
             company_name=company, location=place, country_code=country, description=description,
             source_url=url, url_identity_safe=safe, published_at=published, retrieved_at=now, salary=salary,
             employment_type=text(row.get("contract_type")) or text(row.get("contract_time")),
+            contract_time=text(row.get("contract_time")),
         ))
     return records, warnings

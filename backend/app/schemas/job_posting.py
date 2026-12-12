@@ -73,6 +73,8 @@ class SalaryRecord(DomainModel):
 class NormalizedSalary(DomainModel):
     posting_id: Text
     original: SalaryRecord
+    origin: Literal["employer-disclosed", "provider-estimated", "unknown", "missing"] = "unknown"
+    diagnostics: list[Text] = Field(default_factory=list)
     minimum: Amount | None = None
     maximum: Amount | None = None
     midpoint: Amount | None = None
@@ -118,6 +120,7 @@ class JobPosting(DomainModel):
     published_at: AwareDatetime | None = None
     retrieved_at: AwareDatetime
     employment_type: Label | None = None
+    contract_time: Label | None = None
     seniority: SeniorityLevel | None = None
     work_mode: WorkMode | None = None
     salary: SalaryRecord | None = None
