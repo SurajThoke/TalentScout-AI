@@ -1,0 +1,81 @@
+# Phase 3 agent state
+
+## Planned architecture
+
+These nodes describe future work. Phase 3 supplies contracts and reducers only.
+
+```mermaid
+flowchart TD
+    Start --> Intake --> Assess
+    Assess -->|missing or ambiguous| Clarify[Pause for answers]
+    Clarify --> Intake
+    Assess -->|ready| Plan --> Approve[Pause for plan review]
+    Approve -->|revise| Plan
+    Approve -->|approved| Search --> Filter
+    Filter -->|too few and retries left| Broaden --> Search
+    Filter -->|sample ready or exhausted| Analyse
+    Analyse --> Demand
+    Analyse --> Compensation
+    Analyse --> Batches[Parallel skill batches]
+    Batches --> Skills
+    Demand --> Evidence
+    Compensation --> Evidence
+    Skills --> Evidence
+    Filter --> Quality
+    Skills --> Quality
+    Quality --> Evidence
+    Evidence --> Draft --> Enrich --> Verify
+    Verify -->|verified| Publish
+    Verify -->|unresolved| Review
+```
+
+## Ownership
+
+TypedDict gives each graph channel a name and type while letting a node submit only its changed keys. Pydantic validates nested domain objects at intake, provider mapping, model output and persistence boundaries. A TypedDict alone performs no runtime validation. Use TypeAdapter(AgentState) for full JSON snapshots. Use a single owner for each replacement channel per graph step.
+
+| State field | Future writer | Future readers | Update | Purpose |
+|---|---|---|---|---|
+| run_id | Start | All | Set once | Correlate one execution |
+| thread_id | Start | Resume, monitor | Set once | Select the session checkpoint chain |
+| status | Coordinator | UI, router | Replace | Distinguish pauses, work and terminal states |
+| created_at | Start | Monitor, publish | Set once | UTC start time |
+| original_input | Start | Intake, enrich | Set once | Preserve user wording |
+| hiring_request | Intake | Assess, plan | Replace | Capture interpreted fields without guessing |
+| clarification_assessment | Assess | Router, clarify | Replace | Decide whether to pause |
+| clarification_history | Clarify | Intake, enrich | Replace by round snapshot | Preserve questions and answers |
+| clarification_round | Clarify | Assess, router | Replace | Bound repeated interactions |
+| plan_approval | Approve | Router, search | Replace | Record edits and explicit consent |
+| search_plan | Plan, approve, broaden | Search, enrich | Replace | Current scope and thresholds |
+| search_attempts | Search coordinator | Broaden, enrich | Replace by attempt snapshot | Distinguish provider totals from sample yield |
+| search_retry_count | Broaden | Router | Replace | Limit extra requests |
+| raw_postings | Search coordinator | Filter, quality | Replace | Sanitized observations including real duplicates |
+| relevant_postings | Filter | Analyse, quality, verify | Replace | Unique sample keyed logically by posting ID |
+| batch_results | Batch workers | Skills, quality | Merge by batch ID | Collect independent extraction results |
+| demand_analysis | Demand | Evidence, draft | Replace | Retain counts and distributions |
+| compensation_analysis | Compensation | Evidence, enrich | Replace | Retain comparable statistics and exclusions |
+| skill_analysis | Skills | Evidence, quality | Replace | Track skill frequencies and failures |
+| data_quality | Quality | Evidence, enrich | Replace | Show missingness and coverage |
+| evidence_records | Evidence | Draft, enrich, verify | Replace | Resolve metric IDs to samples and sources |
+| verification_result | Verify | Router, publish | Replace | Record invalid claims and corrections |
+| confidence_assessments | Evidence | Enrich, verify | Replace | Map metric or claim ID to coverage and limitations |
+| final_brief | Enrich | Verify, publish | Replace | Hold complete report pending verification |
+| assumptions | Coordinator | Enrich | Replace | Record explicit decisions |
+| warnings | Any node | Monitor, enrich | Merge distinct text | Keep nonfatal issues across retries |
+| errors | Coordinator | Monitor, router | Replace | Record sanitized failures |
+| execution_events | Event coordinator | Monitor, SSE | Merge by ID and sequence | Replay public progress in order |
+| provider_usage | Usage coordinator | Monitor | Replace map by call ID | Preserve measured usage without double counting |
+
+## Checkpoints and interaction
+
+Create a fresh run and thread by default. Pass the same thread_id as the checkpointer configurable thread_id on resume. Retrieve the saved state instead of calling create_initial_state again. Scope thread lookup to the authenticated owner. IDs separate histories but confer no authorization. Persist only validated data. Keep clients, configuration, secrets and callbacks in runtime dependencies. For strict LangGraph MessagePack decoding, allowlist the domain types in use. The checkpoint test demonstrates this for a populated subset. A production store and migration policy remain future work.
+
+At a pause, save the assessment or plan and set the corresponding awaiting status. Send an InterruptPayload with matching run and thread IDs. Validate answers against that round's question IDs, accept free text and reassess. Require role, location and country before search. Validate a plan with SearchPlan.model_validate(data, context={"max_postings_per_run": settings.max_postings_per_run}) at planning and after edits. Recheck the approval and approved scope before searching. Preserve actual page inputs in attempts.
+
+## Replay and provenance
+
+- Return only worker deltas. Assign one stable batch ID per fixed partition of posting IDs. A retry supplies the complete replacement for that ID. Sort by ID for reproducible ordering. Schedule only one writer per batch in a step and discard stale results before merging. Start a new run if the sample changes after dispatch.
+- Assign a unique sequence slot per logical event before dispatch. Reuse the ID and slot on replay. The first event wins on either collision. Repeated warning strings collapse. Rebuild history snapshots by round or attempt and replace posting lists so a replay cannot append a page twice.
+- Map provider data into JobPosting with a stable provider-scoped ID and public permalink. Never copy request URLs or raw provider dictionaries. Supply clean public text, remove secrets from free text upstream and use trusted templates for event messages. Metadata permits only selected counters and a retry flag. Format an event with model_dump_json() for a future SSE data line.
+- Retain missing or malformed salary inputs for review. Use explicit exclusions for unusable ranges. Percentages are on a 0–100 scale and null for empty denominators. Disclosure uses all eligible compensation postings, skills use eligible analysed postings, extraction coverage uses eligible extraction inputs and confidence uses the eligible sample.
+- Generate BriefDraft using compact metric IDs. Enrich it with application-owned counts, confidence, notes and EvidenceRecord objects. Each insight cites evidence IDs and counts distinct supporting postings across its citations. Follow those IDs to field references, excerpts and public posting URLs. A salary band requires populated numeric compensation.salary.* evidence with matching currency/period units such as USD/annual. Omit it when unsupported.
+- Structural checks do not establish factual accuracy. The future verifier must recompute claims from the identified sample, check denominators, units, rounding, time windows and quotations, and block publication on unresolved discrepancies.
