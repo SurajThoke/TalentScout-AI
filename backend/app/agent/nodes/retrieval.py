@@ -8,6 +8,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 from pydantic import ValidationError
 
 from app.agent.nodes.intake import events
+from app.observability.runtime import tool_started
 from app.agent.nodes.planning import record_usage
 from app.providers import gemini
 from app.providers.errors import ProviderError, ProviderResponseError
@@ -149,6 +150,7 @@ def execute(state, cfg):
             state, "execute", ("tool_rejected", "Earlier result exhausted this title.")))
     start = perf_counter()
     log = events(state, "execute", ("tool_call_started", f"Searching {args.keyword}, page {args.page}."))
+    tool_started()
     message: ToolMessage = jobs_tool(cfg, left["http"]).invoke(call)
     data = json.loads(message.content)
     postings = {p.posting_id: p for p in state["raw_postings"]}

@@ -16,10 +16,9 @@ class EventMetadata(DomainModel):
     retryable: bool | None = None
 
 
-class AgentExecutionEvent(DomainModel):
+class PublicExecutionEvent(DomainModel):
     event_id: Text = Field(default_factory=lambda: str(uuid4()))
     run_id: Text
-    thread_id: Text
     sequence_number: Count
     timestamp: AwareDatetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     event_type: ExecutionEventType
@@ -27,6 +26,10 @@ class AgentExecutionEvent(DomainModel):
     message: Text = Field(max_length=500, description="Public status from a trusted template")
     duration_seconds: Amount | None = None
     metadata: EventMetadata | None = None
+
+
+class AgentExecutionEvent(PublicExecutionEvent):
+    thread_id: Text
 
 
 class ProviderUsage(DomainModel):

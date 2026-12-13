@@ -173,6 +173,12 @@ def evaluate(state: AgentState, *, settings: Settings) -> dict:
                     relevant.add("country_code")
                 parsed.ambiguous = [key for key in parsed.ambiguous if key in relevant]
         req = merge(state, answers, parsed)
+        if not history and state["hiring_request"]:
+            explicit = state["hiring_request"].model_dump(exclude_none=True, exclude_defaults=True)
+            if "location" in explicit and "country_code" not in explicit:
+                explicit["country_code"] = PLACES.get(explicit["location"].casefold(), req.country_code)
+            req = HiringRequest.model_validate({**req.model_dump(), **explicit})
+            parsed.ambiguous = [k for k in parsed.ambiguous if k not in explicit]
         result = assess(req, parsed, state["clarification_round"] + 1)
     except (ProviderError, ValidationError) as exc:
         error = type(exc).message if isinstance(exc, ProviderError) else ProviderResponseError.message

@@ -8,6 +8,7 @@ from typing import TypedDict
 
 from app.analytics.batch_planner import PROMPT, estimate, payload
 from app.providers import gemini, errors
+from app.observability.runtime import checkpoint
 from app.schemas import BatchAnalysisResult, ProviderUsage
 from app.schemas.analysis import SkillExtraction
 from app.schemas.skill_extraction import PostingSkillExtraction, SkillBatchExtraction
@@ -33,17 +34,22 @@ class Limiter:
             raise errors.ProviderConfigurationError()
         with self.lock:
             while True:
+                runtime = checkpoint()
                 now = monotonic()
                 while self.window and now - self.window[0][0] >= 60:
                     self.window.popleft()
                 if now < self.pause_until:
-                    sleep(self.pause_until - now)
+                    delay = self.pause_until - now
                 elif ((self.cfg.skill_rpm and len(self.window) >= self.cfg.skill_rpm)
                       or (self.cfg.skill_tpm and sum(n for _, n in self.window)+tokens > self.cfg.skill_tpm)):
-                    sleep(60 - (now - self.window[0][0]))
+                    delay = 60 - (now - self.window[0][0])
                 else:
                     self.window.append((now, tokens))
                     return
+                if runtime:
+                    runtime.stop.wait(delay)
+                else:
+                    sleep(delay)
 
 
 def compact(s):

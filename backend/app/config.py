@@ -9,6 +9,14 @@ from app.analytics.confidence_policy import DEFAULT, Policy
 
 
 class Settings(BaseSettings):
+    max_active_runs: int = Field(2, ge=1, le=32)
+    max_retained_runs: int = Field(20, ge=1, le=500)
+    max_request_chars: int = Field(4000, ge=1, le=10000)
+    max_run_events: int = Field(1000, ge=1, le=10000)
+    retention_minutes: int = Field(60, ge=1)
+    heartbeat_seconds: float = Field(15, gt=0, le=120)
+    provider_concurrency: int = Field(2, ge=1, le=16)
+    starts_per_hour: int = Field(20, ge=1, le=1000)
     confidence_policy: Policy = DEFAULT
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[1] / ".env",

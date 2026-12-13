@@ -108,6 +108,7 @@ class HiringOutlook(StrEnum):
 
 
 class RunStatus(StrEnum):
+    CANCELLING = "cancelling"
     CREATED = "created"
     RUNNING = "running"
     AWAITING_CLARIFICATION = "awaiting_clarification"
@@ -132,6 +133,9 @@ class SearchAttemptStatus(StrEnum):
 
 
 class ExecutionEventType(StrEnum):
+    INTERRUPT = "interrupt"
+    RUN_CANCELLING = "run_cancelling"
+    RUN_CANCELLED = "run_cancelled"
     VERIFICATION_STARTED = "verification_started"
     CLAIMS_EXTRACTED = "claims_extracted"
     NUMERICAL_VERIFICATION_COMPLETED = "numerical_verification_completed"

@@ -11,6 +11,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.config import Settings
+from app.observability.runtime import checkpoint, provider_slot
 from app.providers.errors import (
     ProviderAuthenticationError, ProviderConfigurationError, ProviderRateLimitError,
     ProviderResponseError, ProviderTimeoutError, ProviderUnavailableError,
@@ -87,7 +88,8 @@ class AdzunaClient:
             retry_after = None
             try:
                 self.request_count += 1
-                response = self.client.get(url, params=params)
+                with provider_slot():
+                    response = self.client.get(url, params=params)
             except httpx.TimeoutException:
                 error = ProviderTimeoutError()
             except httpx.TransportError:
@@ -123,5 +125,9 @@ class AdzunaClient:
                 retry_after = response.headers.get("Retry-After")
             if attempt == cfg.http_max_retries:
                 raise error
-            time.sleep(_delay(retry_after, attempt))
+            delay = _delay(retry_after, attempt)
+            if runtime := checkpoint():
+                runtime.stop.wait(delay)
+            else:
+                time.sleep(delay)
         raise ProviderUnavailableError()

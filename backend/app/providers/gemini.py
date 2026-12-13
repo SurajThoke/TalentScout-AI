@@ -10,6 +10,7 @@ from langchain_google_genai.chat_models import (
 )
 
 from app.config import Settings
+from app.observability.runtime import checkpoint, provider_slot
 from app.providers.errors import (
     ProviderError, ProviderAuthenticationError, ProviderConfigurationError, ProviderRateLimitError,
     ProviderResponseError, ProviderTimeoutError, ProviderUnavailableError,
@@ -18,16 +19,20 @@ from app.providers.errors import (
 
 def create_model(settings: Settings, *, output_tokens: int | None = None) -> ChatGoogleGenerativeAI:
     """Return a bindable model. The Google SDK counts the initial attempt."""
+    runtime = checkpoint()
     key = settings.google_api_key
     if not key or not key.get_secret_value().strip() or not settings.gemini_model:
         raise ProviderConfigurationError("Set GOOGLE_API_KEY and GEMINI_MODEL in backend/.env.")
     try:
-        return ChatGoogleGenerativeAI(
+        model = ChatGoogleGenerativeAI(
             model=settings.gemini_model, api_key=key, vertexai=False,
             temperature=settings.llm_temperature, timeout=settings.llm_timeout,
             **({"max_output_tokens": output_tokens} if output_tokens else {}),
             max_retries=settings.llm_max_retries + 1,
         )
+        if runtime:
+            runtime.clients.append(model.client)
+        return model
     except Exception:
         raise ProviderConfigurationError("Check Gemini model and client settings.") from None
 
@@ -35,7 +40,8 @@ def create_model(settings: Settings, *, output_tokens: int | None = None) -> Cha
 def invoke(model: Runnable, prompt: str | list) -> tuple[Any, dict | None]:
     """Accept plain, tool-bound or include_raw structured runnables."""
     try:
-        result = model.invoke(prompt)
+        with provider_slot():
+            result = model.invoke(prompt)
     except ProviderError:
         raise
     except (GoogleAuthenticationError, GooglePermissionDeniedError):

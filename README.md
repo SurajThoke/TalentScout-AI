@@ -3,6 +3,24 @@
 Evidence-driven intelligence. Smarter hiring decisions.
 
 The React status page and FastAPI health endpoint run without provider keys.
+[Phase 12](docs/api_and_streaming.md) exposes the checkpointed research graph
+over FastAPI with bearer-protected runs, human review, replayable SSE and
+audited downloads. Use one backend worker. Restarting clears all runs.
+From `backend`, run `.\.venv\Scripts\python.exe -m scripts.demo_api` for the
+offline synthetic HTTP walkthrough. Live Gemini verification remains pending.
+
+```mermaid
+flowchart LR
+    Client -->|fetch| API[FastAPI]
+    API --> Runs[Run manager]
+    Runs --> Graph[LangGraph worker]
+    Graph <--> Memory[Per-thread checkpoints]
+    Graph --> Audit[Verification]
+    Audit -->|eligible| Downloads[JSON and Markdown]
+    Graph --> Journal[Run journal]
+    Journal -->|SSE| Client
+```
+
 The [research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
 [Phase 6](docs/adaptive_search_and_data_quality.md) produces traceable, filtered evidence.
 [Phase 7](docs/analytics_methodology.md) calculates demand, compatible annual salary

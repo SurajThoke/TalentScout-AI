@@ -4,7 +4,8 @@ from functools import partial
 from time import perf_counter
 
 from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.graph import END, START, StateGraph
+from langgraph.graph import END, START
+from app.observability.runtime import ObservedGraph
 from langgraph.types import interrupt
 
 from app.agent.nodes import analytics, confidence_analysis, planning, preparation, retrieval, skill_analysis
@@ -69,8 +70,8 @@ def unresolved(state: AgentState) -> dict:
                 execution_events=events(state, "unresolved", ("run_failed", message)))
 
 
-def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
-    graph = StateGraph(AgentState)
+def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False, stop_on_failure=False):
+    graph = ObservedGraph(AgentState)
     graph.add_node("begin", begin)
     graph.add_edge(START, "begin")
     graph.add_edge("begin", "intake")
@@ -104,7 +105,11 @@ def build_graph(settings: Settings, saver: InMemorySaver, *, intake_only=False):
         for node in (preparation.deduplicate, preparation.evaluate_relevance, preparation.assess_quality,
                      preparation.assess_sufficiency, preparation.adapt, preparation.finalize_evidence):
             graph.add_node(node.__name__, partial(node, cfg=settings))
-        graph.add_edge("finish", "deduplicate")
+        if stop_on_failure:
+            graph.add_conditional_edges("finish", lambda s: END if s["status"] == RunStatus.FAILED
+                                        else "deduplicate", [END, "deduplicate"])
+        else:
+            graph.add_edge("finish", "deduplicate")
         graph.add_edge("deduplicate", "evaluate_relevance")
         graph.add_edge("evaluate_relevance", "assess_quality")
         graph.add_edge("assess_quality", "assess_sufficiency")

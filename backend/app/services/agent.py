@@ -24,7 +24,7 @@ def config(thread_id: str) -> dict:
 class AgentService:
     """Keep this service alive across start, inspection and resume."""
 
-    def __init__(self, settings: Settings | None = None, *, intake_only=False):
+    def __init__(self, settings: Settings | None = None, *, intake_only=False, stop_on_failure=False):
         self.settings = settings or Settings()
         types = (ConfidenceLevel, HiringOutlook, ConfidenceSummary, Limitation, QualifiedOutlook, s.ConfidenceAssessment,
                  RunStatus, ExecutionEventType, SeniorityLevel, WorkMode, SalarySource, SearchAttemptStatus,
@@ -39,7 +39,8 @@ class AgentService:
             (cls.__module__, cls.__name__) for cls in types
         ])
         self.saver = InMemorySaver(serde=serializer)
-        self.graph = build_graph(self.settings, self.saver, intake_only=intake_only)
+        self.graph = build_graph(self.settings, self.saver, intake_only=intake_only,
+                                 stop_on_failure=stop_on_failure)
         self._locks: dict[str, Lock] = {}
 
     def start(self, request: str) -> AgentState:
