@@ -1,0 +1,139 @@
+{
+  "timestamp": "2026-12-13T10:53:46.200033+00:00",
+  "revision": "6fb52d8d0c6f20bfd737ffb96db9dde99c2c2866 (working tree changes)",
+  "mode": "live",
+  "python": "3.13.0",
+  "os": "Windows",
+  "seconds": 26.560209999996005,
+  "command": "python evaluations/run_evaluation.py --live-smoke",
+  "summary": {
+    "total": 1,
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "critical_failures": 0,
+    "pass_rate": {
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0
+    }
+  },
+  "categories": {
+    "live": {
+      "total": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    }
+  },
+  "metrics": {
+    "numerical": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "detection": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_positive": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "precision": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "recall": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "f1": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    }
+  },
+  "browser": null,
+  "limitations": "Small live smoke only. Missing measurements are unavailable. Timings include local overhead. Metrics apply only to listed cases. Browser stats require a separate Playwright run.",
+  "results": [
+    {
+      "id": "E39",
+      "category": "live",
+      "fixture": "live",
+      "name": "Gemini tool selection",
+      "description": "Gemini tool selection for Data Analyst in Bangalore, India",
+      "input": "Data Analyst in Bangalore, India",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "selected": true,
+        "http": 1,
+        "received": true
+      },
+      "required": [
+        "selected",
+        "http",
+        "received"
+      ],
+      "critical": true,
+      "mode": "live",
+      "status": "passed",
+      "assertions": {
+        "selected": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "http": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "received": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 26.560177899998962,
+      "failure": null,
+      "performance": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "http": 1,
+        "retries": 0,
+        "batches": 0,
+        "batch_seconds": [],
+        "tokens": [
+          633,
+          1674,
+          893
+        ],
+        "method": "Deterministic fallback",
+        "corrections": 0,
+        "received_count": 5,
+        "relevant_count": 0,
+        "analysed_count": 0,
+        "publication_eligible": true
+      },
+      "warnings": [
+        "5 graph warnings. Content withheld."
+      ]
+    }
+  ]
+}

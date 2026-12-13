@@ -62,11 +62,14 @@ test("offline browser research, refresh, approval, charts, evidence, audit and d
   await expect(page.getByText("Verified brief ready.", { exact: false })).toBeVisible()
   await page.locator("summary").filter({ hasText: "Execution inspector" }).click()
   await expect(page.locator(".events").getByText("run_completed", { exact: true })).toBeVisible()
+  await expect(page.locator(".events").getByText("tool_call_started", { exact: true })).toHaveCount(1)
   await inspect(page, "activity")
   const published = page.waitForResponse("**/api/v1/runs/*/report")
   await page.getByText(/Open market brief/).click()
   const report: components["schemas"]["MarketBrief"] = await (await published).json()
   expect(report.verification?.publication_eligible).toBe(true)
+  expect(report.compensation).toMatchObject({ median: null })
+  expect(JSON.stringify(report)).not.toContain("hidden-secret")
   expect(report.run_notes.clarification_history).toHaveLength(1)
   expect(report.run_notes.approval?.edited_plan?.min_relevant_postings).toBe(4)
   expect(report.run_notes.search_plan.min_relevant_postings).toBe(4)
@@ -80,6 +83,7 @@ test("offline browser research, refresh, approval, charts, evidence, audit and d
     const file = await downloaded
     expect(file.suggestedFilename()).toMatch(/^brief-.*\.(json|md)$/)
     const contents = await readFile(await file.path(), "utf8")
+    expect(contents).not.toContain("hidden-secret")
     if (kind === "JSON") expect(JSON.parse(contents)).toEqual(report)
     else {
       expect(contents).toContain(report.run_notes.search_plan.primary_title)
@@ -151,6 +155,29 @@ test("terminal cancellation, no draft exports and expired session recovery", asy
   await expect(page.getByText(/Session unavailable/)).toBeVisible()
   await expect(button(page, "Start Research")).toBeEnabled()
 })
+test("persistent backend assembly failure blocks publication after real verification", async ({ page }) => {
+  const attempted: string[] = []
+  await page.route("http://127.0.0.1:8013/**", (route) => {
+    const url = new URL(route.request().url())
+    if (/\/(report|export)\b/.test(url.pathname)) attempted.push(url.pathname)
+    url.port = "8014"
+    return route.continue({ url: url.href })
+  })
+  await start(page)
+  await page.locator(".review input").first().fill("Bangalore")
+  await button(page, "Submit answers").click()
+  await button(page, "Approve plan").click()
+  const audit = page.waitForResponse("**/api/v1/runs/*/verification")
+  await page.getByText("Review audit").click()
+  const result = await (await audit).json()
+  expect(result.correction_attempt_count).toBe(1)
+  expect(result.history).toHaveLength(2)
+  expect(result.publication_eligible).toBe(false)
+  await expect(page.getByRole("alert")).toContainText("Publication blocked")
+  await expect(button(page, "Markdown")).toHaveCount(0)
+  expect(attempted).toEqual([])
+})
+
 test("mobile navigation and backend unavailable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.route("**/api/health", (r) => r.abort())

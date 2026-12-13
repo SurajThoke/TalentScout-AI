@@ -39,7 +39,8 @@ def aggregate(plan, batches):
     ranks = {key: [] for key in ("all", "required", "preferred")}
     categories = defaultdict(set)
     for name, support in sorted(by_skill.items()):
-        votes = Counter(m.category for mentions in support.values() for m in mentions)
+        # Each posting contributes at most one vote per category, even on replay.
+        votes = Counter(category for mentions in support.values() for category in {m.category for m in mentions})
         category = CATEGORY.get(name, min(votes, key=lambda k: (-votes[k], k)))
         categories[category].update(support)
         primary = {pid: min((m.requirement for m in mentions), key=PRIORITY.index)

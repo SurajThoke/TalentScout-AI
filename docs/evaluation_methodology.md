@@ -1,0 +1,47 @@
+# Phase 14 evaluation methodology
+
+[Reproduction commands](../evaluations/README.md) · [Results](../evaluations/reports/evaluation_report.md) · [Requirement map](assessment_traceability.md)
+
+## Boundaries
+
+The case catalog in evaluations/cases.py uses Pydantic contracts and stable IDs. Each required assertion compares an observed field with an independently specified value. Filtered runs are separate. Ordinary pytest regressions and Playwright outcomes have separate denominators. Test helpers provide fixture builders only. AgentService compiles the application StateGraph, interrupts use its saver and resumes use LangGraph Command. FastAPI tests use the application manager. Scripted structured responses and AIMessage calls exercise policy, tool registration, validation and the real adapter with synthetic transport. They cannot establish natural-language accuracy, Gemini tool choice, live retrieval quality or real-world latency.
+
+Offline evaluation disables dotenv settings, removes application settings from its process environment, disables tracing and restricts Python socket connections to loopback during scenarios. This is an additional test guard. The provider doubles are the primary isolation mechanism. Live smoke requires explicit opt-in. No recorded or live cases enter the offline totals.
+
+## Live verification
+
+On 13 December 2026, the first Python Developer skill smoke retrieved five advertisements but retained none and exited unsuccessfully. The separate [E39 Data Analyst run](../evaluations/reports/live_report.md) verified tool selection and one real Adzuna request. It also retained zero of five ads, so it provided no skill evidence.
+
+The location matcher required the country word to appear in the provider locality even when both market codes already confirmed it. It now drops a matching country suffix for locality comparison only when both codes agree. The city and any explicit state remain required. The regression covers a conflicting country, missing country, wrong city and missing state.
+
+After the fix, `backend\.venv\Scripts\python.exe backend/scripts/test_agent.py --skills-smoke "Python Developer in Bangalore, India"` completed in 67.65 seconds of active time with five Gemini calls and one Adzuna HTTP request. The CLI reported five relevant ads, four identifiable employers, five of five eligible postings analysed in one batch and verified publication using deterministic brief generation. This small run confirms integration. It cannot establish general extraction accuracy, ongoing quota availability or live LLM prose quality. The original E39 report remains the pre-fix measurement.
+
+## Independent checks
+
+- E01–E08 use semantic fields, actual pending questions, history, same-thread checkpoints, stale and repeated replies, edits, rejection and bounded follow-up.
+- E09–E12 and E42 use scripted pages, including a Texas exclusion, missing fields, duplicate identities, similar descriptions, conflicting seniority and work arrangements. Only E12 has labeled canonical positives A and B among eight input ads. Precision divides intersection size by predictions, recall by labels, and F1 uses twice the intersection divided by the combined set sizes. These metrics cannot be generalized to a market.
+- E13 uses 31 January 2026 at 12:00 UTC. Five postings include two Alpha, two Zeta and one missing employer. Ages 0, 7 and 14 days plus two unknown dates give two in the inclusive seven-day window. Alphabetical order breaks the tie. The count describes the sample and freshness describes posting dates. Neither measures historical growth. Direct fixtures use fixed dates and stable IDs. Graph runs retain real event timestamps and generated run IDs. Synthetic graph postings without dates do not contribute to freshness.
+- E14–E17 and E19 use arithmetic means of valid range endpoints. Monthly values multiply by 12 and hourly by 2,080. In E15 seven of eight have salary fields, five are disclosed, four usable. Estimates, unknown origin and other currencies stay separate. E19 has five INR midpoints from 500,000 through 1,300,000 in 200,000 steps. Linear percentile indices (n−1)p are 1, 2 and 3 for Q1, median and Q3. Outliers remain visible.
+- E18, E20 and E21 cover aliases, distinct languages, repeated mentions, truncation, missing descriptions, empty success, failure and replay. All 250 initial assignments must match the dataset exactly. JS or JavaScript appears in every posting. Docker is preferred except at zero-based multiples of three, leaving 166. A separate timeout leaves 13 of 26 analysed. JS frequency is 13/13 with coverage 13/26. A failed extraction provides no evidence of absence.
+- E22–E27 and E40–E41 check sample sizes, coverage and downgrades. Confidence is a policy grade. The outlook remains provisional Competitive with Low confidence because advertisements measure employer demand and give no matched candidate supply. Broader titles alone trigger no automatic confidence penalty in the current policy. Partial retrieval, unmet minimums and unresolved relevance can cap confidence.
+- E28 verifies one valid 12-posting report. Each mutation starts from a fresh deep copy and bypasses construction validation to exercise verification. Detection requires a valid baseline, a critical failure in the affected section and publication denial. The denominator is the twelve listed mutations. False positives count rejected or failed valid controls over valid controls. E30 forces assembly failure through correction and deterministic fallback. E29 separately checks schema completeness, missing salary, evidence pagination and export consistency.
+- E11 includes hostile instructions to change scope, disclose configuration and manufacture claims. E42 checks a subsequent tool turn. E28 independently corrupts a salary. These tests exercise boundaries with controlled outputs. They cannot prove general resistance to prompt injection.
+- E29–E31 cover HTTP and replay. test_api.py::test_live_stream uses a loopback Uvicorn socket and pauses model invocation while reading events, then reconnects with a cursor. Playwright runs real research on port 8013 and uses port 8014 for persistent assembly failure. Additional UI tests intercept selected errors, network outages and malformed streams.
+- E32–E38 simulate quota, timeout, malformed interpretation, authorization, throttling and server errors. Adapter retries use mocked sleeps. No credentials are required.
+- E43 combines 10/20 and 5/5 Python mentions into 15/25 (60%). An unweighted 75% result fails. E44 has 25 disclosed, 30 estimated, five unknown-source and 40 missing salaries. Availability is 60/100 and employer disclosure is 25/100.
+
+## Reading results
+
+Pass rate divides passed cases by passed plus failed, including evaluator exceptions as failures. Skipped and blocked cases remain separate. Numerical integrity counts scalar numeric assertions in compensation, demand, skills and confidence, excluding booleans and HTTP codes. A zero denominator yields null. There is no combined AI accuracy score.
+
+Durations use a monotonic clock. Suite time excludes imports and report writing. API node durations come from completed SSE events. Batch durations and model tokens use provider usage when supplied. Timings may overlap. Scripted calls include adapter overhead. Missing fields or null indicate unavailable values. Browser duration is in milliseconds. No token prices or provider costs are inferred. Repeated local runs check reproducibility only. Machine load, dependency ranges and browser versions affect timings.
+
+## Regression and security review
+
+E18 initially returned two required entries for one repeated JS mention. The validator now preserves distinct quotes while coalescing identical mentions and requirement names. The aggregator counts at most one vote per posting per category to avoid bias under repetition or replay. test_duplicate_mentions_preserve_distinct_quotes_and_category_votes covers both fixes. Existing posting-level frequency counts already used unique IDs.
+
+Only .env.example files are tracked. The local frontend environment exposes the API base URL variable. A targeted tracked-file key-pattern check and .env path history review found no credential commit. This was a limited review. Rotate any subsequently discovered exposed keys and clean affected history. Keep secrets out of all VITE variables.
+
+Capabilities travel as bearer headers and remain in sessionStorage for refresh. Same-origin script compromise could expose them. No dangerouslySetInnerHTML use was found. Source URL handling rejects credentials, strips fragments and filters query parameters. Tests check synthetic secret markers in state, events and downloads. API tests exercise body bounds, request validation, allowed origins, per-run access, concurrency, retention and cancellation. The in-memory limits and capabilities do not authenticate run creators. Before public exposure, add authenticated admission, shared rate and cost controls, TLS, restricted origins and a content security policy.
+
+Local npm audit and pip-audit against the backend environment reported no known vulnerabilities. pip check reported no broken requirements. Audits reflect the versions and advisory data available at execution. Python dependencies use version ranges. No forced upgrades were applied. Windows asyncio logged a connection reset during browser testing. The browser flow and reconnect assertions passed. Hosted CI remains unverified.

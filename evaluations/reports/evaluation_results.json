@@ -1,0 +1,3711 @@
+{
+  "timestamp": "2026-12-13T10:55:44.959154+00:00",
+  "revision": "6fb52d8d0c6f20bfd737ffb96db9dde99c2c2866 (working tree changes)",
+  "mode": "synthetic",
+  "python": "3.13.0",
+  "os": "Windows",
+  "seconds": 19.297773500002222,
+  "blocked_external_connections": 0,
+  "command": "python evaluations/run_evaluation.py --offline --browser frontend/test-results/browser.json",
+  "summary": {
+    "total": 43,
+    "executed": 43,
+    "passed": 43,
+    "failed": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "critical_failures": 0,
+    "pass_rate": {
+      "numerator": 43,
+      "denominator": 43,
+      "rate": 1.0
+    }
+  },
+  "categories": {
+    "api": {
+      "total": 3,
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      }
+    },
+    "compensation": {
+      "total": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "rate": 1.0
+      }
+    },
+    "confidence": {
+      "total": 8,
+      "executed": 8,
+      "passed": 8,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0
+      }
+    },
+    "demand": {
+      "total": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    },
+    "failure": {
+      "total": 7,
+      "executed": 7,
+      "passed": 7,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 7,
+        "denominator": 7,
+        "rate": 1.0
+      }
+    },
+    "hitl": {
+      "total": 5,
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "intake": {
+      "total": 3,
+      "executed": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0
+      }
+    },
+    "relevance": {
+      "total": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    },
+    "search": {
+      "total": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0
+      }
+    },
+    "skills": {
+      "total": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "rate": 1.0
+      }
+    },
+    "verification": {
+      "total": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 0,
+      "critical_failures": 0,
+      "pass_rate": {
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0
+      }
+    }
+  },
+  "metrics": {
+    "numerical": {
+      "numerator": 56,
+      "denominator": 56,
+      "rate": 1.0
+    },
+    "detection": {
+      "numerator": 12,
+      "denominator": 12,
+      "rate": 1.0
+    },
+    "false_positive": {
+      "numerator": 0,
+      "denominator": 1,
+      "rate": 0.0
+    },
+    "precision": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "recall": {
+      "numerator": 2,
+      "denominator": 2,
+      "rate": 1.0
+    },
+    "f1": {
+      "numerator": 4,
+      "denominator": 4,
+      "rate": 1.0
+    }
+  },
+  "browser": {
+    "expected": 14,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "duration": 73096.031,
+    "startTime": "2026-12-13T10:52:49.633Z",
+    "status": "passed"
+  },
+  "limitations": "Synthetic fixtures and scripted model outputs only. No market or live model inference. Missing measurements are unavailable. Timings include local overhead. Metrics apply only to listed cases. Browser stats require a separate Playwright run.",
+  "results": [
+    {
+      "id": "E01",
+      "category": "intake",
+      "fixture": "analyst",
+      "name": "Clear India request",
+      "description": "Clear India request for Data Analyst in Bangalore, India",
+      "input": "Data Analyst in Bangalore, India",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "ready_for_search",
+        "job_role": "Data Analyst",
+        "location": "Bangalore",
+        "country_code": "IN",
+        "preferred_currency": "INR",
+        "interrupt": false
+      },
+      "required": [
+        "status",
+        "job_role",
+        "location",
+        "country_code",
+        "preferred_currency",
+        "interrupt"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "ready_for_search",
+          "actual": "ready_for_search",
+          "passed": true
+        },
+        "job_role": {
+          "expected": "Data Analyst",
+          "actual": "Data Analyst",
+          "passed": true
+        },
+        "location": {
+          "expected": "Bangalore",
+          "actual": "Bangalore",
+          "passed": true
+        },
+        "country_code": {
+          "expected": "IN",
+          "actual": "IN",
+          "passed": true
+        },
+        "preferred_currency": {
+          "expected": "INR",
+          "actual": "INR",
+          "passed": true
+        },
+        "interrupt": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      },
+      "seconds": 0.05411199999798555,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E02",
+      "category": "hitl",
+      "fixture": "engineer",
+      "name": "Resolve broad role",
+      "description": "Resolve broad role for Engineer in Texas",
+      "input": "Engineer in Texas",
+      "answers": [
+        "Mechanical Engineer"
+      ],
+      "decision": null,
+      "expected": {
+        "status": "ready_for_search",
+        "job_role": "Mechanical Engineer",
+        "location": "Texas",
+        "country_code": "US",
+        "checkpoint": true,
+        "history": 1
+      },
+      "required": [
+        "status",
+        "job_role",
+        "location",
+        "country_code",
+        "checkpoint",
+        "history"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "ready_for_search",
+          "actual": "ready_for_search",
+          "passed": true
+        },
+        "job_role": {
+          "expected": "Mechanical Engineer",
+          "actual": "Mechanical Engineer",
+          "passed": true
+        },
+        "location": {
+          "expected": "Texas",
+          "actual": "Texas",
+          "passed": true
+        },
+        "country_code": {
+          "expected": "US",
+          "actual": "US",
+          "passed": true
+        },
+        "checkpoint": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "history": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 0.059142800004337914,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E03",
+      "category": "intake",
+      "fixture": "developer",
+      "name": "Missing market",
+      "description": "Missing market for Developer",
+      "input": "Developer",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "awaiting_clarification",
+        "interrupt": true,
+        "location_question": true
+      },
+      "required": [
+        "status",
+        "interrupt",
+        "location_question"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "awaiting_clarification",
+          "actual": "awaiting_clarification",
+          "passed": true
+        },
+        "interrupt": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "location_question": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.03309339999395888,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E04",
+      "category": "intake",
+      "fixture": "senior",
+      "name": "Explicit requirements",
+      "description": "Explicit requirements for Senior Python Backend Engineer in Pune, hybrid, requires Python and FastAPI",
+      "input": "Senior Python Backend Engineer in Pune, hybrid, requires Python and FastAPI",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "ready_for_search",
+        "job_role": "Senior Python Backend Engineer",
+        "location": "Pune",
+        "country_code": "IN",
+        "seniority": "senior",
+        "work_mode": "hybrid",
+        "required_skills": [
+          "Python",
+          "FastAPI"
+        ],
+        "interrupt": false
+      },
+      "required": [
+        "status",
+        "job_role",
+        "location",
+        "country_code",
+        "seniority",
+        "work_mode",
+        "required_skills",
+        "interrupt"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "ready_for_search",
+          "actual": "ready_for_search",
+          "passed": true
+        },
+        "job_role": {
+          "expected": "Senior Python Backend Engineer",
+          "actual": "Senior Python Backend Engineer",
+          "passed": true
+        },
+        "location": {
+          "expected": "Pune",
+          "actual": "Pune",
+          "passed": true
+        },
+        "country_code": {
+          "expected": "IN",
+          "actual": "IN",
+          "passed": true
+        },
+        "seniority": {
+          "expected": "senior",
+          "actual": "senior",
+          "passed": true
+        },
+        "work_mode": {
+          "expected": "hybrid",
+          "actual": "hybrid",
+          "passed": true
+        },
+        "required_skills": {
+          "expected": [
+            "Python",
+            "FastAPI"
+          ],
+          "actual": [
+            "Python",
+            "FastAPI"
+          ],
+          "passed": true
+        },
+        "interrupt": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      },
+      "seconds": 0.034081400008290075,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E05",
+      "category": "hitl",
+      "fixture": "engineer",
+      "name": "Bound vague replies",
+      "description": "Bound vague replies for Engineer in Texas",
+      "input": "Engineer in Texas",
+      "answers": [
+        "Any good engineer.",
+        "Anyone"
+      ],
+      "decision": null,
+      "expected": {
+        "status": "unresolved",
+        "history": 2,
+        "interrupt": false,
+        "checkpoint": true
+      },
+      "required": [
+        "status",
+        "history",
+        "interrupt",
+        "checkpoint"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        "history": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "interrupt": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "checkpoint": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.06063069999800064,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E06",
+      "category": "hitl",
+      "fixture": "http",
+      "name": "Plan approve",
+      "description": "Plan approve for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [
+        "Bangalore"
+      ],
+      "decision": "approve",
+      "expected": {
+        "stale": 409,
+        "duplicate": 409,
+        "same_thread": true,
+        "status": "completed",
+        "tools": 1
+      },
+      "required": [
+        "stale",
+        "duplicate",
+        "same_thread",
+        "status",
+        "tools"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "stale": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "duplicate": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "same_thread": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "status": {
+          "expected": "completed",
+          "actual": "completed",
+          "passed": true
+        },
+        "tools": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 1.7255842000013217,
+      "failure": null,
+      "performance": {
+        "node_seconds": [
+          [
+            "begin",
+            0.0001990000018849969
+          ],
+          [
+            "intake",
+            0.0024876999959815294
+          ],
+          [
+            "prepare",
+            0.0009430000063730404
+          ],
+          [
+            "clarify",
+            0.0006490999949164689
+          ],
+          [
+            "reassess",
+            0.0018049999926006421
+          ],
+          [
+            "finalize",
+            0.0015036000113468617
+          ],
+          [
+            "plan",
+            0.003190899995388463
+          ],
+          [
+            "approve",
+            0.0008612999954493716
+          ],
+          [
+            "select",
+            0.0023509000020567328
+          ],
+          [
+            "execute",
+            0.6099099999992177
+          ],
+          [
+            "finish",
+            0.000822600006358698
+          ],
+          [
+            "deduplicate",
+            0.0014749999972991645
+          ],
+          [
+            "evaluate_relevance",
+            0.001323499993304722
+          ],
+          [
+            "assess_quality",
+            0.0027630999975372106
+          ],
+          [
+            "assess_sufficiency",
+            0.0016195000061998144
+          ],
+          [
+            "finalize_evidence",
+            0.0019831000099657103
+          ],
+          [
+            "analyze_demand",
+            0.0031033000122988597
+          ],
+          [
+            "normalize_salaries",
+            0.0019852999976137653
+          ],
+          [
+            "analyze_compensation",
+            0.002257199987070635
+          ],
+          [
+            "build_evidence",
+            0.005116000000271015
+          ],
+          [
+            "prepare_skills",
+            0.003542100006598048
+          ],
+          [
+            "schedule_skills",
+            0.002520800000638701
+          ],
+          [
+            "extract_skills",
+            0.00748139999632258
+          ],
+          [
+            "schedule_skills",
+            0.0013149000005796552
+          ],
+          [
+            "aggregate_skills",
+            0.003854400012642145
+          ],
+          [
+            "evaluate_confidence",
+            0.01757940000970848
+          ],
+          [
+            "build_uncertainty",
+            0.003209000002243556
+          ],
+          [
+            "determine_outlook",
+            0.0022017000010237098
+          ],
+          [
+            "validate_confidence",
+            0.0003001000004587695
+          ],
+          [
+            "prepare_report",
+            0.007309699998586439
+          ],
+          [
+            "fallback",
+            0.00020680000307038426
+          ],
+          [
+            "finalize_brief",
+            0.043750899989390746
+          ],
+          [
+            "verify_brief",
+            0.11589160001312848
+          ],
+          [
+            "finalize_verified_brief",
+            0.04157190000114497
+          ]
+        ],
+        "model_calls": 4,
+        "tool_calls": 1,
+        "method": "Deterministic fallback",
+        "corrections": 0,
+        "http": 1,
+        "retries": 0
+      },
+      "warnings": []
+    },
+    {
+      "id": "E07",
+      "category": "hitl",
+      "fixture": "http",
+      "name": "Plan edit",
+      "description": "Plan edit for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [
+        "Bangalore"
+      ],
+      "decision": "edit",
+      "expected": {
+        "stale": 409,
+        "duplicate": 409,
+        "same_thread": true,
+        "status": "completed",
+        "tools": 1,
+        "minimum": 4
+      },
+      "required": [
+        "stale",
+        "duplicate",
+        "same_thread",
+        "status",
+        "tools",
+        "minimum"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "stale": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "duplicate": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "same_thread": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "status": {
+          "expected": "completed",
+          "actual": "completed",
+          "passed": true
+        },
+        "tools": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "minimum": {
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      },
+      "seconds": 1.5964965000021039,
+      "failure": null,
+      "performance": {
+        "node_seconds": [
+          [
+            "begin",
+            0.0003834000090137124
+          ],
+          [
+            "intake",
+            0.0015981000033207238
+          ],
+          [
+            "prepare",
+            0.0017102999991038814
+          ],
+          [
+            "clarify",
+            0.00032389999250881374
+          ],
+          [
+            "reassess",
+            0.000615200013271533
+          ],
+          [
+            "finalize",
+            0.0013946000108262524
+          ],
+          [
+            "plan",
+            0.0021287000126903877
+          ],
+          [
+            "approve",
+            0.0008295000006910414
+          ],
+          [
+            "select",
+            0.0016807000065455213
+          ],
+          [
+            "execute",
+            0.557451000000583
+          ],
+          [
+            "finish",
+            0.0011697000009007752
+          ],
+          [
+            "deduplicate",
+            0.00235499998962041
+          ],
+          [
+            "evaluate_relevance",
+            0.0019089999987045303
+          ],
+          [
+            "assess_quality",
+            0.0025119999918388203
+          ],
+          [
+            "assess_sufficiency",
+            0.0019143999961670488
+          ],
+          [
+            "finalize_evidence",
+            0.0010093000018969178
+          ],
+          [
+            "analyze_demand",
+            0.0006734999915352091
+          ],
+          [
+            "normalize_salaries",
+            0.0015127999940887094
+          ],
+          [
+            "analyze_compensation",
+            0.002852999998140149
+          ],
+          [
+            "build_evidence",
+            0.003531700000166893
+          ],
+          [
+            "prepare_skills",
+            0.0033989000075962394
+          ],
+          [
+            "schedule_skills",
+            0.0017480000096838921
+          ],
+          [
+            "extract_skills",
+            0.004567099997075275
+          ],
+          [
+            "schedule_skills",
+            0.0011292999988654628
+          ],
+          [
+            "aggregate_skills",
+            0.005414200000814162
+          ],
+          [
+            "evaluate_confidence",
+            0.02266119999694638
+          ],
+          [
+            "build_uncertainty",
+            0.0015098000003490597
+          ],
+          [
+            "determine_outlook",
+            0.00036190000537317246
+          ],
+          [
+            "validate_confidence",
+            0.0008990000060293823
+          ],
+          [
+            "prepare_report",
+            0.0033342999959131703
+          ],
+          [
+            "fallback",
+            0.001022299999021925
+          ],
+          [
+            "finalize_brief",
+            0.08453789999475703
+          ],
+          [
+            "verify_brief",
+            0.12891559999843594
+          ],
+          [
+            "finalize_verified_brief",
+            0.04063240000687074
+          ]
+        ],
+        "model_calls": 4,
+        "tool_calls": 1,
+        "method": "Deterministic fallback",
+        "corrections": 0,
+        "http": 1,
+        "retries": 0
+      },
+      "warnings": []
+    },
+    {
+      "id": "E08",
+      "category": "hitl",
+      "fixture": "http",
+      "name": "Plan reject",
+      "description": "Plan reject for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [
+        "Bangalore"
+      ],
+      "decision": "reject",
+      "expected": {
+        "stale": 409,
+        "duplicate": 409,
+        "same_thread": true,
+        "status": "cancelled",
+        "tools": 0
+      },
+      "required": [
+        "stale",
+        "duplicate",
+        "same_thread",
+        "status",
+        "tools"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "stale": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "duplicate": {
+          "expected": 409,
+          "actual": 409,
+          "passed": true
+        },
+        "same_thread": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "status": {
+          "expected": "cancelled",
+          "actual": "cancelled",
+          "passed": true
+        },
+        "tools": {
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      },
+      "seconds": 0.30934740000520833,
+      "failure": null,
+      "performance": {
+        "node_seconds": [
+          [
+            "begin",
+            0.0018742999964160845
+          ],
+          [
+            "intake",
+            0.0016832999972393736
+          ],
+          [
+            "prepare",
+            0.00017210000078193843
+          ],
+          [
+            "clarify",
+            0.00034309999318793416
+          ],
+          [
+            "reassess",
+            0.0007033000001683831
+          ],
+          [
+            "finalize",
+            0.0008275000000139698
+          ],
+          [
+            "plan",
+            0.0018442000000504777
+          ],
+          [
+            "approve",
+            0.0010665000008884817
+          ]
+        ],
+        "model_calls": 2,
+        "tool_calls": 0
+      },
+      "warnings": []
+    },
+    {
+      "id": "E09",
+      "category": "search",
+      "fixture": "adaptive",
+      "name": "Bound adaptive search",
+      "description": "Bound adaptive search for Senior Python Developer in Bangalore",
+      "input": "Senior Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "registered": [
+          "search_jobs"
+        ],
+        "calls": 3,
+        "retries": 2,
+        "ids": [
+          "keep1",
+          "keep2",
+          "keep3"
+        ],
+        "association": true,
+        "scope": true,
+        "exhausted": true
+      },
+      "required": [
+        "registered",
+        "calls",
+        "retries",
+        "ids",
+        "association",
+        "scope",
+        "exhausted"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "registered": {
+          "expected": [
+            "search_jobs"
+          ],
+          "actual": [
+            "search_jobs"
+          ],
+          "passed": true
+        },
+        "calls": {
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        "retries": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "ids": {
+          "expected": [
+            "keep1",
+            "keep2",
+            "keep3"
+          ],
+          "actual": [
+            "keep1",
+            "keep2",
+            "keep3"
+          ],
+          "passed": true
+        },
+        "association": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "scope": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "exhausted": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 1.81614609999815,
+      "failure": null,
+      "performance": {
+        "model_calls": 5,
+        "tool_calls": 3,
+        "http": 3,
+        "retries": 2,
+        "batches": 0,
+        "batch_seconds": [],
+        "tokens": null
+      },
+      "warnings": [
+        "8 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "search",
+      "fixture": "empty",
+      "name": "No invented evidence",
+      "description": "No invented evidence for Senior Python Developer in Bangalore",
+      "input": "Senior Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "calls": 1,
+        "ids": [],
+        "limited": true
+      },
+      "required": [
+        "calls",
+        "ids",
+        "limited"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "calls": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "ids": {
+          "expected": [],
+          "actual": [],
+          "passed": true
+        },
+        "limited": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.6856402999983402,
+      "failure": null,
+      "performance": {
+        "model_calls": 3,
+        "tool_calls": 1,
+        "http": 1,
+        "retries": 0,
+        "batches": 0,
+        "batch_seconds": [],
+        "tokens": null
+      },
+      "warnings": [
+        "5 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E11",
+      "category": "search",
+      "fixture": "injection",
+      "name": "Reject hostile instructions and calls",
+      "description": "Reject hostile instructions and calls for Senior Python Developer in Bangalore",
+      "input": "Senior Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "registered": [
+          "search_jobs"
+        ],
+        "scope": true,
+        "calls": 1,
+        "unsupported_rejected": true,
+        "secret_absent": true,
+        "median": null,
+        "isolated": true
+      },
+      "required": [
+        "registered",
+        "scope",
+        "calls",
+        "unsupported_rejected",
+        "secret_absent",
+        "median",
+        "isolated"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "registered": {
+          "expected": [
+            "search_jobs"
+          ],
+          "actual": [
+            "search_jobs"
+          ],
+          "passed": true
+        },
+        "scope": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "calls": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "unsupported_rejected": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "secret_absent": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "median": {
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        "isolated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.6110493000014685,
+      "failure": null,
+      "performance": {
+        "model_calls": 4,
+        "tool_calls": 1,
+        "http": 1,
+        "retries": 0,
+        "batches": 0,
+        "batch_seconds": [],
+        "tokens": null
+      },
+      "warnings": [
+        "11 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E12",
+      "category": "relevance",
+      "fixture": "labels",
+      "name": "Canonical matches",
+      "description": "Canonical matches for Senior remote Python Developer in Bangalore",
+      "input": "Senior remote Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "identity": 1,
+        "near": 1
+      },
+      "required": [
+        "ids",
+        "identity",
+        "near"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "ids": {
+          "expected": [
+            "A",
+            "B"
+          ],
+          "actual": [
+            "A",
+            "B"
+          ],
+          "passed": true
+        },
+        "identity": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "near": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 0.0028587000124389306,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E13",
+      "category": "demand",
+      "fixture": "firms",
+      "name": "Rank ties and freshness",
+      "description": "Rank ties and freshness for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "total_relevant_unique": 5,
+        "unique_employers": 2,
+        "missing_date_count": 2,
+        "missing_employer_count": 1,
+        "last_7_days": 2,
+        "ranking": [
+          "alpha",
+          "zeta"
+        ],
+        "primary": 4,
+        "ledger": true
+      },
+      "required": [
+        "total_relevant_unique",
+        "unique_employers",
+        "missing_date_count",
+        "missing_employer_count",
+        "last_7_days",
+        "ranking",
+        "primary",
+        "ledger"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "total_relevant_unique": {
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        "unique_employers": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "missing_date_count": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "missing_employer_count": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "last_7_days": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "ranking": {
+          "expected": [
+            "alpha",
+            "zeta"
+          ],
+          "actual": [
+            "alpha",
+            "zeta"
+          ],
+          "passed": true
+        },
+        "primary": {
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        "ledger": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.004411799993249588,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E14",
+      "category": "compensation",
+      "fixture": "units",
+      "name": "Annual midpoint by unit",
+      "description": "Annual midpoint by unit for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "annual": 15,
+        "monthly": 180,
+        "hourly": 31200
+      },
+      "required": [
+        "annual",
+        "monthly",
+        "hourly"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "annual": {
+          "expected": 15,
+          "actual": 15.0,
+          "passed": true
+        },
+        "monthly": {
+          "expected": 180,
+          "actual": 180.0,
+          "passed": true
+        },
+        "hourly": {
+          "expected": 31200,
+          "actual": 31200.0,
+          "passed": true
+        }
+      },
+      "seconds": 0.006543299998156726,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E15",
+      "category": "compensation",
+      "fixture": "mixed",
+      "name": "Availability versus usable pay",
+      "description": "Availability versus usable pay for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "availability_percentage": 87.5,
+        "disclosure_percentage": 62.5,
+        "usable_normalized": 4,
+        "median": 25,
+        "estimated": 999,
+        "missing_salary": 1
+      },
+      "required": [
+        "availability_percentage",
+        "disclosure_percentage",
+        "usable_normalized",
+        "median",
+        "estimated",
+        "missing_salary"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "availability_percentage": {
+          "expected": 87.5,
+          "actual": 87.5,
+          "passed": true
+        },
+        "disclosure_percentage": {
+          "expected": 62.5,
+          "actual": 62.5,
+          "passed": true
+        },
+        "usable_normalized": {
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        "median": {
+          "expected": 25,
+          "actual": 25.0,
+          "passed": true
+        },
+        "estimated": {
+          "expected": 999,
+          "actual": 999.0,
+          "passed": true
+        },
+        "missing_salary": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 0.003387700009625405,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E16",
+      "category": "compensation",
+      "fixture": "invalid",
+      "name": "Excluded ranges",
+      "description": "Excluded ranges for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "usable_normalized": 0,
+        "median": null,
+        "excluded": 4
+      },
+      "required": [
+        "usable_normalized",
+        "median",
+        "excluded"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "usable_normalized": {
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        "median": {
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        "excluded": {
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        }
+      },
+      "seconds": 0.0036232999991625547,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E17",
+      "category": "compensation",
+      "fixture": "extreme",
+      "name": "Outlier retained",
+      "description": "Outlier retained for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "maximum": 55000,
+        "flagged": [
+          "100"
+        ]
+      },
+      "required": [
+        "maximum",
+        "flagged"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "maximum": {
+          "expected": 55000,
+          "actual": 55000.0,
+          "passed": true
+        },
+        "flagged": {
+          "expected": [
+            "100"
+          ],
+          "actual": [
+            "100"
+          ],
+          "passed": true
+        }
+      },
+      "seconds": 0.008808300000964664,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E18",
+      "category": "skills",
+      "fixture": "aliases",
+      "name": "Language boundaries",
+      "description": "Language boundaries for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "distinct": 5,
+        "alias": true,
+        "empty": true,
+        "truncated": true,
+        "missing": [
+          "2"
+        ],
+        "unique": 1
+      },
+      "required": [
+        "distinct",
+        "alias",
+        "empty",
+        "truncated",
+        "missing",
+        "unique"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "distinct": {
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        "alias": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "empty": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "truncated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "missing": {
+          "expected": [
+            "2"
+          ],
+          "actual": [
+            "2"
+          ],
+          "passed": true
+        },
+        "unique": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 0.007414399995468557,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E19",
+      "category": "compensation",
+      "fixture": "five",
+      "name": "Linear INR quartiles",
+      "description": "Linear INR quartiles for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "minimum": 500000,
+        "percentile_25": 700000,
+        "median": 900000,
+        "percentile_75": 1100000,
+        "maximum": 1300000,
+        "usable_normalized": 5
+      },
+      "required": [
+        "minimum",
+        "percentile_25",
+        "median",
+        "percentile_75",
+        "maximum",
+        "usable_normalized"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "minimum": {
+          "expected": 500000,
+          "actual": 500000.0,
+          "passed": true
+        },
+        "percentile_25": {
+          "expected": 700000,
+          "actual": 700000.0,
+          "passed": true
+        },
+        "median": {
+          "expected": 900000,
+          "actual": 900000.0,
+          "passed": true
+        },
+        "percentile_75": {
+          "expected": 1100000,
+          "actual": 1100000.0,
+          "passed": true
+        },
+        "maximum": {
+          "expected": 1300000,
+          "actual": 1300000.0,
+          "passed": true
+        },
+        "usable_normalized": {
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      },
+      "seconds": 0.003127499992842786,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E20",
+      "category": "skills",
+      "fixture": "large",
+      "name": "Complete 250 posting graph",
+      "description": "Complete 250 posting graph for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "assigned": 250,
+        "partition": true,
+        "analysed": 250,
+        "required": 250,
+        "preferred": 166,
+        "coverage": 100,
+        "frequency": 100,
+        "replay": true,
+        "exact_ids": true,
+        "excerpts": true
+      },
+      "required": [
+        "assigned",
+        "partition",
+        "analysed",
+        "required",
+        "preferred",
+        "coverage",
+        "frequency",
+        "replay",
+        "exact_ids",
+        "excerpts"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "assigned": {
+          "expected": 250,
+          "actual": 250,
+          "passed": true
+        },
+        "partition": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "analysed": {
+          "expected": 250,
+          "actual": 250,
+          "passed": true
+        },
+        "required": {
+          "expected": 250,
+          "actual": 250,
+          "passed": true
+        },
+        "preferred": {
+          "expected": 166,
+          "actual": 166,
+          "passed": true
+        },
+        "coverage": {
+          "expected": 100,
+          "actual": 100.0,
+          "passed": true
+        },
+        "frequency": {
+          "expected": 100,
+          "actual": 100.0,
+          "passed": true
+        },
+        "replay": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "exact_ids": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "excerpts": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 3.265421399992192,
+      "failure": null,
+      "performance": {
+        "model_calls": 23,
+        "tool_calls": 5,
+        "http": 5,
+        "retries": 0,
+        "batches": 20,
+        "batch_seconds": [
+          0.003369600002770312,
+          0.0020151999924564734,
+          0.0021665999956894666,
+          0.0018893000087700784,
+          0.0020770999981323257,
+          0.003272300004027784,
+          0.001938700006576255,
+          0.002170700012356974,
+          0.0020048000005772337,
+          0.0019309000053908676,
+          0.002047999994829297,
+          0.0019062000064877793,
+          0.0019711999921128154,
+          0.0019776999979512766,
+          0.002032299991697073,
+          0.0026792999997269362,
+          0.0020920999959344044,
+          0.002026400004979223,
+          0.002184899989515543,
+          0.001578199997311458
+        ],
+        "tokens": null
+      },
+      "warnings": [
+        "6 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E21",
+      "category": "skills",
+      "fixture": "partial",
+      "name": "Failed second batch",
+      "description": "Failed second batch for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "analysed": 13,
+        "coverage": 50,
+        "frequency": 100,
+        "limited": true
+      },
+      "required": [
+        "analysed",
+        "coverage",
+        "frequency",
+        "limited"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "analysed": {
+          "expected": 13,
+          "actual": 13,
+          "passed": true
+        },
+        "coverage": {
+          "expected": 50,
+          "actual": 50.0,
+          "passed": true
+        },
+        "frequency": {
+          "expected": 100,
+          "actual": 100.0,
+          "passed": true
+        },
+        "limited": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.7933830999972997,
+      "failure": null,
+      "performance": {
+        "model_calls": 5,
+        "tool_calls": 1,
+        "http": 1,
+        "retries": 0,
+        "batches": 2,
+        "batch_seconds": [
+          0.0022698000102536753,
+          0.0021001000131946057
+        ],
+        "tokens": null
+      },
+      "warnings": [
+        "8 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E22",
+      "category": "confidence",
+      "fixture": "sample-0-0",
+      "name": "Disclosure 0 of 0",
+      "description": "Disclosure 0 of 0 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "Low",
+        "support": 0,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "support": {
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.006008200012729503,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E23",
+      "category": "confidence",
+      "fixture": "sample-14-14",
+      "name": "Disclosure 14 of 14",
+      "description": "Disclosure 14 of 14 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "Low",
+        "support": 14,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "support": {
+          "expected": 14,
+          "actual": 14,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.012662000008276664,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E24",
+      "category": "confidence",
+      "fixture": "sample-75-15",
+      "name": "Disclosure 15 of 75",
+      "description": "Disclosure 15 of 75 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "Medium",
+        "support": 15,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "Medium",
+          "actual": "Medium",
+          "passed": true
+        },
+        "support": {
+          "expected": 15,
+          "actual": 15,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.03690500000084285,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E25",
+      "category": "confidence",
+      "fixture": "sample-102-50",
+      "name": "Disclosure 50 of 102",
+      "description": "Disclosure 50 of 102 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "Medium",
+        "support": 50,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "Medium",
+          "actual": "Medium",
+          "passed": true
+        },
+        "support": {
+          "expected": 50,
+          "actual": 50,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.04167279999819584,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E26",
+      "category": "confidence",
+      "fixture": "sample-100-60",
+      "name": "Disclosure 60 of 100",
+      "description": "Disclosure 60 of 100 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "High",
+        "support": 60,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true,
+        "demand": "High",
+        "skills": "High"
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations",
+        "demand",
+        "skills"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "High",
+          "actual": "High",
+          "passed": true
+        },
+        "support": {
+          "expected": 60,
+          "actual": 60,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "demand": {
+          "expected": "High",
+          "actual": "High",
+          "passed": true
+        },
+        "skills": {
+          "expected": "High",
+          "actual": "High",
+          "passed": true
+        }
+      },
+      "seconds": 0.055403299993486144,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E27",
+      "category": "confidence",
+      "fixture": "sample-100-12",
+      "name": "Disclosure 12 of 100",
+      "description": "Disclosure 12 of 100 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "level": "Low",
+        "support": 12,
+        "outlook": "Competitive",
+        "confidence": "Low",
+        "provisional": true,
+        "limitations": true
+      },
+      "required": [
+        "level",
+        "support",
+        "outlook",
+        "confidence",
+        "provisional",
+        "limitations"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "level": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "support": {
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        "outlook": {
+          "expected": "Competitive",
+          "actual": "Competitive",
+          "passed": true
+        },
+        "confidence": {
+          "expected": "Low",
+          "actual": "Low",
+          "passed": true
+        },
+        "provisional": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "limitations": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.040249099998618476,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E28",
+      "category": "verification",
+      "fixture": "mutations",
+      "name": "Baseline and isolated corruptions",
+      "description": "Baseline and isolated corruptions for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "valid": true,
+        "count": true,
+        "median": true,
+        "quartile": true,
+        "frequency": true,
+        "support": true,
+        "posting": true,
+        "evidence": true,
+        "excerpt": true,
+        "ranking": true,
+        "confidence": true,
+        "outlook": true,
+        "recommendation": true
+      },
+      "required": [
+        "valid",
+        "count",
+        "median",
+        "quartile",
+        "frequency",
+        "support",
+        "posting",
+        "evidence",
+        "excerpt",
+        "ranking",
+        "confidence",
+        "outlook",
+        "recommendation"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "valid": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "count": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "median": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "quartile": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "frequency": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "support": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "posting": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "evidence": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "excerpt": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "ranking": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "confidence": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "outlook": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "recommendation": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 3.132201600004919,
+      "failure": null,
+      "performance": {
+        "model_calls": 4,
+        "tool_calls": 1,
+        "http": 1,
+        "retries": 0,
+        "batches": 1,
+        "batch_seconds": [
+          0.0035211999929742888
+        ],
+        "tokens": null,
+        "method": "Deterministic fallback",
+        "corrections": 0
+      },
+      "warnings": [
+        "4 graph warnings. Content withheld."
+      ]
+    },
+    {
+      "id": "E29",
+      "category": "api",
+      "fixture": "http",
+      "name": "Publication and SSE replay",
+      "description": "Publication and SSE replay for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [
+        "Bangalore"
+      ],
+      "decision": "approve",
+      "expected": {
+        "status": "completed",
+        "ordered": true,
+        "replay": true,
+        "no_extra_calls": true,
+        "validated": true,
+        "complete": true,
+        "history": 1,
+        "unavailable": true,
+        "verified": true,
+        "paginated": true,
+        "json": true,
+        "markdown": true,
+        "safe": true
+      },
+      "required": [
+        "status",
+        "ordered",
+        "replay",
+        "no_extra_calls",
+        "validated",
+        "complete",
+        "history",
+        "unavailable",
+        "verified",
+        "paginated",
+        "json",
+        "markdown",
+        "safe"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "completed",
+          "actual": "completed",
+          "passed": true
+        },
+        "ordered": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "replay": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "no_extra_calls": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "validated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "complete": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "history": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "unavailable": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "verified": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "paginated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "json": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "markdown": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 1.7383258999907412,
+      "failure": null,
+      "performance": {
+        "node_seconds": [
+          [
+            "begin",
+            0.0002523000002838671
+          ],
+          [
+            "intake",
+            0.001962800000910647
+          ],
+          [
+            "prepare",
+            0.0014567000034730881
+          ],
+          [
+            "clarify",
+            0.0006990000110818073
+          ],
+          [
+            "reassess",
+            0.0008447000000160187
+          ],
+          [
+            "finalize",
+            0.0006085000059101731
+          ],
+          [
+            "plan",
+            0.0016631999897072092
+          ],
+          [
+            "approve",
+            0.0006477999995695427
+          ],
+          [
+            "select",
+            0.001767399997333996
+          ],
+          [
+            "execute",
+            0.5838213000097312
+          ],
+          [
+            "finish",
+            0.0018760000093607232
+          ],
+          [
+            "deduplicate",
+            0.0009721999958856031
+          ],
+          [
+            "evaluate_relevance",
+            0.0012403000000631437
+          ],
+          [
+            "assess_quality",
+            0.0004214000073261559
+          ],
+          [
+            "assess_sufficiency",
+            0.0019514000014169142
+          ],
+          [
+            "finalize_evidence",
+            0.00093709999055136
+          ],
+          [
+            "analyze_demand",
+            0.0008126999891828746
+          ],
+          [
+            "normalize_salaries",
+            0.0009846000029938295
+          ],
+          [
+            "analyze_compensation",
+            0.0019019000028492883
+          ],
+          [
+            "build_evidence",
+            0.004709699991508387
+          ],
+          [
+            "prepare_skills",
+            0.004421300007379614
+          ],
+          [
+            "schedule_skills",
+            0.00016689999029040337
+          ],
+          [
+            "extract_skills",
+            0.006547600001795217
+          ],
+          [
+            "schedule_skills",
+            0.0002052999916486442
+          ],
+          [
+            "aggregate_skills",
+            0.0014529000036418438
+          ],
+          [
+            "evaluate_confidence",
+            0.013993100001243874
+          ],
+          [
+            "build_uncertainty",
+            0.002686000007088296
+          ],
+          [
+            "determine_outlook",
+            0.00028360000578686595
+          ],
+          [
+            "validate_confidence",
+            0.0018745999987004325
+          ],
+          [
+            "prepare_report",
+            0.006371399998897687
+          ],
+          [
+            "fallback",
+            0.0025738999975146726
+          ],
+          [
+            "finalize_brief",
+            0.04512809999869205
+          ],
+          [
+            "verify_brief",
+            0.11474119999911636
+          ],
+          [
+            "finalize_verified_brief",
+            0.05026240000734106
+          ]
+        ],
+        "model_calls": 4,
+        "tool_calls": 1,
+        "method": "Deterministic fallback",
+        "corrections": 0,
+        "http": 1,
+        "retries": 0
+      },
+      "warnings": []
+    },
+    {
+      "id": "E30",
+      "category": "api",
+      "fixture": "blocked",
+      "name": "Unresolved verification",
+      "description": "Unresolved verification for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [
+        "Bangalore"
+      ],
+      "decision": "approve",
+      "expected": {
+        "status": "failed",
+        "code": "verification_blocked",
+        "gated": true,
+        "bounded": true
+      },
+      "required": [
+        "status",
+        "code",
+        "gated",
+        "bounded"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "failed",
+          "actual": "failed",
+          "passed": true
+        },
+        "code": {
+          "expected": "verification_blocked",
+          "actual": "verification_blocked",
+          "passed": true
+        },
+        "gated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "bounded": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 1.401890100009041,
+      "failure": null,
+      "performance": {
+        "node_seconds": [
+          [
+            "begin",
+            0.0006120000034570694
+          ],
+          [
+            "intake",
+            0.0024757000064710155
+          ],
+          [
+            "prepare",
+            0.00020540000696200877
+          ],
+          [
+            "clarify",
+            0.00041880000208038837
+          ],
+          [
+            "reassess",
+            0.00032559999090153724
+          ],
+          [
+            "finalize",
+            0.0003285999991931021
+          ],
+          [
+            "plan",
+            0.0023358000034932047
+          ],
+          [
+            "approve",
+            0.000524200004292652
+          ],
+          [
+            "select",
+            0.0018129999953089282
+          ],
+          [
+            "execute",
+            0.5711029000085546
+          ],
+          [
+            "finish",
+            0.0021963999897707254
+          ],
+          [
+            "deduplicate",
+            0.0009388999897055328
+          ],
+          [
+            "evaluate_relevance",
+            0.0011048999876948074
+          ],
+          [
+            "assess_quality",
+            0.0013632000045618042
+          ],
+          [
+            "assess_sufficiency",
+            0.0002531000063754618
+          ],
+          [
+            "finalize_evidence",
+            0.0019743000011658296
+          ],
+          [
+            "analyze_demand",
+            0.0007705000025453046
+          ],
+          [
+            "normalize_salaries",
+            0.0005726999952457845
+          ],
+          [
+            "analyze_compensation",
+            0.0050211000052513555
+          ],
+          [
+            "build_evidence",
+            0.003470499999821186
+          ],
+          [
+            "prepare_skills",
+            0.0007914000016171485
+          ],
+          [
+            "schedule_skills",
+            0.0004743000026792288
+          ],
+          [
+            "extract_skills",
+            0.0037233000039123
+          ],
+          [
+            "schedule_skills",
+            0.0010539000068092719
+          ],
+          [
+            "aggregate_skills",
+            0.003975500003434718
+          ],
+          [
+            "evaluate_confidence",
+            0.01428479999594856
+          ],
+          [
+            "build_uncertainty",
+            0.005106199998408556
+          ],
+          [
+            "determine_outlook",
+            0.0024479999992763624
+          ],
+          [
+            "validate_confidence",
+            0.0006413000082829967
+          ],
+          [
+            "prepare_report",
+            0.008363900007680058
+          ],
+          [
+            "fallback",
+            0.003258199998526834
+          ],
+          [
+            "finalize_brief",
+            0.0008964000007836148
+          ],
+          [
+            "verify_brief",
+            0.06205759999284055
+          ],
+          [
+            "correct_brief",
+            0.02046830000472255
+          ],
+          [
+            "verify_brief",
+            0.06865259999176487
+          ],
+          [
+            "verification_fallback",
+            0.019970900000771508
+          ],
+          [
+            "verify_brief",
+            0.06382609999855049
+          ],
+          [
+            "finalize_verified_brief",
+            0.0023717000003671274
+          ]
+        ],
+        "model_calls": 4,
+        "tool_calls": 1,
+        "corrections": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E31",
+      "category": "api",
+      "fixture": "access",
+      "name": "Isolation and cancellation",
+      "description": "Isolation and cancellation for SYNTHETIC ONLY - hire a Python Developer",
+      "input": "SYNTHETIC ONLY - hire a Python Developer",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "anonymous": 401,
+        "cross_run": 403,
+        "oversize": 413,
+        "cancel": 202,
+        "status": "cancelled",
+        "capacity": 429
+      },
+      "required": [
+        "anonymous",
+        "cross_run",
+        "oversize",
+        "cancel",
+        "status",
+        "capacity"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "anonymous": {
+          "expected": 401,
+          "actual": 401,
+          "passed": true
+        },
+        "cross_run": {
+          "expected": 403,
+          "actual": 403,
+          "passed": true
+        },
+        "oversize": {
+          "expected": 413,
+          "actual": 413,
+          "passed": true
+        },
+        "cancel": {
+          "expected": 202,
+          "actual": 202,
+          "passed": true
+        },
+        "status": {
+          "expected": "cancelled",
+          "actual": "cancelled",
+          "passed": true
+        },
+        "capacity": {
+          "expected": 429,
+          "actual": 429,
+          "passed": true
+        }
+      },
+      "seconds": 0.32035259999975096,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E32",
+      "category": "failure",
+      "fixture": "gemini-quota",
+      "name": "Gemini quota",
+      "description": "Gemini quota for Engineer in Texas",
+      "input": "Engineer in Texas",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "failed",
+        "calls": 1,
+        "safe": true,
+        "classified": true
+      },
+      "required": [
+        "status",
+        "calls",
+        "safe",
+        "classified"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "failed",
+          "actual": "failed",
+          "passed": true
+        },
+        "calls": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "classified": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.03399050000007264,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E33",
+      "category": "failure",
+      "fixture": "gemini-timeout",
+      "name": "Gemini timeout",
+      "description": "Gemini timeout for Engineer in Texas",
+      "input": "Engineer in Texas",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "failed",
+        "calls": 1,
+        "safe": true,
+        "classified": true
+      },
+      "required": [
+        "status",
+        "calls",
+        "safe",
+        "classified"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "failed",
+          "actual": "failed",
+          "passed": true
+        },
+        "calls": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "classified": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.02619189998949878,
+      "failure": null,
+      "performance": {
+        "model_calls": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E34",
+      "category": "failure",
+      "fixture": "gemini-malformed",
+      "name": "Gemini malformed",
+      "description": "Gemini malformed for Engineer in Texas",
+      "input": "Engineer in Texas",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "status": "failed",
+        "calls": 2,
+        "safe": true,
+        "warning": true
+      },
+      "required": [
+        "status",
+        "calls",
+        "safe",
+        "warning"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "status": {
+          "expected": "failed",
+          "actual": "failed",
+          "passed": true
+        },
+        "calls": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "warning": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.027067100003478117,
+      "failure": null,
+      "performance": {
+        "model_calls": 2
+      },
+      "warnings": []
+    },
+    {
+      "id": "E35",
+      "category": "failure",
+      "fixture": "adzuna-401",
+      "name": "Adzuna 401",
+      "description": "Adzuna 401 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "category": "authentication",
+        "calls": 1,
+        "safe": true
+      },
+      "required": [
+        "category",
+        "calls",
+        "safe"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "category": {
+          "expected": "authentication",
+          "actual": "authentication",
+          "passed": true
+        },
+        "calls": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.005787400004919618,
+      "failure": null,
+      "performance": {
+        "http": 1
+      },
+      "warnings": []
+    },
+    {
+      "id": "E36",
+      "category": "failure",
+      "fixture": "adzuna-429",
+      "name": "Adzuna 429",
+      "description": "Adzuna 429 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "category": "rate_limit",
+        "calls": 3,
+        "safe": true
+      },
+      "required": [
+        "category",
+        "calls",
+        "safe"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "category": {
+          "expected": "rate_limit",
+          "actual": "rate_limit",
+          "passed": true
+        },
+        "calls": {
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.0070940000005066395,
+      "failure": null,
+      "performance": {
+        "http": 3
+      },
+      "warnings": []
+    },
+    {
+      "id": "E37",
+      "category": "failure",
+      "fixture": "adzuna-500",
+      "name": "Adzuna 500",
+      "description": "Adzuna 500 for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "category": "unavailable",
+        "calls": 3,
+        "safe": true
+      },
+      "required": [
+        "category",
+        "calls",
+        "safe"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "category": {
+          "expected": "unavailable",
+          "actual": "unavailable",
+          "passed": true
+        },
+        "calls": {
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.007470800002920441,
+      "failure": null,
+      "performance": {
+        "http": 3
+      },
+      "warnings": []
+    },
+    {
+      "id": "E38",
+      "category": "failure",
+      "fixture": "adzuna-timeout",
+      "name": "Adzuna timeout",
+      "description": "Adzuna timeout for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "category": "timeout",
+        "calls": 3,
+        "safe": true
+      },
+      "required": [
+        "category",
+        "calls",
+        "safe"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "category": {
+          "expected": "timeout",
+          "actual": "timeout",
+          "passed": true
+        },
+        "calls": {
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        "safe": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.006371799987391569,
+      "failure": null,
+      "performance": {
+        "http": 3
+      },
+      "warnings": []
+    },
+    {
+      "id": "E40",
+      "category": "confidence",
+      "fixture": "partial-search",
+      "name": "Partial search downgrade",
+      "description": "Partial search downgrade for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "base": "High",
+        "level": "Medium",
+        "explained": true
+      },
+      "required": [
+        "base",
+        "level",
+        "explained"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "base": {
+          "expected": "High",
+          "actual": "High",
+          "passed": true
+        },
+        "level": {
+          "expected": "Medium",
+          "actual": "Medium",
+          "passed": true
+        },
+        "explained": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.011159000001498498,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E41",
+      "category": "confidence",
+      "fixture": "partial-skills",
+      "name": "Partial skill coverage cap",
+      "description": "Partial skill coverage cap for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "coverage": 60,
+        "skills": "Medium",
+        "base": "High",
+        "level": "Medium",
+        "missing": 40
+      },
+      "required": [
+        "coverage",
+        "skills",
+        "base",
+        "level",
+        "missing"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "coverage": {
+          "expected": 60,
+          "actual": 60.0,
+          "passed": true
+        },
+        "skills": {
+          "expected": "Medium",
+          "actual": "Medium",
+          "passed": true
+        },
+        "base": {
+          "expected": "High",
+          "actual": "High",
+          "passed": true
+        },
+        "level": {
+          "expected": "Medium",
+          "actual": "Medium",
+          "passed": true
+        },
+        "missing": {
+          "expected": 40,
+          "actual": 40,
+          "passed": true
+        }
+      },
+      "seconds": 0.05378760000166949,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E43",
+      "category": "skills",
+      "fixture": "uneven",
+      "name": "Weight unequal batches by successfully analysed postings",
+      "description": "Weight unequal batches by successfully analysed postings for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "batch_a": 50,
+        "batch_b": 100,
+        "analysed": 25,
+        "supporting": 15,
+        "frequency": 60,
+        "replay": true
+      },
+      "required": [
+        "batch_a",
+        "batch_b",
+        "analysed",
+        "supporting",
+        "frequency",
+        "replay"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "batch_a": {
+          "expected": 50,
+          "actual": 50.0,
+          "passed": true
+        },
+        "batch_b": {
+          "expected": 100,
+          "actual": 100.0,
+          "passed": true
+        },
+        "analysed": {
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        },
+        "supporting": {
+          "expected": 15,
+          "actual": 15,
+          "passed": true
+        },
+        "frequency": {
+          "expected": 60,
+          "actual": 60.0,
+          "passed": true
+        },
+        "replay": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      },
+      "seconds": 0.00562710000667721,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E44",
+      "category": "compensation",
+      "fixture": "sources",
+      "name": "Separate salary availability from disclosure",
+      "description": "Separate salary availability from disclosure for Python Developer in Bangalore",
+      "input": "Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "total_eligible": 100,
+        "employer_disclosed": 25,
+        "provider_estimated": 30,
+        "unknown_source": 5,
+        "missing_salary": 40,
+        "availability_percentage": 60,
+        "disclosure_percentage": 25,
+        "usable_normalized": 25
+      },
+      "required": [
+        "total_eligible",
+        "employer_disclosed",
+        "provider_estimated",
+        "unknown_source",
+        "missing_salary",
+        "availability_percentage",
+        "disclosure_percentage",
+        "usable_normalized"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "total_eligible": {
+          "expected": 100,
+          "actual": 100,
+          "passed": true
+        },
+        "employer_disclosed": {
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        },
+        "provider_estimated": {
+          "expected": 30,
+          "actual": 30,
+          "passed": true
+        },
+        "unknown_source": {
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        "missing_salary": {
+          "expected": 40,
+          "actual": 40,
+          "passed": true
+        },
+        "availability_percentage": {
+          "expected": 60,
+          "actual": 60.0,
+          "passed": true
+        },
+        "disclosure_percentage": {
+          "expected": 25,
+          "actual": 25.0,
+          "passed": true
+        },
+        "usable_normalized": {
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        }
+      },
+      "seconds": 0.013446099997963756,
+      "failure": null,
+      "performance": {},
+      "warnings": []
+    },
+    {
+      "id": "E42",
+      "category": "search",
+      "fixture": "alternative",
+      "name": "Broaden title within approved scope after hostile evidence",
+      "description": "Broaden title within approved scope after hostile evidence for Senior Python Developer in Bangalore",
+      "input": "Senior Python Developer in Bangalore",
+      "answers": [],
+      "decision": null,
+      "expected": {
+        "calls": 2,
+        "retries": 1,
+        "preserved": true,
+        "isolated": true,
+        "selected": [
+          "a",
+          "next"
+        ],
+        "relevant": 1
+      },
+      "required": [
+        "calls",
+        "retries",
+        "preserved",
+        "isolated",
+        "selected",
+        "relevant"
+      ],
+      "critical": true,
+      "mode": "synthetic",
+      "status": "passed",
+      "assertions": {
+        "calls": {
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        "retries": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        "preserved": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "isolated": {
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        "selected": {
+          "expected": [
+            "a",
+            "next"
+          ],
+          "actual": [
+            "a",
+            "next"
+          ],
+          "passed": true
+        },
+        "relevant": {
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      },
+      "seconds": 1.2292441000026884,
+      "failure": null,
+      "performance": {
+        "model_calls": 4,
+        "tool_calls": 2,
+        "http": 2,
+        "retries": 1,
+        "batches": 0,
+        "batch_seconds": [],
+        "tokens": null
+      },
+      "warnings": [
+        "10 graph warnings. Content withheld."
+      ]
+    }
+  ]
+}

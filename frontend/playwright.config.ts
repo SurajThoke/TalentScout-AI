@@ -1,4 +1,9 @@
 import { defineConfig } from "@playwright/test"
+const offline =
+  process.platform === "win32"
+    ? ".\\.venv\\Scripts\\python.exe -m scripts.offline_ui"
+    : "./.venv/bin/python -m scripts.offline_ui"
+
 export default defineConfig({
   testDir: "tests",
   workers: 1,
@@ -11,12 +16,15 @@ export default defineConfig({
   },
   webServer: [
     {
-      command:
-        process.platform === "win32"
-          ? ".\\.venv\\Scripts\\python.exe -m scripts.offline_ui"
-          : "./.venv/bin/python -m scripts.offline_ui",
+      command: offline,
       cwd: "../backend",
       url: "http://127.0.0.1:8013/api/demo",
+      timeout: 60000,
+    },
+    {
+      command: offline + " --blocked",
+      cwd: "../backend",
+      url: "http://127.0.0.1:8014/api/demo",
       timeout: 60000,
     },
     {

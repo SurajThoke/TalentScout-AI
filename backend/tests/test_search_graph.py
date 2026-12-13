@@ -38,6 +38,10 @@ def ai(*calls):
 
 @pytest.fixture
 def setup(monkeypatch):
+    return scripted_search(monkeypatch)
+
+
+def scripted_search(monkeypatch):
     def build(replies, responses=(), approval=False, **options):
         cfg = Settings(_env_file=None, adzuna_app_id="private", adzuna_app_key="secret",
                        require_plan_approval=approval, results_per_page=options.pop("results_per_page", 2),

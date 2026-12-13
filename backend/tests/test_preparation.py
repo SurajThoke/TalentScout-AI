@@ -78,6 +78,16 @@ def test_required_mode_needs_confirmation(mode):
     assert review(posting(work_mode=mode), **criteria).classification == "relevant"
 
 
+def test_country_qualified_locality(monkeypatch):
+    monkeypatch.setitem(MARKET, "location", "Bangalore, India")
+    assert review(posting(location="Bengaluru, Karnataka")).classification == "relevant"
+    assert review(posting(location="Pune, Maharashtra")).classification != "relevant"
+    assert review(posting(location="Bangalore", country_code="US")).hard_exclusion
+    assert review(posting(location="Bangalore", country_code=None)).classification != "relevant"
+    monkeypatch.setitem(MARKET, "location", "Bangalore, Karnataka, India")
+    assert review(posting(location="Bangalore")).classification != "relevant"
+
+
 def test_applicability():
     a = review(posting(location="Bengaluru", description=None))
     assert a.score == 100 and a.applicable == ["title", "location"]

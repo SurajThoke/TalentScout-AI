@@ -1,0 +1,62 @@
+name: Offline quality checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python -m pip check
+      - run: python -m pytest -q
+        working-directory: backend
+      - id: evaluate
+        run: python evaluations/run_evaluation.py --offline --output outputs/ci
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.evaluate.outcome != 'skipped'
+        with:
+          name: offline-evaluation
+          path: outputs/ci/evaluation_*
+          if-no-files-found: error
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: |
+          python -m venv ../backend/.venv
+          ../backend/.venv/bin/python -m pip install -r ../backend/requirements.txt
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test -- --reporter=list,json
+        env:
+          BROWSER_CHANNEL: chromium
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/browser.json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-diagnostics
+          path: frontend/test-results

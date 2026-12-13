@@ -6,10 +6,24 @@ The [Phase 13 research workspace](docs/frontend_architecture.md) connects React
 to FastAPI for human review, live activity, audited briefs and evidence inspection.
 The local offline walkthrough runs without provider keys.
 
+### Phase 14 offline evaluation
+
+Local checks passed on 13 December 2026. The backend passed 348 tests, Playwright
+passed 14 tests, and 43/43 synthetic scenarios passed. These included 56/56
+numerical assertions and 12/12 isolated corruptions detected, with zero false
+positives on one valid control. The large fixture covered 250 postings in 20 batches.
+These results describe the tested fixtures only. A separate live Python Developer
+smoke verified Gemini tool selection, Adzuna retrieval, skill extraction on five
+postings and a deterministic brief. GitHub Actions awaits a hosted run.
+
+[Reproduce](evaluations/README.md) · [Results](evaluations/reports/evaluation_report.md) ·
+[Methodology and security](docs/evaluation_methodology.md) ·
+[Assessment traceability](docs/assessment_traceability.md)
+
 ### Workspace preview
 
 These Chrome captures use **synthetic provider data**. They demonstrate the
-interface and workflow only. Live Gemini verification remains pending.
+interface and workflow only.
 
 ![Desktop research workspace with synthetic mode enabled](docs/screenshots/workspace-1440.png)
 
@@ -29,7 +43,7 @@ interface and workflow only. Live Gemini verification remains pending.
 over FastAPI with bearer-protected runs, human review, replayable SSE and
 audited downloads. Use one backend worker. Restarting clears all runs.
 From `backend`, run `.\.venv\Scripts\python.exe -m scripts.demo_api` for the
-offline synthetic HTTP walkthrough. Live Gemini verification remains pending.
+offline synthetic HTTP walkthrough.
 
 ```mermaid
 flowchart LR
@@ -47,8 +61,8 @@ The [research CLI](docs/search_and_tool_calling.md) uses Gemini and Adzuna.
 [Phase 6](docs/adaptive_search_and_data_quality.md) produces traceable, filtered evidence.
 [Phase 7](docs/analytics_methodology.md) calculates demand, compatible annual salary
 statistics and metric evidence locally. [Phase 8](docs/skill_intelligence.md) adds optional Gemini skill
-extraction and posting-level evidence. Live Phase 8 Gemini verification remains
-pending due to quota availability.
+extraction and posting-level evidence. The [live verification notes](docs/evaluation_methodology.md#live-verification)
+distinguish tool selection from successful skill extraction.
 
 [Phase 9](docs/confidence_and_hiring_outlook.md) assesses evidence strength per
 metric and records a provisional hiring outlook locally. It runs with or without

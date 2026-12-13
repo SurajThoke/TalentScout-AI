@@ -83,8 +83,11 @@ def validate_posting(raw, source):
             skill.conditional = True
             skill.requirement = "unspecified"
         skill.name, skill.excerpt = name, quote
-        result.mentions.append(skill)
-        getattr(result, skill.requirement).append(name)
+        if skill not in result.mentions:
+            result.mentions.append(skill)
+        names = getattr(result, skill.requirement)
+        if name not in names:
+            names.append(name)
     return result
 
 

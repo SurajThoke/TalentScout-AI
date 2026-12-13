@@ -84,6 +84,12 @@ def assess(p, req, plan, cfg):
     region, locality = place(req.location), place(p.location)
     countries = {"india": "IN", "united states": "US", "usa": "US", "uk": "GB",
                  "united kingdom": "GB", "canada": "CA", "australia": "AU"}
+    # Provider display names often omit the country already supplied by the market.
+    if p.country_code and p.country_code == req.country_code:
+        for name, code in countries.items():
+            if code == p.country_code and region.endswith(" " + name):
+                region = region.removesuffix(" " + name)
+                break
     if p.country_code and p.country_code != req.country_code:
         hard.append("Wrong country")
         scores["location"] = 0
