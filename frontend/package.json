@@ -4,31 +4,39 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "format": "prettier --write --no-semi --print-width 105 \"src/**/*.tsx\" \"src/services/*.ts\" \"src/hooks/*.ts\" src/index.css \"tests/*.ts\" playwright.config.ts",
+    "schema": "openapi-typescript http://127.0.0.1:8000/openapi.json -o src/schema.d.ts",
+    "test": "playwright test",
     "dev": "vite --strictPort",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "@tanstack/react-query": "^5.108.7",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.43.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-is": "^19.1.0",
-    "motion": "^12.0.0",
-    "recharts": "^3.0.0",
-    "lucide-react": "^0.562.0",
-    "@fontsource-variable/inter": "^5.2.0",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.3.0",
-    "class-variance-authority": "^0.7.1",
-    "@radix-ui/react-slot": "^1.2.0"
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
-    "vite": "^7.0.0",
-    "@vitejs/plugin-react": "^5.0.0",
-    "typescript": "~5.9.3",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/node": "^22",
+    "@vitejs/plugin-react": "^5.0.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.1.0",
-    "@tailwindcss/vite": "^4.1.0"
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0"
   }
 }

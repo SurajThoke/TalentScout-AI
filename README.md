@@ -2,7 +2,29 @@
 
 Evidence-driven intelligence. Smarter hiring decisions.
 
-The React status page and FastAPI health endpoint run without provider keys.
+The [Phase 13 research workspace](docs/frontend_architecture.md) connects React
+to FastAPI for human review, live activity, audited briefs and evidence inspection.
+The local offline walkthrough runs without provider keys.
+
+### Workspace preview
+
+These Chrome captures use **synthetic provider data**. They demonstrate the
+interface and workflow only. Live Gemini verification remains pending.
+
+![Desktop research workspace with synthetic mode enabled](docs/screenshots/workspace-1440.png)
+
+| Screen | Desktop | Phone |
+| --- | --- | --- |
+| Research | [1440 px](docs/screenshots/workspace-1440.png) | [390 px](docs/screenshots/workspace-390.png) |
+| Clarification | [1440 px](docs/screenshots/clarification-1440.png) | [390 px](docs/screenshots/clarification-390.png) |
+| Plan review | [1440 px](docs/screenshots/plan-1440.png) | [390 px](docs/screenshots/plan-390.png) |
+| Activity | [1440 px](docs/screenshots/activity-1440.png) | [390 px](docs/screenshots/activity-390.png) |
+| Market brief | [1440 px](docs/screenshots/brief-1440.png) | [390 px](docs/screenshots/brief-390.png) |
+| Evidence | [1440 px](docs/screenshots/evidence-1440.png) | [390 px](docs/screenshots/evidence-390.png) |
+| Audit | [1440 px](docs/screenshots/audit-1440.png) | [390 px](docs/screenshots/audit-390.png) |
+
+### Backend workflow
+
 [Phase 12](docs/api_and_streaming.md) exposes the checkpointed research graph
 over FastAPI with bearer-protected runs, human review, replayable SSE and
 audited downloads. Use one backend worker. Restarting clears all runs.
@@ -101,8 +123,8 @@ npm.cmd run dev
 ```
 
 Open http://localhost:5173. The page checks the API on load, every 30 seconds
-and when you select **Check again**. Stop the API and check again to see
-the unreachable state. Restart it to restore the connection.
+and when you select the connection indicator. To test without live provider
+calls, follow the [offline browser walkthrough](docs/frontend_architecture.md#offline-browser-walkthrough).
 
 ## Configuration
 

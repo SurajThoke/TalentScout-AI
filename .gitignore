@@ -14,6 +14,8 @@ __pycache__/
 .coverage*
 htmlcov/
 node_modules/
+frontend/test-results/
+frontend/playwright-report/
 dist/
 build/
 .vite/
