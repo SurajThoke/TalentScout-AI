@@ -113,6 +113,7 @@ class JobPosting(DomainModel):
     title: Label
     company_name: Label | None = None
     location: Label | None = None
+    location_area: list[Label] = Field(default_factory=list)
     country_code: Country | None = None
     description: Text | None = None
     source_url: Annotated[str, AfterValidator(vacancy_url)] | None = None

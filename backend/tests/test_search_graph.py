@@ -69,6 +69,17 @@ def scripted_search(monkeypatch):
     return build
 
 
+def test_groq_retrieval_ledger(setup, monkeypatch):
+    svc, model, requests = setup([PLAN, ai(call()), ai()], [PAGE], True, llm_provider="groq")
+    monkeypatch.setattr("app.providers.llm.create_model", lambda cfg: model)
+    thread = svc.start(REQUEST)["thread_id"]
+    assert svc.pending(thread)["interrupt_type"] == "plan_approval" and not requests
+    state = svc.resume(thread, {"approved": True})
+    ledger = state["dataset"].resources
+    assert ledger.groq_calls == model.invoke.call_count == 4
+    assert ledger.gemini_calls == 0 and len(requests) == 1
+
+
 def test_review_edit_and_artifacts(setup):
     svc, model, requests = setup([PLAN, ai(call()), ai()], [PAGE], True)
     state = svc.start(REQUEST)
@@ -114,6 +125,13 @@ def test_correction_and_cancel(setup, fallback):
     assert state["search_plan"].location == "Bangalore"
     assert svc.resume(state["thread_id"], {"approved": False})["status"] == "cancelled"
     assert not requests
+
+
+def test_analyst_variant_preserves_scope():
+    from app.agent.nodes.planning import discipline
+    assert discipline("Analyst, Data") == discipline("Data Analyst")
+    assert discipline("Business Analyst") != discipline("Data Analyst")
+    assert discipline("Senior Data Analyst") != discipline("Data Analyst")
 
 
 def test_rejected_calls_and_correction(setup):
@@ -303,6 +321,40 @@ GOOD = dict(title=ROLE, id="good", description="Remote Django", location={"displ
             salary_min=10, salary_max=20, salary_is_predicted=1)
 
 
+def test_texas_clarification_correction_approval_and_partial_export(setup):
+    role, alternative = "Software Engineer", "Software Developer"
+    market = dict(country_code="US", location="Texas")
+    dallas = dict(id="d", title="Senior Software Engineer", location={"display_name": "Dallas, TX"})
+    wrong = dict(id="m", title="Mechanical Engineer", location={"display_name": "Houston, Texas"})
+    outside = dict(id="c", title=alternative, location={"display_name": "San Jose, CA"})
+    pages = [{"count": 8, "results": [dallas, wrong]}, {"count": 8, "results": [dallas, outside]}]
+    svc, model, requests = setup([], pages, approval=True, target_postings=2, min_relevant_postings=2,
+                                 max_search_retries=1, max_postings_per_run=3,
+                                 reports_enabled=True, report_llm=False)
+    proposal = dict(primary_title=role, alternative_titles=[alternative], strategy="Try the confirmed role first.")
+    model.invoke.side_effect = [
+        dict(parsed=dict(job_role="Engineer", ambiguous=["job_role"], **market), raw=None),
+        dict(parsed={**proposal, "alternative_titles": ["Mechanical Engineer"]}, raw=None),
+        dict(parsed=proposal, raw=None),
+        ai(call("first", keyword=role, **market)), ai(call("second", keyword=alternative, **market)),
+    ]
+    thread = svc.start("Engineer in Texas")["thread_id"]
+    assert svc.pending(thread)["interrupt_type"] == "clarification"
+    state = svc.resume(thread, [{"question_id": "1-job_role", "answer": role}])
+    assert svc.pending(thread)["interrupt_type"] == "plan_approval" and not requests
+    assert not state["plan_fallback"] and state["search_plan"].alternative_titles == [alternative]
+    assert state["search_plan"].preferred_currency == "USD"
+    final = svc.resume(thread, {"approved": True})
+    assert len(requests) == 2 and model.invoke.call_count == 5
+    q = final["data_quality"]
+    assert (q.relevant_postings, q.irrelevant, q.borderline, q.duplicates) == (1, 2, 0, 1)
+    assert any("Outside requested state" in warning for warning in q.warnings)
+    assert "adaptive retries, postings" in final["stop_reason"]
+    assert final["publication_eligible"] and final["verification_result"].failed == 0
+    assert final["final_brief"].run_notes.stop_reason == final["stop_reason"]
+    assert "Borderline 0" in final["report_exports"]["md"]
+
+
 def test_sufficient_initial_results(setup):
     svc, _, requests = setup([PLAN, ai(call())], [{"results": [GOOD, None]}])
     state = svc.start(REQUEST)
@@ -412,6 +464,8 @@ def test_retry_exhaustion_preserves_partial_evidence(setup):
     assert data.status == "evidence_ready" and not data.sufficiency.minimum_met
     assert data.sufficiency.remaining_retries == 0 and all(data.sufficiency.remaining.values())
     assert "Adaptive retry budget exhausted." in data.sufficiency.reasons
+    assert "Budget exhausted (adaptive retries)" in state["stop_reason"]
+    assert "3 of 4" in state["stop_reason"]
     assert "Need 1 more relevant unique postings." in data.warnings
     events = [e.event_type for e in state["execution_events"]]
     assert events.count("adaptive_retry_started") == 2

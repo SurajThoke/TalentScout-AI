@@ -48,7 +48,7 @@ jobs:
           python -m venv ../backend/.venv
           ../backend/.venv/bin/python -m pip install -r ../backend/requirements.txt
       - run: npm ci
-      - run: npm run lint --if-present
+      - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test -- --reporter=list,json

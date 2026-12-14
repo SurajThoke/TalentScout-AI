@@ -1,4 +1,4 @@
-"""Interactive Gemini and Adzuna retrieval demo."""
+"""Interactive LLM and Adzuna retrieval demo."""
 
 import argparse
 import json
@@ -103,11 +103,13 @@ def show_evidence(state):
     print(data.status, data.sufficiency.model_dump_json(indent=2))
     print("Quality", data.quality.model_dump_json(indent=2))
     print("Resources", data.resources.model_dump_json(indent=2))
-    titles = {o.posting.posting_id: o.posting.title for o in state["canonical"]}
-    for keep in (True, False):
-        group = [a for a in data.assessments if (a.classification == "relevant") == keep]
-        for a in group[:3]:
-            print(a.classification, a.score, json.dumps(titles[a.posting_id][:100]), a.explanation)
+    from app.services.relevance import place
+    postings = {o.posting.posting_id: o.posting for o in state["canonical"]}
+    for a in data.assessments:
+        p = postings[a.posting_id]
+        print(json.dumps(dict(title=p.title, location=place(p.location), area=p.location_area,
+                              country=p.country_code, scores=a.scores, final=a.score,
+                              classification=a.classification, reason=a.explanation)))
 
 
     show_analytics(state["demand_analysis"], state["compensation_analysis"],
@@ -169,7 +171,7 @@ def show_skills(state):
               ", ".join(row.aliases))
     tokens = [r.usage.total_tokens for r in results if r.usage.total_tokens is not None]
     print("Skill evidence", sum(r.metric_id.startswith("skills.") for r in state["evidence_records"]),
-          "Gemini invocations", sum(r.usage.api_requests for r in results),
+          "LLM invocations", sum(r.usage.api_requests for r in results),
           "reported tokens", sum(tokens) if tokens else "N/A", f"({len(tokens)} attempts reporting)",
           f"skill duration {a.duration_seconds:.3f}s")
 
@@ -237,7 +239,7 @@ def synthetic_run(n=250, respond=synthetic_response, **options):
     with patch("app.providers.gemini.create_model", side_effect=lambda cfg, **kw: worker if kw else model), \
             patch("app.tools.jobs_search.normalize", fixture_normalize), \
             patch.object(httpx.Client, "send", send):
-        return AgentService(cfg).start(("SYNTHETIC ONLY — " if demo_pay else "") + "Python Developer in Bangalore")
+        return AgentService(cfg).start("SYNTHETIC ONLY — Python Developer in Bangalore")
 
 
 def show_confidence(state):
@@ -313,10 +315,10 @@ def main() -> int:
     parser.add_argument("--verification-demo", action="store_true", help="Offline synthetic audit")
     parser.add_argument("--adversarial-demo", action="store_true", help="Offline corrupted synthetic audit")
     parser.add_argument("--report-demo", action="store_true", help="Offline synthetic brief and exports")
-    parser.add_argument("--deterministic", action="store_true", help="Disable Gemini report synthesis")
+    parser.add_argument("--deterministic", action="store_true", help="Disable LLM report synthesis")
     parser.add_argument("--export-dir", type=Path, help="Save JSON and Markdown")
     parser.add_argument("--confidence-demo", action="store_true", help="Offline synthetic confidence run")
-    parser.add_argument("--skills", action="store_true", help="Enable Gemini skill extraction")
+    parser.add_argument("--skills", action="store_true", help="Enable LLM skill extraction")
     parser.add_argument("--skills-demo", action="store_true", help="250 synthetic postings, mocked providers")
     parser.add_argument("--skills-smoke", action="store_true", help="Live search and one extraction call at most")
     parser.add_argument("--smoke", action="store_true", help="One live search of up to five jobs")
@@ -350,7 +352,7 @@ def main() -> int:
     if options.deterministic or options.smoke or options.skills_smoke:
         cfg.report_llm = False
     if options.skills_demo:
-        print("SYNTHETIC ONLY | mocked Gemini and Adzuna | no live calls")
+        print("SYNTHETIC ONLY | mocked LLM and Adzuna | no live calls")
         start = perf_counter()
         state = synthetic_run()
         show_skills(state)
@@ -368,7 +370,7 @@ def main() -> int:
                                          max_selection_rounds=min(2, cfg.max_selection_rounds)))
     service = AgentService(cfg)
     request = " ".join(options.request) or input("Hiring request > ")
-    print("Assessing request with Gemini...")
+    print("Assessing request with LLM...")
     started = perf_counter()
     state = service.start(request)
     elapsed = perf_counter() - started
@@ -452,7 +454,7 @@ def main() -> int:
             for path in save(state["final_brief"], options.export_dir):
                 print(path)
     calls = len(state["provider_usage"])
-    print(f"Active time  {elapsed:.2f}s   Gemini calls  {calls}")
+    print(f"Active time  {elapsed:.2f}s   LLM calls  {calls}")
     print(state["stop_reason"] or state["status"])
     if options.skills_smoke and not (state["skill_analysis"] and state["skill_analysis"].successfully_analysed):
         return 1

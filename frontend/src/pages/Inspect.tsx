@@ -302,9 +302,15 @@ export function Methodology() {
   return (
     <div className="stack">
       <h1>Research methodology</h1>
+      <p>
+        TalentScout AI is a technical assessment prototype. Live vacancy and salary data come from{" "}
+        <a href="https://www.adzuna.co.uk/">The Adzuna API</a>. TalentScout AI calculates the statistics.
+        Offline demonstrations use synthetic data. Review the{" "}
+        <a href="https://developer.adzuna.com/docs/terms_of_service">Adzuna API terms</a> before sharing results.
+      </p>
       <p>How TalentScout turns a hiring request into an auditable market brief.</p>
       <ol className="diagram">
-        {["FastAPI", "LangGraph", "Gemini + Adzuna", "Analytics", "Verification", "Market brief"].map(
+        {["FastAPI", "LangGraph", "LLM + Adzuna", "Analytics", "Verification", "Market brief"].map(
           (x) => (
             <li key={x}>{x}</li>
           ),
@@ -317,7 +323,7 @@ export function Methodology() {
         ],
         [
           "Collect and filter",
-          "Gemini selects approved job searches through a constrained tool. Adzuna returns listings. Exact and near duplicates are removed, relevance is scored and limited retries can adapt the search within scope.",
+          "The model selects approved job searches through a constrained tool. Adzuna returns listings. Exact and near duplicates are removed, relevance is scored and limited retries can adapt the search within scope.",
         ],
         [
           "Measure demand and pay",
@@ -325,7 +331,7 @@ export function Methodology() {
         ],
         [
           "Extract skills",
-          "Gemini reads batches of eligible descriptions. The pipeline validates supporting excerpts and normalizes aliases. Failed extractions are excluded from frequency denominators.",
+          "The model reads batches of eligible descriptions. The pipeline validates supporting excerpts and normalizes aliases. Failed extractions are excluded from frequency denominators.",
         ],
         [
           "Assess confidence",

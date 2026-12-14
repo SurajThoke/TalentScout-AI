@@ -2,9 +2,9 @@ import { useMutation, useQuery } from "@tanstack/react-query"
 import { Link } from "react-router-dom"
 import { Printer, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Lines, Loading, Metrics, Notice, pct, pretty, Sources } from "@/components/shared"
+import { Lines, Loading, Notice, pct, pretty, Sources } from "@/components/shared"
 import { Confidence, Demand, Pay, Skills, money } from "@/components/Analytics"
-import { PlanDetails } from "@/components/Review"
+import { market, PlanDetails } from "@/components/Review"
 import { read, download, eligible, type Session, type Snapshot, type Model } from "@/services/api"
 
 function Notes({ b }: { b: Model["MarketBrief"] }) {
@@ -14,7 +14,7 @@ function Notes({ b }: { b: Model["MarketBrief"] }) {
       <summary>Research notes & methodology</summary>
       <p>Original request · {n.original_request}</p>
       <p>
-        Final scope · {b.request?.job_role}, {b.request?.location} · {b.request?.country_code}
+        Final scope · {b.request?.job_role}, {market(b.request?.location, b.request?.country_code)}
       </p>
       {n.clarification_history.map((h) => (
         <article key={h.round_number}>
@@ -38,7 +38,8 @@ function Notes({ b }: { b: Model["MarketBrief"] }) {
       <PlanDetails plan={n.search_plan} />
       <p>
         {n.retries} retries · {n.quality?.duplicates ?? "N/A"} duplicates ·{" "}
-        {n.relevant_postings_analysed} relevant postings analyzed
+        {n.relevant_postings_analysed} relevant postings analyzed · {n.quality?.borderline ?? "N/A"} borderline ·{" "}
+        {n.quality?.irrelevant ?? "N/A"} irrelevant · {n.quality?.insufficient_information ?? "N/A"} with insufficient information
       </p>
       {n.search_attempts.map((a) => (
         <article key={a.attempt_number}>
@@ -101,12 +102,17 @@ export default function Brief({ session, snapshot }: { session: Session; snapsho
       <div>
         <h1>{n.search_plan.primary_title}</h1>
         <p>
-          {n.search_plan.location}, {n.search_plan.country_code} · {n.search_plan.max_age_days}-day
+          {market(n.search_plan.location, n.search_plan.country_code)} · {n.search_plan.max_age_days}-day
           window · Completed {new Date(snapshot.updated_at).toLocaleString()}
         </p>
       </div>
-      {n.original_request.startsWith("SYNTHETIC ONLY") && (
+      {n.original_request.startsWith("SYNTHETIC ONLY") ? (
         <strong className="synthetic">Synthetic demonstration · No live market data</strong>
+      ) : (
+        <p>
+          Technical assessment prototype · Vacancy and salary data from{" "}
+          <a href="https://www.adzuna.co.uk/">The Adzuna API</a>
+        </p>
       )}
       <section className="panel">
         <h2>Executive summary</h2>

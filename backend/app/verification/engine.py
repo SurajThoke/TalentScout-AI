@@ -137,9 +137,8 @@ def narrative(audit, state, cfg):
     draft = state["report"].get("draft")
     if draft:
         draft = public(draft, cfg)
-        prose = {k: draft[k] for k in ("summary", "title_reason", "salary_reason", "skills_reason")}
-        for token in ("{scope}", "{volume}", "{finding}"):
-            prose["summary"] = prose["summary"].replace(token, "")
+        prose = {k: draft[k] for k in ("title_reason", "salary_reason", "skills_reason")}
+        prose["summary"] = draft["summary_caveat"]
         prose.update({k: draft[k]["text"] for k in ("demand", "compensation", "skills")})
         prose.update({f"limit.{i}": x for i, x in enumerate(draft.get("additional_limitations", []))})
         for key, text in prose.items():

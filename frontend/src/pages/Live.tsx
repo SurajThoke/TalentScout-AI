@@ -94,6 +94,7 @@ export default function Live({ run }: { run: Run }) {
     (e) => e.event_type === "node_started" || e.event_type === "node_completed",
   )
   const current = history.at(-1)?.node_name
+  const relevance = entries.filter((e) => e.event_type === "relevance_completed").at(-1)
   const index = stages.findIndex(([, nodes]) => nodes.split(" ").includes(current || ""))
   const gap = (entries[0]?.sequence_number ?? 1) > 1 || (!entries.length && s.latest_sequence > 0)
   return (
@@ -105,6 +106,7 @@ export default function Live({ run }: { run: Run }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="badge"
+          data-status={s.status}
           role="status"
         >
           {pretty(s.status)}
@@ -180,6 +182,7 @@ export default function Live({ run }: { run: Run }) {
           ]}
         />
         {s.status === "running" && <progress aria-label="Research in progress" />}
+        {relevance && relevance !== last && <p>{relevance.message}</p>}
         <p>{last?.message || "Waiting for execution events."}</p>
       </section>
       <section className="panel">
@@ -189,7 +192,10 @@ export default function Live({ run }: { run: Run }) {
           {stages.map(([name, nodes], i) => {
             const matches = (e: Entry) => nodes.split(" ").includes(e.node_name)
             const seen = history.filter(matches)
-            const warning = entries.some((e) => matches(e) && filters.Warnings.test(e.event_type))
+            const reasons = [...new Set(entries
+              .filter((e) => matches(e) && filters.Warnings.test(e.event_type))
+              .map((e) => e.message))]
+            const warning = reasons.length > 0
             const active = index === i
             const state =
               active && s.status === "failed"
@@ -220,7 +226,12 @@ export default function Live({ run }: { run: Run }) {
             return (
               <li key={name} data-state={state}>
                 <Icon size={16} />
-                {name}
+                {state === "Warning" ? (
+                  <details>
+                    <summary>{name}</summary>
+                    {reasons.map((message) => <p key={message}>{message}</p>)}
+                  </details>
+                ) : name}
                 <small>{state}</small>
               </li>
             )

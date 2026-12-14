@@ -31,6 +31,20 @@ class Settings(BaseSettings):
         AnyHttpUrl("http://localhost:5173"),
         AnyHttpUrl("http://127.0.0.1:5173"),
     ]
+    llm_provider: Literal["gemini", "groq"] = "gemini"
+    groq_api_key: SecretStr | None = None
+    groq_model: str = Field("openai/gpt-oss-120b", pattern=r"^[a-zA-Z0-9._/-]+$")
+    groq_rpm: int = Field(30, ge=1, validation_alias=AliasChoices("GROQ_REQUESTS_PER_MINUTE", "GROQ_RPM"))
+    groq_tpm: int = Field(8000, ge=1, validation_alias=AliasChoices("GROQ_TOKENS_PER_MINUTE", "GROQ_TPM"))
+    groq_rpd: int = Field(1000, ge=1, validation_alias=AliasChoices("GROQ_REQUESTS_PER_DAY", "GROQ_RPD"))
+    groq_tpd: int = Field(200000, ge=1, validation_alias=AliasChoices("GROQ_TOKENS_PER_DAY", "GROQ_TPD"))
+    groq_min_interval: float = Field(2, ge=0, allow_inf_nan=False)
+    groq_max_output_tokens: int = Field(2000, ge=1)
+
+    @property
+    def llm_model(self):
+        return self.groq_model if self.llm_provider == "groq" else self.gemini_model
+
     google_api_key: SecretStr | None = Field(
         None, validation_alias=AliasChoices("GOOGLE_API_KEY", "GEMINI_API_KEY")
     )
@@ -98,6 +112,11 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def consistent(self):
+        if self.llm_provider == "groq":
+            # Plan batches against the same ceilings enforced by the client.
+            self.skill_output_tokens = min(self.skill_output_tokens, self.groq_max_output_tokens)
+            self.skill_input_tokens = min(self.skill_input_tokens,
+                                          max(1, self.groq_tpm - self.skill_output_tokens))
         if not self.enable_parallel_skill_extraction:
             self.skill_workers = 1
         if self.borderline_threshold >= self.relevance_threshold:

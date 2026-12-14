@@ -29,10 +29,12 @@ def evaluate_relevance(state, cfg):
     rows = [o.posting for o in state["canonical"]]
     assessments = [assess(p, state["hiring_request"], state["search_plan"], cfg) for p in rows]
     retained = [p for p, a in zip(rows, assessments) if a.classification == "relevant"]
-    reasons = Counter(a.hard_exclusion or a.classification for a in assessments if a.classification != "relevant")
+    counts = Counter(a.classification for a in assessments)
     log = events(state, "evaluate_relevance",
                  ("relevance_started", f"Reviewing {len(rows)} postings."),
-                 ("relevance_completed", f"Retained {len(retained)}. Exclusions {reasons.most_common(3)}"[:500]),
+                 ("relevance_completed", f"Relevant {len(retained)}, borderline {counts['borderline']}, "
+                  f"irrelevant {counts['irrelevant']}, insufficient information {counts['insufficient_information']}, "
+                  f"duplicates {len(state['duplicates'])}."),
                  started=start)
     return dict(assessments=assessments, relevant_postings=retained, execution_events=log)
 
@@ -40,8 +42,9 @@ def evaluate_relevance(state, cfg):
 def assess_quality(state, cfg):
     start = perf_counter()
     q = report(state)
+    acceptance = f"{q.acceptance_rate}%" if q.acceptance_rate is not None else "unavailable"
     log = events(state, "assess_quality", ("quality_completed",
-                 f"Received {q.raw_received}, rejected {q.rejected_raw}, acceptance {q.acceptance_rate}%."),
+                 f"Received {q.raw_received}, rejected {q.rejected_raw}, acceptance {acceptance}."),
                  *(("warning", w) for w in q.warnings), started=start)
     return dict(data_quality=q, execution_events=log)
 
@@ -113,7 +116,8 @@ def adapt(state, cfg):
     if not available:
         message = "No unused approved titles or pages remain."
         result = state["sufficiency"]
-        return dict(strategy={}, sufficiency=result.model_copy(update={"reasons": [*result.reasons, message]}),
+        return dict(strategy={}, stop_reason=message,
+                    sufficiency=result.model_copy(update={"reasons": [*result.reasons, message]}),
                     execution_events=events(state, "adapt", ("warning", message), started=start))
     q = state["data_quality"]
     unused = {k: v for k, v in available.items() if v == 1}
@@ -123,7 +127,8 @@ def adapt(state, cfg):
     strategy = unused if diversify else available
     action = "Try unused approved titles" if diversify else "Continue unused approved pages"
     reason = (f"{action} within {state['search_plan'].max_age_days} days. "
-              f"Duplicates {q.duplicate_rate}%, exclusions {rejected.most_common(1)}.")
+              f"{q.duplicates} duplicates, {q.borderline} borderline, {q.irrelevant} irrelevant, "
+              f"{q.insufficient_information} with insufficient information.")
     number = state["search_retry_count"] + 1
     return dict(strategy=strategy, adjustment=reason, search_retry_count=number,
                 attempt_started=start, stop_reason=None, status=RunStatus.RUNNING,
@@ -137,9 +142,20 @@ def finalize_evidence(state, cfg):
     ids = {p.posting_id for p in rows}
     result = state["sufficiency"]
     warnings = list(dict.fromkeys(state["warnings"] + result.warnings + result.reasons))
+    reason = state["stop_reason"]
+    if reason in ("Retrieval batch evaluated.", "Collection target reached.", "Approved pages exhausted."):
+        exhausted = [key for key, value in result.remaining.items() if not value]
+        if not result.minimum_met and (not result.remaining_retries or exhausted):
+            limits = ([] if result.remaining_retries else ["adaptive retries"]) + exhausted
+            reason = (f"Budget exhausted ({', '.join(limits)}). "
+                      f"Retained {result.relevant} of {result.minimum} required relevant postings.")
+        elif reason == "Retrieval batch evaluated." and result.minimum_met:
+            reason = "Minimum relevant sample reached."
     resources = ResourceUsage(
         tool_calls=len(state["search_attempts"]), http_requests=sum(a.http for a in state["attempts"]),
-        selection_rounds=state["selection_rounds"], gemini_calls=len(state["provider_usage"]),
+        selection_rounds=state["selection_rounds"],
+        gemini_calls=sum(row.provider == "gemini" for row in state["provider_usage"].values()),
+        groq_calls=sum(row.provider == "groq" for row in state["provider_usage"].values()),
         attempt_seconds=sum(a.seconds for a in state["attempts"]))
     dataset = EvidenceDataset(resources=resources,
         status="evidence_ready" if rows else "no_evidence", postings=rows,
@@ -147,7 +163,7 @@ def finalize_evidence(state, cfg):
         assessments=state["assessments"], duplicates=state["duplicates"], attempts=state["attempts"],
         quality=state["data_quality"], sufficiency=result, assumptions=state["assumptions"],
         warnings=warnings, provider_usage=state["provider_usage"])
-    return dict(dataset=dataset, warnings=warnings, execution_events=events(
+    return dict(dataset=dataset, stop_reason=reason, warnings=warnings, execution_events=events(
         state, "finalize_evidence", ("evidence_finalized",
-            f"{dataset.status} with {len(rows)} postings. Resources {resources.model_dump()}."),
+            f"{dataset.status} with {len(rows)} postings. {reason} Resources {resources.model_dump()}."),
         started=start))

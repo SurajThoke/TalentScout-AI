@@ -7,13 +7,28 @@ from app.services.report_context import COVERAGE, PAY, VOLUME, assumptions, choi
 from pydantic import TypeAdapter
 
 
+SOURCE_NOTE = "Technical assessment prototype · Vacancy and salary data from The Adzuna API (https://www.adzuna.co.uk/)"
+
+
 def number(value):
     return f"{value:,.2f}".rstrip("0").rstrip(".")
 
 
+def market(location, code):
+    names = {"IN": "India", "US": "United States", "GB": "United Kingdom", "CA": "Canada",
+             "AU": "Australia", "DE": "Germany", "FR": "France", "NZ": "New Zealand",
+             "AT": "Austria", "BE": "Belgium", "BR": "Brazil", "CH": "Switzerland",
+             "IT": "Italy", "MX": "Mexico", "NL": "Netherlands", "PL": "Poland",
+             "SG": "Singapore", "ZA": "South Africa"}
+    suffix = location.split(",")[-1].strip().casefold()
+    if suffix in {code.casefold(), names.get(code, code).casefold()}:
+        return location
+    return f"{location}, {code}"
+
+
 def executive(state, draft):
     req, d, c, a = (state[k] for k in ("hiring_request", "demand_analysis", "compensation_analysis", "skill_analysis"))
-    scope = re.sub(r"[.!?]+(?=\s|$)", "", f"{req.job_role} in {req.location}, {req.country_code}")
+    scope = re.sub(r"[.!?]+(?=\s|$)", "", f"{req.job_role} in {market(req.location, req.country_code)}")
     volume = f"the sample contains {d.total_relevant_unique:,} unique relevant postings"
     finding = "Evidence is insufficient for a salary or skill benchmark"
     if c and c.median is not None:
@@ -22,10 +37,8 @@ def executive(state, draft):
         top = a.frequencies[0]
         name = re.sub(r"[.!?]+(?=\s|$)", "", top.canonical_name)
         finding = f"{name} appears in {top.supporting_count} of {a.successfully_analysed} analysed postings"
-    template = draft.summary if draft else "For {scope}, {volume}. {finding}."
-    result = template.replace("{scope}", scope).replace("{volume}", volume).replace("{finding}", finding)
-    if len(re.split(r"(?<=[.!?])\s+", result)) == 2:
-        result += " Hiring difficulty remains unknown without comparable candidate data."
+    caveat = draft.summary_caveat if draft else "Hiring difficulty remains unknown without comparable candidate data."
+    result = f"For {scope}, {volume}. {finding}. {caveat}"
     return TypeAdapter(Summary).validate_python(result)
 
 
@@ -81,10 +94,9 @@ def project(state, cfg):
                        "Extraction unavailable. ") + "Missing analyses cannot establish absence.", section="skills")]
     names = opt["priority_skills"]
     for x in (a.frequencies if a else []):
-        if x in a.frequencies[:10] or x.canonical_name in names:
-            skills.append(finding("skills.mentioned." + x.canonical_name, x.canonical_name,
-                                  f"{x.supporting_count} of {x.eligible_analysed} successfully analysed postings. "
-                                  "Preferred mentions are optional."))
+        skills.append(finding("skills.mentioned." + x.canonical_name, x.canonical_name,
+                              f"{x.supporting_count} of {x.eligible_analysed} successfully analysed postings. "
+                              "Preferred mentions are optional."))
     band = None
     if opt["salary_reference"]:
         band = SalaryBand(minimum=c.percentile_25, maximum=c.percentile_75, currency=c.currency, period=c.period,
@@ -106,6 +118,10 @@ def project(state, cfg):
         title["limitations"].append("The requested title has no validated exact match.")
     else:
         title["metric_ids"] = [opt["title_metric"]]
+        title["limitations"] = [
+            f"Confidence reflects the title distribution across {confidence['demand.titles'].supporting_sample_size} "
+            f"postings. {title['supporting_count']} matched the recommended title.",
+            *[f"Title distribution: {note}" for note in title["limitations"]]]
     salary = finding(PAY, "Salary benchmark",
                      "Use the disclosed middle 50% as an indicative starting point. Check seniority and benefits."
                      if band else f"Withhold a benchmark until at least {cfg.salary_iqr_min_sample} usable "
@@ -119,10 +135,17 @@ def project(state, cfg):
                        refs=[i for k in keys for i in confidence[k].evidence_ids])
     if keys:
         priority["metric_ids"] = keys
+        priority["limitations"] = [
+            "Confidence uses the weakest rating across extraction coverage and individual skills. "
+            "A posting mentioning several priorities counts once.",
+            *[f"Extraction coverage: {note}" for note in priority["limitations"]]]
         for key in keys:
             priority["confidence"] = weaker(priority["confidence"], confidence[key].level)
+            assessment = confidence[key]
+            priority["limitations"].append(" ".join([assessment.justification, *assessment.downgrade_reasons]))
     else:
         priority["confidence"] = "Low"
+        priority["limitations"].insert(0, "No skills met the evidence criteria for a recommendation.")
     items = [recommend("job_title", opt["title"], title, draft and draft.title_reason),
              recommend("salary_benchmark", band, salary, draft and draft.salary_reason),
              recommend("priority_skills", names or None, priority, draft and draft.skills_reason)]
@@ -137,6 +160,8 @@ def project(state, cfg):
                  reference_time=state["analysis_reference"], stop_reason=state["stop_reason"],
                  relevant_postings_analysed=d.total_relevant_unique, assumptions=assumptions(state),
                  warnings=state["warnings"] + state["errors"], limitations=limits)
+    if not state["original_input"].startswith("SYNTHETIC ONLY"):
+        notes["assumptions"].append(SOURCE_NOTE)
     result = MarketBrief(report_id=state["run_id"], request=state["hiring_request"], summary=executive(state, draft),
         demand=d, compensation=c, skills=a, confidence=confidence, limitations=state["confidence_limitations"],
         insights=dict(demand=demand, compensation=pay, skills=skills), hiring_outlook=state["hiring_outlook"],

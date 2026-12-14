@@ -22,6 +22,23 @@ def report(state):
                        and p.salary.range_issue != "Reversed range"
                        and (p.salary.minimum is not None or p.salary.maximum is not None))
     warnings = [f"Missing {k} on {v} retained postings." for k, v in missing.items() if v]
+    exclusions = Counter()
+    for assessment in state["assessments"]:
+        if assessment.classification == "relevant":
+            continue
+        if assessment.hard_exclusion:
+            exclusions[assessment.hard_exclusion] += 1
+        elif assessment.unknown:
+            exclusions["Unconfirmed " + ", ".join(assessment.unknown)] += 1
+        elif "location" in assessment.mismatched:
+            exclusions["Requested location unconfirmed"] += 1
+        elif "skills" in assessment.mismatched:
+            exclusions["Required skills unconfirmed"] += 1
+        elif "title" in assessment.mismatched:
+            exclusions["Insufficient title match"] += 1
+        else:
+            exclusions["Relevance threshold not met"] += 1
+    warnings.extend(f"{reason} ({count} excluded)." for reason, count in exclusions.most_common())
     if normalized > total:
         warnings.append(f"Excluded {normalized-total} normalized postings above the run cap.")
     if salaries["employer-disclosed"] < n:

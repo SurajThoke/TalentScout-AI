@@ -9,7 +9,7 @@ from app.agent.policy import CURRENCIES, PLACES, assess, vague
 from app.agent.prompts import Interpretation, prompt
 from app.agent.state import AgentState
 from app.config import Settings
-from app.providers import gemini
+from app.providers import llm
 from app.providers.errors import ProviderError, ProviderResponseError
 from app.schemas import AgentExecutionEvent, HiringRequest, ProviderUsage
 from app.schemas.common import RunStatus
@@ -73,7 +73,7 @@ def parse_direct(answers: dict[str, str]) -> Interpretation | None:
 
 def interpret(settings: Settings, data: dict, usage: dict, warnings: list) -> Interpretation:
     """The graph owns one format correction. Disable nested SDK retries."""
-    model = gemini.create_model(settings.model_copy(update={"llm_max_retries": 0}))
+    model = llm.create_model(settings.model_copy(update={"llm_max_retries": 0}))
     try:
         bound = model.with_structured_output(Interpretation, include_raw=True, method="json_schema")
     except Exception:
@@ -83,7 +83,7 @@ def interpret(settings: Settings, data: dict, usage: dict, warnings: list) -> In
         started = perf_counter()
         tokens = None
         try:
-            result, tokens = gemini.invoke(bound, message)
+            result, tokens = llm.invoke(settings, bound, message)
             return Interpretation.model_validate(result)
         except (ValidationError, ProviderResponseError):
             if attempt:
@@ -92,7 +92,7 @@ def interpret(settings: Settings, data: dict, usage: dict, warnings: list) -> In
             message += "\nCorrect the format. Include job_role, location, country_code and ambiguous."
         finally:
             usage[str(len(usage) + 1)] = ProviderUsage(
-                provider="gemini", model_name=settings.gemini_model, api_requests=1,
+                provider=settings.llm_provider, model_name=settings.llm_model, api_requests=1,
                 duration_seconds=perf_counter() - started,
                 **{k: (tokens or {}).get(k) for k in ("input_tokens", "output_tokens", "total_tokens")}
             )

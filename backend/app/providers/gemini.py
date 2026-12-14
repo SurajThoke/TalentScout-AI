@@ -59,9 +59,13 @@ def invoke(model: Runnable, prompt: str | list) -> tuple[Any, dict | None]:
     except Exception:
         raise ProviderResponseError("Gemini request failed. Verify model access and input.") from None
 
+    return unpack(result)
+
+
+def unpack(result):
     if isinstance(result, dict) and "raw" in result:
         metadata = getattr(result["raw"], "response_metadata", None) or {}
-        if str(metadata.get("finish_reason", "")).upper().endswith("MAX_TOKENS"):
+        if str(metadata.get("finish_reason", "")).upper().endswith(("MAX_TOKENS", "LENGTH")):
             result = {**result, "parsed": None}
         if result.get("parsing_error") or result.get("parsed") is None:
             error = ProviderResponseError()

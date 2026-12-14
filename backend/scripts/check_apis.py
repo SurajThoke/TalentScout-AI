@@ -13,7 +13,7 @@ from pydantic import BaseModel, ValidationError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import Settings
-from app.providers import gemini
+from app.providers import llm
 from app.providers.adzuna import AdzunaClient
 from app.providers.errors import ProviderError, ProviderResponseError
 
@@ -41,14 +41,14 @@ def check_tool(message) -> None:
         raise ProviderResponseError("Incorrect tool arguments or sum.")
 
 
-def generation(model, kind: str) -> tuple[str, str]:
+def generation(cfg, model, kind: str) -> tuple[str, str]:
     if kind == "text":
-        value, usage = gemini.invoke(model, "Reply with OK.")
+        value, usage = llm.invoke(cfg, model, "Reply with OK.")
         if not value.text.strip():
             raise ProviderResponseError("Empty text response.")
     elif kind == "structured":
         bound = model.with_structured_output(Intent, include_raw=True, method="json_schema")
-        value, usage = gemini.invoke(
+        value, usage = llm.invoke(cfg,
             bound, "Extract role and location. Clarification is required only if either "
             "is missing. Input: Data Analyst, Bangalore."
         )
@@ -56,7 +56,7 @@ def generation(model, kind: str) -> tuple[str, str]:
                 or value.location.strip().lower() != "bangalore" or value.clarification_required):
             raise ProviderResponseError("Unexpected structured intent.")
     else:
-        value, usage = gemini.invoke(model.bind_tools([add]), "Use add to calculate 17 + 25.")
+        value, usage = llm.invoke(cfg, model.bind_tools([add]), "Use add to calculate 17 + 25.")
         check_tool(value)
     tokens = " ".join(f"{k}={v}" for k, v in (usage or {}).items()
                       if k in {"input_tokens", "output_tokens", "total_tokens"} and type(v) is int)
@@ -91,11 +91,11 @@ def report(label: str, test: Callable[[], tuple[str, str]]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("gemini", "adzuna", "all"):
+    for name in ("gemini", "groq", "adzuna", "all"):
         parser.add_argument("--" + name, action="store_true")
     args = parser.parse_args()
     if not any(vars(args).values()):
-        parser.error("Select --gemini, --adzuna or --all")
+        parser.error("Select --gemini, --groq, --adzuna or --all")
     logging.disable(logging.CRITICAL)
     try:
         cfg = Settings()
@@ -104,19 +104,21 @@ def main() -> int:
         print("FAIL configuration. Check", fields)
         return 1
     statuses = []
-    if args.gemini or args.all:
-        print("Gemini | model", cfg.gemini_model or "unset")
+    for provider in ("gemini", "groq"):
+        if not (getattr(args, provider) or (args.all and provider == cfg.llm_provider)):
+            continue
+        selected = cfg.model_copy(update={"llm_provider": provider})
+        print(provider, "| model", selected.llm_model or "unset")
         try:
-            model = gemini.create_model(cfg)
+            model = llm.create_model(selected)
         except ProviderError as exc:
-            print("FAIL Gemini initialization |", exc)
+            print("FAIL", provider, "initialization |", exc)
             print("SKIPPED A text, B structured, C tool")
             statuses.append("FAIL")
         else:
             for letter, kind in zip("ABC", ("text", "structured", "tool")):
-                statuses.append(report(f"{letter} Gemini {kind}", lambda: generation(model, kind)))
-    else:
-        print("SKIPPED Gemini")
+                statuses.append(report(f"{letter} {provider} {kind}", lambda: generation(selected, model, kind)))
+
     if args.adzuna or args.all:
         with AdzunaClient(cfg) as client:
             for letter, role, city, code in [

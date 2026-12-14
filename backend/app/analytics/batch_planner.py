@@ -12,6 +12,8 @@ or add related tools, employers, benefits, duties or marketing. Omit negated req
 (no AWS experience required). Python required = required, Docker a plus = preferred,
 our stack includes PostgreSQL = unspecified. For React or Angular or conditional requirements
 include the alternatives in the quote, set conditional true and mark unspecified.
+Check each description independently, including tool lists and skills in responsibilities.
+Use unspecified for explicit mentions without a requirement level. Never fill gaps in a snippet.
 Use status ok with [] for no skills, failed for inability to analyse. No counts or percentages."""
 
 
@@ -26,7 +28,7 @@ def estimate(rows):
 
 def clean(text):
     text = re.sub(r"(?i)(?:\w+://|www\.)\S+|(?:api[_ -]?key|token|password|secret|bearer)\s*[:= ]\s*\S+"
-                  r"|AIza[\w-]{30,}|sk-[\w-]{16,}", "[redacted]", text)
+                  r"|AIza[\w-]{30,}|(?:sk-|gsk_)[\w-]{16,}", "[redacted]", text)
     text = re.sub(r"(?i)(?:[$\u00a3\u20ac\u20b9]|(?:USD|INR|GBP|EUR)\s*)\s*\d[\d,.]*[kKmM]?",
                   "[redacted]", text)
     return text.strip()
@@ -51,9 +53,21 @@ def plan(postings, cfg):
         match = re.search(r"(?i)\b(qualifications?|requirements?|skills?|must have)\b", source)
         start = max(0, min(match.start() - size // 8, len(source) - size)) if match else 0
         description = source[start:start+size]
-        if description != source:
-            truncated.append(job.posting_id)
         row = dict(posting_id=job.posting_id, title=clean(job.title)[:200], description=description)
+        if cfg.llm_provider == "groq" and estimate([row]) > capacity:
+            # Fit a single long description without losing the requirements section.
+            low, high = 0, len(description)
+            while low < high:
+                mid = (low + high + 1) // 2
+                offset = max(0, min(match.start() - mid // 8, len(source) - mid)) if match else 0
+                candidate = source[offset:offset+mid]
+                if estimate([{**row, "description": candidate}]) <= capacity:
+                    row["description"] = candidate
+                    low = mid
+                else:
+                    high = mid - 1
+        if row["description"] != source:
+            truncated.append(job.posting_id)
         rows[job.posting_id] = row
         if (len(group) >= cfg.skill_batch_size or estimate(group + [row]) > capacity
                 or 128 + 600 * (len(group)+1) > cfg.skill_output_tokens):

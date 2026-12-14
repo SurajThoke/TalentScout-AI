@@ -73,6 +73,7 @@ class ResourceUsage(DomainModel):
     http_requests: Count
     selection_rounds: Count
     gemini_calls: Count
+    groq_calls: Count = 0
     attempt_seconds: Amount
 
 
@@ -99,7 +100,8 @@ class EvidenceDataset(DomainModel):
                 or self.resources.tool_calls != len(calls)
                 or self.resources.http_requests != sum(c.api_requests for c in calls)
                 or self.resources.selection_rounds != sum(a.rounds for a in self.attempts)
-                or self.resources.gemini_calls != len(self.provider_usage)
+                or self.resources.gemini_calls + self.resources.groq_calls != len(self.provider_usage)
+                or self.resources.groq_calls != sum(u.provider == "groq" for u in self.provider_usage.values())
                 or self.quality.raw_received != sum(c.returned_postings for c in calls)
                 or self.quality.normalized != sum(c.normalized_postings for c in calls)
                 or not set(self.source_calls.values()).issubset(numbers)

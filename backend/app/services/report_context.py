@@ -12,7 +12,8 @@ SECTIONS = {"demand": VOLUME, "compensation": PAY, "skills": COVERAGE}
 
 
 def public(data, cfg):
-    secrets = [v.get_secret_value() for v in (cfg.google_api_key, cfg.adzuna_app_key, cfg.adzuna_app_id)
+    secrets = [v.get_secret_value() for v in (cfg.google_api_key, cfg.groq_api_key,
+                                              cfg.adzuna_app_key, cfg.adzuna_app_id)
                if v and len(v.get_secret_value()) >= 5]
 
     def clean(value):
@@ -24,7 +25,7 @@ def public(data, cfg):
             return value
         for secret in secrets:
             value = value.replace(secret, "[redacted]")
-        value = re.sub(r"\b(?:AIza[\w-]{30,}|sk-[\w-]{16,})", "[redacted]", value)
+        value = re.sub(r"\b(?:AIza[\w-]{30,}|(?:sk-|gsk_)[\w-]{16,})", "[redacted]", value)
         value = re.sub(r"(?i)https?://[^\s/]*@[^\s]+|https?://\S+\?[^\s]*(?:token|key|auth|signature|password|app_id)=[^\s]+",
                        "[private link]", value)
         return re.sub(r"(?i)\b(?:bearer\s+|(?:[\w-]*(?:api[_-]?key|password|token|app_key|secret))\s*[:=]\s*)\S+",
@@ -64,6 +65,25 @@ def assumptions(state):
 def build(state, cfg):
     d, a, c = state["demand_analysis"], state["skill_analysis"], state["compensation_analysis"]
     options = choices(state, cfg)
+    if cfg.llm_provider == "groq":
+        # The draft can cite only these sections. Keep the complete ledger for the audit.
+        records = {r.evidence_id: r for r in state["evidence_records"]}
+        metrics = {}
+        for key in SECTIONS.values():
+            item = state["confidence_assessments"][key]
+            metrics[key] = dict(level=item.level, available=item.available,
+                                support=item.supporting_sample_size, eligible=item.eligible_sample_size,
+                                evidence={i: [records[i].metric_id, records[i].computed_value, records[i].unit]
+                                          for i in item.evidence_ids[:2]})
+        req = state["hiring_request"]
+        return public(dict(sections=SECTIONS, choices=options, metrics=metrics,
+                           request=dict(role=req.job_role, location=req.location, country=req.country_code),
+                           demand=dict(postings=d.total_relevant_unique, employers=d.unique_employers),
+                           compensation=dict(usable=c.usable_normalized, disclosed=c.employer_disclosed,
+                                             currency=c.currency, middle_50=c.middle_50) if c else None,
+                           coverage=a.dataset_coverage if a else None,
+                           skills={x.canonical_name: x.classification_counts for x in (a.frequencies if a else [])
+                                   if x.canonical_name in options["priority_skills"]}), cfg)
     skills = {x.canonical_name: dict(count=x.supporting_count, analysed_pct=x.percentage,
               dataset_pct=x.dataset_percentage, classification=x.classification_counts)
               for x in (a.frequencies if a else []) if x in a.frequencies[:10]

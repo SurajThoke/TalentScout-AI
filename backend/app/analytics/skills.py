@@ -36,6 +36,10 @@ def aggregate(plan, batches):
         notes.append(f'{len(plan["truncated"])} descriptions shortened.')
     total = len(eligible) + len(plan["ineligible"])
     n = len(success)
+    with_mentions = {pid for support in by_skill.values() for pid in support}
+    if n > len(with_mentions):
+        notes.append(f"{n - len(with_mentions)} of {n} analysed descriptions yielded no validated skill mentions. "
+                     "Coverage measures processing success. Available text may omit requirements.")
     ranks = {key: [] for key in ("all", "required", "preferred")}
     categories = defaultdict(set)
     for name, support in sorted(by_skill.items()):

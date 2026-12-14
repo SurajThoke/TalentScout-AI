@@ -42,6 +42,16 @@ def normalize(rows, country):
         key = row.get("id")
         key = str(key) if type(key) is int else text(key)
         company, place = display(row.get("company")), display(row.get("location"))
+        location = row.get("location")
+        provider_country = text(location.get("country_code")) if isinstance(location, dict) else None
+        provider_country = provider_country or text(row.get("country_code"))
+        market = provider_country.upper() if provider_country and re.fullmatch("[a-zA-Z]{2}", provider_country) else country
+        area = location.get("area") if isinstance(location, dict) else None
+        # Preserve the provider's country/state hierarchy separately from the display label.
+        if not isinstance(area, list) or not all(text(part) for part in area):
+            area = []
+        else:
+            area = [text(part) for part in area]
         description = text(row.get("description"))
         url, published = None, None
         safe = True
@@ -68,7 +78,7 @@ def normalize(rows, country):
             identity = "id:" + key
         else:
             warn("Missing provider ID. Used deterministic fingerprint.")
-            identity = "fallback:" + json.dumps([country, url, title, company, place,
+            identity = "fallback:" + json.dumps([country, url, title, company, place, area,
                                                   str(published), description])
         salary = None
         if any(row.get(k) is not None for k in ("salary_min", "salary_max", "salary_is_predicted")):
@@ -81,7 +91,7 @@ def normalize(rows, country):
         records.append(JobPosting(
             provider="adzuna", provider_job_id=key, title=title,
             posting_id="adzuna:" + hashlib.sha256(identity.encode()).hexdigest(),
-            company_name=company, location=place, country_code=country, description=description,
+            company_name=company, location=place, location_area=area, country_code=market, description=description,
             source_url=url, url_identity_safe=safe, published_at=published, retrieved_at=now, salary=salary,
             employment_type=text(row.get("contract_type")) or text(row.get("contract_time")),
             contract_time=text(row.get("contract_time")),

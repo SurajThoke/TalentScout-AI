@@ -1,4 +1,4 @@
-"""Stateless Gemini rounds. Only approved inputs and aggregate counts cross rounds."""
+"""Stateless LLM rounds. Only approved inputs and aggregate counts cross rounds."""
 
 import json
 import re
@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from app.agent.nodes.intake import events
 from app.observability.runtime import tool_started
 from app.agent.nodes.planning import record_usage
-from app.providers import gemini
+from app.providers import llm
 from app.providers.errors import ProviderError, ProviderResponseError
 from app.schemas import SearchAttempt
 from app.schemas.preparation import Observation
@@ -78,16 +78,16 @@ Stop when sufficient. Never broaden or change requirements.
     calls, warnings = [], []
     entries = []
     reason = None
-    log = events(state, "select", ("tool_selection_started", "Gemini tool selection started."))
+    log = events(state, "select", ("tool_selection_started", "LLM tool selection started."))
     try:
-        model = gemini.create_model(cfg.model_copy(update={"llm_max_retries": 0}))
+        model = llm.create_model(cfg.model_copy(update={"llm_max_retries": 0}))
         bound = model.bind_tools([jobs_tool(cfg, left["http"])])
         tokens = None
         tick = perf_counter()
         try:
-            response, tokens = gemini.invoke(bound, prompt)
+            response, tokens = llm.invoke(cfg, bound, prompt)
         finally:
-            record_usage(usage, tick, tokens)
+            record_usage(cfg, usage, tick, tokens)
         if not isinstance(response, AIMessage):
             raise ProviderResponseError()
         if response.invalid_tool_calls:
@@ -120,7 +120,7 @@ Stop when sufficient. Never broaden or change requirements.
             if state["search_attempts"]:
                 reason = "Model stopped requesting valid pages."
             elif state["selection_rounds"] or left["rounds"] == 1:
-                reason = "Gemini emitted no valid search call."
+                reason = "LLM emitted no valid search call."
             else:
                 warnings.append("No valid call. Requesting one correction.")
     except ProviderError as exc:

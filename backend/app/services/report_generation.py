@@ -1,7 +1,7 @@
 """Phase 10 model output validation and assembly."""
 import re
 
-from app.schemas.market_brief import BriefDraft
+from app.schemas.market_brief import BriefDraft, SUMMARY_CAVEAT
 from app.services.brief_templates import executive, number, project
 from app.services.report_context import SECTIONS
 
@@ -26,12 +26,18 @@ def validate(raw, context):
         if row.employer is not None:
             raise ValueError("Leave employer null")
         prose.append(row.text)
-    summary = draft.summary
-    for token in ("{scope}", "{volume}", "{finding}"):
-        if summary.count(token) != 1:
-            raise ValueError("Use each required summary placeholder once")
-        summary = summary.replace(token, "")
-    prose.append(summary)
+    caveat = draft.summary_caveat
+    if "{" in caveat or "}" in caveat:
+        # Diagnose legacy templates without echoing untrusted model text.
+        counts = ", ".join(f"{name}={caveat.count('{' + name + '}')}"
+                           for name in ("scope", "volume", "finding"))
+        raise ValueError(f"Forbidden braces in summary_caveat. Exact placeholder counts ({counts}). "
+                         "Remove all placeholders and return one qualitative sentence.")
+    if re.search(r"\d", caveat):
+        raise ValueError("Numbers in summary_caveat. " + SUMMARY_CAVEAT)
+    if not re.fullmatch(r"[^.!?]+\.", caveat):
+        raise ValueError("Invalid sentence in summary_caveat. " + SUMMARY_CAVEAT)
+    prose.append(caveat)
     for text in prose:
         if len(text) > 350 or re.search(
             r"[\d{}$%<>]|https?:|growth|growing|scarce|shortage|guarantee|applicants?|time.to.hire|"

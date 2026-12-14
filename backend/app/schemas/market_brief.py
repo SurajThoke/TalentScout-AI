@@ -20,6 +20,10 @@ def _summary(value: str) -> str:
 
 
 Summary = Annotated[Text, AfterValidator(_summary), Field(description="Two or three sentences")]
+SUMMARY_CAVEAT = (
+    "Write one short qualitative sentence ending in a period about a limitation of the sample. "
+    "Do not include placeholders, braces, numbers or factual values."
+)
 
 
 class DraftInsight(DomainModel):
@@ -32,7 +36,7 @@ class DraftInsight(DomainModel):
 class BriefDraft(DomainModel):
     """Structured generation target. Application code supplies samples, bands and run history."""
 
-    summary: Summary
+    summary_caveat: Text = Field(description=SUMMARY_CAVEAT)
     demand: DraftInsight
     compensation: DraftInsight
     skills: DraftInsight

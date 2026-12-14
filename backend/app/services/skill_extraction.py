@@ -7,7 +7,7 @@ from time import monotonic, sleep
 from typing import TypedDict
 
 from app.analytics.batch_planner import PROMPT, estimate, payload
-from app.providers import gemini, errors
+from app.providers import llm, errors
 from app.observability.runtime import checkpoint
 from app.schemas import BatchAnalysisResult, ProviderUsage
 from app.schemas.analysis import SkillExtraction
@@ -122,13 +122,13 @@ def extract(task: Worker, cfg, limiter):
     good, tokens, calls = {}, {}, 0
     try:
         with limiter.slots:
-            model = gemini.create_model(cfg.model_copy(update={"llm_max_retries": 0}),
+            model = llm.create_model(cfg.model_copy(update={"llm_max_retries": 0}),
                                         output_tokens=cfg.skill_output_tokens)
             structured = model.with_structured_output(
                 SkillBatchExtraction.model_json_schema(), method="json_schema", include_raw=True)
             limiter.wait(estimate(rows))
             calls = 1
-            data, usage = gemini.invoke(structured, [("system", PROMPT), ("human", payload(key, rows))])
+            data, usage = llm.invoke(cfg, structured, [("system", PROMPT), ("human", payload(key, rows))])
             tokens = {k: v for k, v in (usage or {}).items()
                       if k in ("input_tokens", "output_tokens", "total_tokens") and type(v) is int and v >= 0}
             good, issue = validate(data, key, sources)
@@ -139,7 +139,7 @@ def extract(task: Worker, cfg, limiter):
         tokens = getattr(exc, "tokens", {})
     except (TypeError, ValueError, AttributeError, NotImplementedError):
         issue = "response" if calls else "configuration"
-    usage = ProviderUsage(provider="gemini", model_name=cfg.gemini_model, api_requests=calls,
+    usage = ProviderUsage(provider=cfg.llm_provider, model_name=cfg.llm_model, api_requests=calls,
                           duration_seconds=monotonic()-start, **tokens)
     result = BatchAnalysisResult(batch_id=key, posting_ids=list(sources), successful_ids=sorted(good),
         failed_ids=sorted(sources.keys()-good.keys()), extraction_results=good, usage=usage,

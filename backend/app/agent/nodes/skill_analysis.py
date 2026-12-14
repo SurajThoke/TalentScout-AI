@@ -44,7 +44,8 @@ def schedule(state, cfg):
     entries = []
     usage = state["provider_usage"].copy()
     active = [results[key] for key in plan["active"]]
-    if any(r.issue in ("authentication", "configuration") for r in active):
+    if any(r.issue in ("authentication", "configuration")
+           or (cfg.llm_provider == "groq" and r.issue == "rate_limit") for r in active):
         plan["stopped"] = True
     for result in sorted(active, key=lambda r: r.started_at):
         key, bad, stats = result.batch_id, result.failed_ids, result.usage

@@ -77,7 +77,8 @@ def resolve(observations: list[Observation], threshold: float):
     winners, blocks = {}, defaultdict(list)
     for i, obs in enumerate(ordered):
         p = obs.posting
-        block = (norm(p.company_name), norm(p.location).replace("bengaluru", "bangalore"), p.country_code)
+        block = (norm(p.company_name), norm(p.location).replace("bengaluru", "bangalore"), p.country_code,
+                 tuple(map(norm, p.location_area[:2])))
         winner = winners.get(groups[i])
         score = None
         if winner:

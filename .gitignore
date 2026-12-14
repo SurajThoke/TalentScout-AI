@@ -1,4 +1,11 @@
 backend/reports/
+# Local audit contains results derived from private live briefs.
+/docs/FINAL_AUDIT.md
+# Keep downloaded research private until each artifact is cleared.
+/samples/clear_request/*
+!/samples/clear_request/.gitkeep
+/samples/ambiguous_request/*
+!/samples/ambiguous_request/.gitkeep
 .env
 .env.*
 !.env.example

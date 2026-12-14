@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 from app.schemas.common import vacancy_url
 from app.schemas.market_brief import MarketBrief, SalaryBand
-from app.services.brief_templates import number
+from app.services.brief_templates import SOURCE_NOTE, market, number
 from app.verification.policy import VERSION, fingerprint
 
 
@@ -37,7 +37,7 @@ def authorize(b):
 def markdown(b: MarketBrief):
     audit = authorize(b)
     req, n, g = b.request, b.run_notes, b.generation
-    scope = [f"{fmt(req.location)}, {req.country_code}", req.seniority, req.work_mode, req.industry]
+    scope = [market(req.location, req.country_code), req.seniority, req.work_mode, req.industry]
     lines = [f"# Talent market brief — {fmt(req.job_role)}", "",
              " · ".join(fmt(x) for x in scope if x), "",
              f"Research reference {fmt(n.reference_time.isoformat())} · {g.method} · Structured checks passed"]
@@ -51,6 +51,9 @@ def markdown(b: MarketBrief):
                   *("- " + fmt(i.claim_id) + " — " + fmt(i.description) for i in audit.issues)])
     if n.original_request.startswith("SYNTHETIC ONLY"):
         lines.insert(0, "**SYNTHETIC ONLY · Offline demonstration**\n")
+    elif SOURCE_NOTE in n.assumptions:
+        lines[2:2] = ["Technical assessment prototype · Vacancy and salary data from "
+                      "[The Adzuna API](https://www.adzuna.co.uk/)", ""]
     refs = {r.evidence_id: i for i, r in enumerate(b.evidence, 1)}
     cited = set()
 
@@ -105,6 +108,7 @@ def markdown(b: MarketBrief):
     if a:
         lines.append(f"Coverage among eligible descriptions {fmt(a.extraction_coverage, '%')}, "
                      f"across relevant postings {fmt(a.dataset_coverage, '%')}.")
+        lines.extend(fmt(note) for note in a.limitations)
     index = {x.title: x for x in b.insights.skills[1:]}
     table(["Skill", "Postings", "Analysed %", "All relevant %", "Required", "Preferred", "Confidence", "Evidence"],
           [(x.canonical_name, x.supporting_count, x.percentage, x.dataset_percentage,
@@ -136,7 +140,7 @@ def markdown(b: MarketBrief):
     section("Research run notes")
     q = n.quality
     lines.append("- Original request — " + fmt(n.original_request))
-    lines.append(f"- Validated role {fmt(req.job_role)} · Location {fmt(req.location)}, {req.country_code} · "
+    lines.append(f"- Validated role {fmt(req.job_role)} · Location {fmt(market(req.location, req.country_code))} · "
                  f"Requested skills {fmt(req.required_skills)} · Constraints {fmt(req.additional_constraints)}")
     for exchange in n.clarification_history:
         answers = {x.question_id: x.answer for x in exchange.answers}
@@ -148,13 +152,15 @@ def markdown(b: MarketBrief):
                   f"{fmt(plan.strategy)}", f"- Alternatives {fmt(plan.alternative_titles)} · Target {plan.target_postings} · "
                   f"Minimum {plan.min_relevant_postings}", f"- Adaptive retries {n.retries} · Stop reason {fmt(n.stop_reason)}",
                   f"- Raw {q.raw_received} · Duplicates {q.duplicates} · Relevant {n.relevant_postings_analysed}",
+                  f"- Borderline {q.borderline} · Irrelevant {q.irrelevant} · Insufficient information {q.insufficient_information}",
                   f"- {g.method} · {g.calls} synthesis calls · {g.corrections} corrections · "
                   f"Fallback reason {fmt(g.fallback_reason)}"])
     for attempt in n.search_attempts:
         lines.append(f"- Attempt {attempt.attempt_number} · {fmt([p.keyword for p in attempt.parameters])} · "
                      f"{attempt.status} · {attempt.returned_postings} returned · {fmt(attempt.outcome)}")
     section("Assumptions and limitations")
-    lines.extend("- " + fmt(x) for x in dict.fromkeys(n.assumptions + n.limitations + n.warnings + g.errors))
+    lines.extend("- " + fmt(x) for x in dict.fromkeys(n.assumptions + n.limitations + n.warnings + g.errors)
+                 if x != SOURCE_NOTE)
     return "\n".join(lines) + "\n"
 
 

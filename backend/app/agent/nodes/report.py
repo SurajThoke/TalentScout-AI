@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from app.agent.nodes import verification
 from app.agent.nodes.intake import events
 from app.agent.report_prompt import INSTRUCTIONS
-from app.providers import gemini
+from app.providers import llm
 from app.providers.errors import ProviderError, ProviderResponseError
 from app.schemas import BriefDraft, ProviderUsage
 from app.services import report_context, report_generation
@@ -38,15 +38,17 @@ def generate_brief(state, cfg):
     context = report_context.build(state, cfg)
     prompt = INSTRUCTIONS
     if info["errors"]:
-        prompt += "\nCorrect the previous validation error: " + info["errors"][-1]
+        prompt += ("\nPrevious draft rejected. Validation error: " + info["errors"][-1]
+                   + "\nReturn the corrected full draft. Python supplies all summary facts. "
+                     "Provide only a plain sentence in summary_caveat.")
         entries.append(("report_correction_started", "One correction permitted."))
     tokens = None
     try:
-        model = gemini.create_model(cfg.model_copy(update={"llm_max_retries": 0}))
+        model = llm.create_model(cfg.model_copy(update={"llm_max_retries": 0}))
         chain = model.with_structured_output(BriefDraft, method="json_schema", include_raw=True)
         info["corrections"] = info["calls"]
         info["calls"] += 1
-        raw, tokens = gemini.invoke(chain, prompt + "\nDATA\n" + report_context.encode(context))
+        raw, tokens = llm.invoke(cfg, chain, prompt + "\nDATA\n" + report_context.encode(context))
         entries.append(("structured_narrative_received", "Structured response received."))
         draft = report_generation.validate(raw, context)
         report_generation.executive(state, draft)
@@ -62,13 +64,13 @@ def generate_brief(state, cfg):
     except ValueError as exc:
         # Never expose provider text from a client/schema configuration failure.
         if entries and entries[-1][0] == "structured_narrative_received":
-            info["errors"] = info["errors"] + [str(exc)[:180]]
+            info["errors"] = info["errors"] + [str(exc)[:240]]
         else:
             info["fallback_reason"] = "Structured output unavailable"
     except (TypeError, NotImplementedError):
         info["fallback_reason"] = "Structured output unavailable"
     if info["calls"] > len(info["usage"]):
-        usage = ProviderUsage(provider="gemini", model_name=cfg.gemini_model, api_requests=1,
+        usage = ProviderUsage(provider=cfg.llm_provider, model_name=cfg.llm_model, api_requests=1,
                               duration_seconds=perf_counter()-start, **{k: v for k, v in (tokens or {}).items()
                               if k in ("input_tokens", "output_tokens", "total_tokens") and type(v) is int and v >= 0})
         info["usage"] = info["usage"] + [usage.model_dump(mode="json")]

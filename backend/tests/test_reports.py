@@ -40,7 +40,7 @@ def run(state, replies=(), **settings):
 def valid(state):
     context = report_context.build(state, CFG)
     options = context["choices"]
-    data = dict(summary="For {scope}, {volume}. {finding}.", recommended_title=options["title"],
+    data = dict(summary_caveat="This sample may omit some openings.", recommended_title=options["title"],
                 salary_reference=options["salary_reference"], priority_skills=options["priority_skills"],
                 title_reason="Align with observed wording.", salary_reason="Check local scope.",
                 skills_reason="Discuss preferences separately.")
@@ -72,6 +72,69 @@ def test_full_graph(sample):
     assert b.skills.frequencies[1].classification_counts["preferred"] == 8
 
 
+@pytest.mark.parametrize("cold_cache", [False, True])
+def test_groq_structured_synthesis_and_verification(sample, cold_cache):
+    import json
+    from app.providers import llm
+
+    cfg = Settings(_env_file=None, llm_provider="groq", groq_api_key="offline", reports_enabled=True)
+    context = report_context.build(sample, cfg)
+    assert set(context["metrics"]) == set(context["sections"].values())
+    model = llm.create_model(cfg)
+    answer = {"choices": [{"message": {"role": "assistant", "content": json.dumps(valid(sample))},
+                           "finish_reason": "stop"}], "usage": {"prompt_tokens": 900,
+                           "completion_tokens": 200, "total_tokens": 1100}}
+    graph = StateGraph(AgentState)
+    report.attach(graph, START, cfg)
+    # Exercise both branches without downloading a tokenizer in offline CI.
+    tokenizer = Mock()
+    tokenizer.encode_ordinary.side_effect = lambda body: body.encode()[::2]
+    with patch("socket.socket.connect", side_effect=AssertionError("network")), \
+         patch.object(llm, "encoding", return_value=None if cold_cache else tokenizer), \
+         patch.object(llm, "create_model", return_value=model), \
+         patch.object(model.client, "create", return_value=answer) as send:
+        result = graph.compile().invoke(sample)
+    assert result["publication_eligible"] and result["verification_result"].failed == 0
+    if cold_cache:
+        send.assert_not_called()
+        assert result["final_brief"].generation.method == "Deterministic fallback"
+        return
+    assert result["final_brief"].generation.method == "LLM-assisted"
+    assert send.call_count == 1
+    assert send.call_args.kwargs["response_format"]["type"] == "json_schema"
+    assert model._budget.history[-1][1] == 1100
+
+
+def test_market_display_and_confidence(sample):
+    from app.services.brief_templates import market
+    assert market("Bangalore, India", "IN") == "Bangalore, India"
+    assert market("Bangalore, IN", "IN") == "Bangalore, IN"
+    assert market("Austin, Texas", "US") == "Austin, Texas, US"
+    brief = sample["final_brief"]
+    assert [row.title for row in brief.insights.skills[1:]] == [r.canonical_name for r in brief.skills.frequencies]
+    assert "title distribution" in brief.recommendations.items[0].limitations[0]
+    assert "weakest rating" in brief.recommendations.items[2].limitations[0]
+
+
+def test_all_skills_exported_beyond_top_ten():
+    from app.services.normalization import normalize
+
+    def descriptions(rows, country):
+        for row in rows:
+            row["description"] = f"Tool{row['id']} required."
+        return normalize(rows, country)
+
+    with patch("app.services.normalization.normalize", descriptions):
+        state = synthetic_run(12, reports_enabled=True, report_llm=False)
+    brief = state["final_brief"]
+    assert state["publication_eligible"]
+    assert len(brief.skills.frequencies) == 12
+    md = report_export.markdown(brief)
+    assert "SYNTHETIC ONLY" in md and "The Adzuna API" not in md
+    for item in brief.skills.frequencies:
+        assert f"| {item.canonical_name} |" in md
+
+
 def test_context_and_exports(sample, tmp_path):
     history = ClarificationExchange(questions=[dict(question_id="a", question="Where?", target_field="location")],
                                     answers=[dict(question_id="a", answer="Bengaluru")], round_number=1, resolved=True)
@@ -93,6 +156,8 @@ def test_context_and_exports(sample, tmp_path):
     assert all(p.parent == tmp_path for p in paths)
     data, md = [p.read_text(encoding="utf8") for p in paths]
     assert MarketBrief.model_validate_json(data) == b and "Café" in md
+    assert "The Adzuna API (https://www.adzuna.co.uk/)" in data
+    assert md.count("[The Adzuna API](https://www.adzuna.co.uk/)") == 1
     assert "hidden" not in data + md and "u:p@" not in data + md and "<script>" not in md
     assert "[click](" not in md and "755,000" in md and "727,500" in md
     assert md.count("## Hiring outlook") == 1 and "Provisional fallback" in md
@@ -103,7 +168,10 @@ def test_context_and_exports(sample, tmp_path):
 
 
 @pytest.mark.parametrize("key,value", [
-    ("summary", "Only one."), ("summary", "For {scope}, {volume}. {finding} grew 23%."),
+    ("summary_caveat", "Two sentences. Too many."), ("summary_caveat", "The sample grew 23%."),
+    ("summary_caveat", "For {scope}, {volume}."),  # missing finding
+    ("summary_caveat", "{scope} {scope} {volume} {finding}."),  # duplicated scope
+    ("summary_caveat", "For {{ scope }}, {Volume}. {finding}."),
     ("priority_skills", ["Unknown"]), ("recommended_title", "Director"),
     ("salary_reference", "compensation.estimate"), ("demand.employer", "Fake"),
     ("skills.evidence_ids", ["fake"]), ("compensation.metric_id", "fake"), ("skills", None)])
@@ -127,6 +195,36 @@ def test_success(sample, invalid):
     assert b.generation.corrections == int(invalid) and b.generation.calls == 1 + int(invalid)
     assert b.hiring_outlook == sample["hiring_outlook"]
     assert "Interpret this sample cautiously" in b.insights.demand[0].text
+    assert b.summary.startswith("For Python Developer in Bangalore, IN, the sample contains 12 unique relevant postings.")
+    assert b.summary.endswith("This sample may omit some openings.")
+    assert b.summary.count("755,000") == 1 and "{" not in b.summary
+
+
+@pytest.mark.parametrize("template,counts", [
+    ("For {scope}, {volume}.", "scope=1, volume=1, finding=0"),
+    ("For {scope}, {volume} {volume}. {finding}.", "scope=1, volume=2, finding=1"),
+    ("For {Scope}, { volume }. {finding}.", "scope=0, volume=0, finding=1"),
+])
+def test_summary_correction(sample, template, counts):
+    bad = dict(valid(sample), summary_caveat=template)
+    with patch("app.providers.llm.invoke", wraps=report.llm.invoke) as invoke:
+        result = run(sample, [dict(parsed=bad, raw=None), dict(parsed=valid(sample), raw=None)])
+    correction = invoke.call_args_list[1].args[2]
+    assert counts in correction and "Remove all placeholders" in correction
+    brief = result["final_brief"]
+    assert brief.generation.method == "LLM-assisted"
+    assert (brief.generation.calls, brief.generation.corrections) == (2, 1)
+    assert brief.verification.publication_eligible and brief.verification.failed == 0
+    assert template not in brief.summary
+
+
+def test_summary_correction_exhausted(sample):
+    bad = dict(valid(sample), summary_caveat="{volume} {volume}.")
+    result = run(sample, [dict(parsed=bad, raw=None)] * 2)
+    brief = result["final_brief"]
+    assert brief.generation.method == "Deterministic fallback"
+    assert brief.generation.calls == 2 and brief.generation.corrections == 1
+    assert brief.verification.publication_eligible and "{" not in brief.summary
 
 
 @pytest.mark.parametrize("error", [ProviderAuthenticationError, ProviderRateLimitError, ProviderTimeoutError])

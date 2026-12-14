@@ -30,6 +30,14 @@ def test_planning(n):
     assert len(batches) == (n+12)//13
 
 
+def test_long_groq_description_respects_combined_budget():
+    cfg = Settings(_env_file=None, llm_provider="groq", skill_input_tokens=3000, skill_output_tokens=2000)
+    result = plan([job(1, "Intro " * 850 + "Qualifications SQL required. " + "Body " * 900)], cfg)
+    assert result["truncated"] == ["1"]
+    assert "SQL required" in result["rows"]["1"]["description"]
+    assert estimate(list(result["rows"].values())) <= cfg.skill_input_tokens <= cfg.groq_tpm - cfg.skill_output_tokens
+
+
 def test_budget_and_privacy():
     cfg = Settings(_env_file=None, skill_chars=100, skill_input_tokens=1550)
     rows = [job(i, "x"*400 + " Qualifications JS required. https://me:key@example.org") for i in range(4)]

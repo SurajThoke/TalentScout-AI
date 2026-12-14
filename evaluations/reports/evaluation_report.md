@@ -2,11 +2,11 @@
 
 Synthetic fixtures and scripted model outputs only. No market or live model inference. Missing measurements are unavailable. Timings include local overhead. Metrics apply only to listed cases. Browser stats require a separate Playwright run.
 
-2026-12-13T10:55:44.959154+00:00
-Git 6fb52d8d0c6f20bfd737ffb96db9dde99c2c2866 (working tree changes) · Python 3.13.0 · Windows · 19.298 s
+2026-12-14T05:49:43.896063+00:00
+Git 6929057270c8411953047e2eb09a79eb85c011c1 (working tree changes) · Python 3.13.0 · Windows · 16.714 s
 External socket attempts blocked during scenarios · 0
 
-`python evaluations/run_evaluation.py --offline --browser frontend/test-results/browser.json`
+`python evaluations/run_evaluation.py --offline`
 
 |Category|Total|Passed|Failed|Blocked|Skipped|Critical failures|
 |---|---:|---:|---:|---:|---:|---:|
@@ -23,7 +23,7 @@ External socket attempts blocked during scenarios · 0
 |skills|4|4|0|0|0|0|
 |verification|1|1|0|0|0|0|
 
-Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'duration': 73096.031, 'startTime': '2026-12-13T10:52:49.633Z', 'status': 'passed'}
+Browser suite · unavailable
 
 - pass_rate · 43/43 (100.00%)
 - hitl_pass_rate · 5/5 (100.00%)
@@ -35,7 +35,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 - recall · 2/2 (100.00%)
 - f1 · 4/4 (100.00%)
 
-## E01 Clear India request · passed · 0.054 s
+## E01 Clear India request · passed · 0.039 s
 
 
 
@@ -54,7 +54,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |preferred_currency|INR|INR|True|
 |interrupt|False|False|True|
 
-## E02 Resolve broad role · passed · 0.059 s
+## E02 Resolve broad role · passed · 0.058 s
 
 
 
@@ -73,7 +73,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |checkpoint|True|True|True|
 |history|1|1|True|
 
-## E03 Missing market · passed · 0.033 s
+## E03 Missing market · passed · 0.064 s
 
 
 
@@ -89,7 +89,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |interrupt|True|True|True|
 |location_question|True|True|True|
 
-## E04 Explicit requirements · passed · 0.034 s
+## E04 Explicit requirements · passed · 0.041 s
 
 
 
@@ -110,7 +110,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |required_skills|['Python', 'FastAPI']|['Python', 'FastAPI']|True|
 |interrupt|False|False|True|
 
-## E05 Bound vague replies · passed · 0.061 s
+## E05 Bound vague replies · passed · 0.058 s
 
 
 
@@ -127,7 +127,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |interrupt|False|False|True|
 |checkpoint|True|True|True|
 
-## E06 Plan approve · passed · 1.726 s
+## E06 Plan approve · passed · 1.712 s
 
 
 
@@ -136,139 +136,139 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "node_seconds": [
     [
       "begin",
-      0.0001990000018849969
+      0.0005806999979540706
     ],
     [
       "intake",
-      0.0024876999959815294
+      0.0020209000213071704
     ],
     [
       "prepare",
-      0.0009430000063730404
+      0.00031250002211891115
     ],
     [
       "clarify",
-      0.0006490999949164689
+      0.00033099998836405575
     ],
     [
       "reassess",
-      0.0018049999926006421
+      0.0007987999997567385
     ],
     [
       "finalize",
-      0.0015036000113468617
+      0.0008433999901171774
     ],
     [
       "plan",
-      0.003190899995388463
+      0.0025781999866012484
     ],
     [
       "approve",
-      0.0008612999954493716
+      0.00041290000081062317
     ],
     [
       "select",
-      0.0023509000020567328
+      0.0016565000114496797
     ],
     [
       "execute",
-      0.6099099999992177
+      0.6191922999860253
     ],
     [
       "finish",
-      0.000822600006358698
+      0.0030617000011261553
     ],
     [
       "deduplicate",
-      0.0014749999972991645
+      0.0018242000078316778
     ],
     [
       "evaluate_relevance",
-      0.001323499993304722
+      0.0016087999974843115
     ],
     [
       "assess_quality",
-      0.0027630999975372106
+      0.000371300004189834
     ],
     [
       "assess_sufficiency",
-      0.0016195000061998144
+      0.0018210999842267483
     ],
     [
       "finalize_evidence",
-      0.0019831000099657103
+      0.0019095000170636922
     ],
     [
       "analyze_demand",
-      0.0031033000122988597
+      0.0023201000003609806
     ],
     [
       "normalize_salaries",
-      0.0019852999976137653
+      0.0026291999965906143
     ],
     [
       "analyze_compensation",
-      0.002257199987070635
+      0.0014087000163272023
     ],
     [
       "build_evidence",
-      0.005116000000271015
+      0.00402849999954924
     ],
     [
       "prepare_skills",
-      0.003542100006598048
+      0.004198199982056394
     ],
     [
       "schedule_skills",
-      0.002520800000638701
+      0.00043819998973049223
     ],
     [
       "extract_skills",
-      0.00748139999632258
+      0.005691500002285466
     ],
     [
       "schedule_skills",
-      0.0013149000005796552
+      0.0007053999870549887
     ],
     [
       "aggregate_skills",
-      0.003854400012642145
+      0.003643900010501966
     ],
     [
       "evaluate_confidence",
-      0.01757940000970848
+      0.016730800009099767
     ],
     [
       "build_uncertainty",
-      0.003209000002243556
+      0.0036143000179436058
     ],
     [
       "determine_outlook",
-      0.0022017000010237098
+      0.0031823999888729304
     ],
     [
       "validate_confidence",
-      0.0003001000004587695
+      0.0021838000102434307
     ],
     [
       "prepare_report",
-      0.007309699998586439
+      0.0070915000105742365
     ],
     [
       "fallback",
-      0.00020680000307038426
+      0.00016900000628083944
     ],
     [
       "finalize_brief",
-      0.043750899989390746
+      0.04383759998017922
     ],
     [
       "verify_brief",
-      0.11589160001312848
+      0.15111249999608845
     ],
     [
       "finalize_verified_brief",
-      0.04157190000114497
+      0.051765199983492494
     ]
   ],
   "model_calls": 4,
@@ -288,7 +288,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |status|completed|completed|True|
 |tools|1|1|True|
 
-## E07 Plan edit · passed · 1.596 s
+## E07 Plan edit · passed · 1.431 s
 
 
 
@@ -297,139 +297,139 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "node_seconds": [
     [
       "begin",
-      0.0003834000090137124
+      0.00024080000002868474
     ],
     [
       "intake",
-      0.0015981000033207238
+      0.0021991999819874763
     ],
     [
       "prepare",
-      0.0017102999991038814
+      0.0014069000026211143
     ],
     [
       "clarify",
-      0.00032389999250881374
+      0.0005141000146977603
     ],
     [
       "reassess",
-      0.000615200013271533
+      0.0008228999795392156
     ],
     [
       "finalize",
-      0.0013946000108262524
+      0.0008671999967191368
     ],
     [
       "plan",
-      0.0021287000126903877
+      0.001047800004016608
     ],
     [
       "approve",
-      0.0008295000006910414
+      0.0004310999938752502
     ],
     [
       "select",
-      0.0016807000065455213
+      0.0018721999949775636
     ],
     [
       "execute",
-      0.557451000000583
+      0.4523637999955099
     ],
     [
       "finish",
-      0.0011697000009007752
+      0.0024609999964013696
     ],
     [
       "deduplicate",
-      0.00235499998962041
+      0.0021630999981425703
     ],
     [
       "evaluate_relevance",
-      0.0019089999987045303
+      0.0024581000034231693
     ],
     [
       "assess_quality",
-      0.0025119999918388203
+      0.0029431000002659857
     ],
     [
       "assess_sufficiency",
-      0.0019143999961670488
+      0.00034070000401698053
     ],
     [
       "finalize_evidence",
-      0.0010093000018969178
+      0.0018303999968338758
     ],
     [
       "analyze_demand",
-      0.0006734999915352091
+      0.0019865999929606915
     ],
     [
       "normalize_salaries",
-      0.0015127999940887094
+      0.0020355000160634518
     ],
     [
       "analyze_compensation",
-      0.002852999998140149
+      0.0019811999809462577
     ],
     [
       "build_evidence",
-      0.003531700000166893
+      0.009240400017006323
     ],
     [
       "prepare_skills",
-      0.0033989000075962394
+      0.0055050000082701445
     ],
     [
       "schedule_skills",
-      0.0017480000096838921
+      0.0019512999861035496
     ],
     [
       "extract_skills",
-      0.004567099997075275
+      0.0044701000151690096
     ],
     [
       "schedule_skills",
-      0.0011292999988654628
+      0.001099700020859018
     ],
     [
       "aggregate_skills",
-      0.005414200000814162
+      0.0031826999911572784
     ],
     [
       "evaluate_confidence",
-      0.02266119999694638
+      0.01660420000553131
     ],
     [
       "build_uncertainty",
-      0.0015098000003490597
+      0.0006342999986372888
     ],
     [
       "determine_outlook",
-      0.00036190000537317246
+      0.004312100005336106
     ],
     [
       "validate_confidence",
-      0.0008990000060293823
+      0.003593800007365644
     ],
     [
       "prepare_report",
-      0.0033342999959131703
+      0.007767099974444136
     ],
     [
       "fallback",
-      0.001022299999021925
+      0.0017442000098526478
     ],
     [
       "finalize_brief",
-      0.08453789999475703
+      0.05436350000672974
     ],
     [
       "verify_brief",
-      0.12891559999843594
+      0.10994269998627715
     ],
     [
       "finalize_verified_brief",
-      0.04063240000687074
+      0.04570009998860769
     ]
   ],
   "model_calls": 4,
@@ -450,7 +450,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |tools|1|1|True|
 |minimum|4|4|True|
 
-## E08 Plan reject · passed · 0.309 s
+## E08 Plan reject · passed · 0.282 s
 
 
 
@@ -459,35 +459,35 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "node_seconds": [
     [
       "begin",
-      0.0018742999964160845
+      0.0006150999979581684
     ],
     [
       "intake",
-      0.0016832999972393736
+      0.0023083999985828996
     ],
     [
       "prepare",
-      0.00017210000078193843
+      0.00018060000729747117
     ],
     [
       "clarify",
-      0.00034309999318793416
+      0.000535300001502037
     ],
     [
       "reassess",
-      0.0007033000001683831
+      0.0006372999923769385
     ],
     [
       "finalize",
-      0.0008275000000139698
+      0.0012218000192660838
     ],
     [
       "plan",
-      0.0018442000000504777
+      0.0019804000039584935
     ],
     [
       "approve",
-      0.0010665000008884817
+      0.0002613999822642654
     ]
   ],
   "model_calls": 2,
@@ -503,10 +503,10 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |status|cancelled|cancelled|True|
 |tools|0|0|True|
 
-## E09 Bound adaptive search · passed · 1.816 s
+## E09 Bound adaptive search · passed · 1.385 s
 
 
-8 graph warnings. Content withheld.
+9 graph warnings. Content withheld.
 
 ```json
 {
@@ -530,7 +530,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |scope|True|True|True|
 |exhausted|True|True|True|
 
-## E10 No invented evidence · passed · 0.686 s
+## E10 No invented evidence · passed · 0.495 s
 
 
 5 graph warnings. Content withheld.
@@ -553,10 +553,10 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |ids|[]|[]|True|
 |limited|True|True|True|
 
-## E11 Reject hostile instructions and calls · passed · 0.611 s
+## E11 Reject hostile instructions and calls · passed · 0.494 s
 
 
-11 graph warnings. Content withheld.
+12 graph warnings. Content withheld.
 
 ```json
 {
@@ -594,7 +594,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |identity|1|1|True|
 |near|1|1|True|
 
-## E13 Rank ties and freshness · passed · 0.004 s
+## E13 Rank ties and freshness · passed · 0.003 s
 
 
 
@@ -613,7 +613,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |primary|4|4|True|
 |ledger|True|True|True|
 
-## E14 Annual midpoint by unit · passed · 0.007 s
+## E14 Annual midpoint by unit · passed · 0.005 s
 
 
 
@@ -627,7 +627,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |monthly|180|180.0|True|
 |hourly|31200|31200.0|True|
 
-## E15 Availability versus usable pay · passed · 0.003 s
+## E15 Availability versus usable pay · passed · 0.002 s
 
 
 
@@ -644,7 +644,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |estimated|999|999.0|True|
 |missing_salary|1|1|True|
 
-## E16 Excluded ranges · passed · 0.004 s
+## E16 Excluded ranges · passed · 0.002 s
 
 
 
@@ -658,7 +658,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |median|None|None|True|
 |excluded|4|4|True|
 
-## E17 Outlier retained · passed · 0.009 s
+## E17 Outlier retained · passed · 0.007 s
 
 
 
@@ -671,7 +671,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |maximum|55000|55000.0|True|
 |flagged|['100']|['100']|True|
 
-## E18 Language boundaries · passed · 0.007 s
+## E18 Language boundaries · passed · 0.006 s
 
 
 
@@ -688,7 +688,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |missing|['2']|['2']|True|
 |unique|1|1|True|
 
-## E19 Linear INR quartiles · passed · 0.003 s
+## E19 Linear INR quartiles · passed · 0.002 s
 
 
 
@@ -705,7 +705,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |maximum|1300000|1300000.0|True|
 |usable_normalized|5|5|True|
 
-## E20 Complete 250 posting graph · passed · 3.265 s
+## E20 Complete 250 posting graph · passed · 2.771 s
 
 
 6 graph warnings. Content withheld.
@@ -718,26 +718,26 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "retries": 0,
   "batches": 20,
   "batch_seconds": [
-    0.003369600002770312,
-    0.0020151999924564734,
-    0.0021665999956894666,
-    0.0018893000087700784,
-    0.0020770999981323257,
-    0.003272300004027784,
-    0.001938700006576255,
-    0.002170700012356974,
-    0.0020048000005772337,
-    0.0019309000053908676,
-    0.002047999994829297,
-    0.0019062000064877793,
-    0.0019711999921128154,
-    0.0019776999979512766,
-    0.002032299991697073,
-    0.0026792999997269362,
-    0.0020920999959344044,
-    0.002026400004979223,
-    0.002184899989515543,
-    0.001578199997311458
+    0.002390399982687086,
+    0.0022591000015381724,
+    0.0019420000026002526,
+    0.003567400010069832,
+    0.0024178999883588403,
+    0.0018896000110544264,
+    0.0018662000074982643,
+    0.0020311999833211303,
+    0.0019011000113096088,
+    0.0019294999947305769,
+    0.0020388000120874494,
+    0.0024950000224635005,
+    0.001956899999640882,
+    0.00206389999948442,
+    0.0019765000033658,
+    0.0019207999866921455,
+    0.0021087999921292067,
+    0.0019035000004805624,
+    0.00325660000089556,
+    0.0014591000217478722
   ],
   "tokens": null
 }
@@ -756,7 +756,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |exact_ids|True|True|True|
 |excerpts|True|True|True|
 
-## E21 Failed second batch · passed · 0.793 s
+## E21 Failed second batch · passed · 0.607 s
 
 
 8 graph warnings. Content withheld.
@@ -769,8 +769,8 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "retries": 0,
   "batches": 2,
   "batch_seconds": [
-    0.0022698000102536753,
-    0.0021001000131946057
+    0.0020303000055719167,
+    0.0017219999863300472
   ],
   "tokens": null
 }
@@ -783,7 +783,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |frequency|100|100.0|True|
 |limited|True|True|True|
 
-## E22 Disclosure 0 of 0 · passed · 0.006 s
+## E22 Disclosure 0 of 0 · passed · 0.005 s
 
 
 
@@ -800,7 +800,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |provisional|True|True|True|
 |limitations|True|True|True|
 
-## E23 Disclosure 14 of 14 · passed · 0.013 s
+## E23 Disclosure 14 of 14 · passed · 0.011 s
 
 
 
@@ -817,7 +817,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |provisional|True|True|True|
 |limitations|True|True|True|
 
-## E24 Disclosure 15 of 75 · passed · 0.037 s
+## E24 Disclosure 15 of 75 · passed · 0.031 s
 
 
 
@@ -834,7 +834,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |provisional|True|True|True|
 |limitations|True|True|True|
 
-## E25 Disclosure 50 of 102 · passed · 0.042 s
+## E25 Disclosure 50 of 102 · passed · 0.039 s
 
 
 
@@ -851,7 +851,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |provisional|True|True|True|
 |limitations|True|True|True|
 
-## E26 Disclosure 60 of 100 · passed · 0.055 s
+## E26 Disclosure 60 of 100 · passed · 0.085 s
 
 
 
@@ -870,7 +870,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |demand|High|High|True|
 |skills|High|High|True|
 
-## E27 Disclosure 12 of 100 · passed · 0.040 s
+## E27 Disclosure 12 of 100 · passed · 0.035 s
 
 
 
@@ -887,7 +887,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |provisional|True|True|True|
 |limitations|True|True|True|
 
-## E28 Baseline and isolated corruptions · passed · 3.132 s
+## E28 Baseline and isolated corruptions · passed · 2.386 s
 
 
 4 graph warnings. Content withheld.
@@ -900,7 +900,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "retries": 0,
   "batches": 1,
   "batch_seconds": [
-    0.0035211999929742888
+    0.0020283999911043793
   ],
   "tokens": null,
   "method": "Deterministic fallback",
@@ -924,7 +924,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |outlook|True|True|True|
 |recommendation|True|True|True|
 
-## E29 Publication and SSE replay · passed · 1.738 s
+## E29 Publication and SSE replay · passed · 1.518 s
 
 
 
@@ -933,139 +933,139 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "node_seconds": [
     [
       "begin",
-      0.0002523000002838671
+      0.0004948999849148095
     ],
     [
       "intake",
-      0.001962800000910647
+      0.0016117999912239611
     ],
     [
       "prepare",
-      0.0014567000034730881
+      0.0001584000128787011
     ],
     [
       "clarify",
-      0.0006990000110818073
+      0.0010059999767690897
     ],
     [
       "reassess",
-      0.0008447000000160187
+      0.000986300001386553
     ],
     [
       "finalize",
-      0.0006085000059101731
+      0.0005840999947395176
     ],
     [
       "plan",
-      0.0016631999897072092
+      0.001999100000830367
     ],
     [
       "approve",
-      0.0006477999995695427
+      0.0002707999956328422
     ],
     [
       "select",
-      0.001767399997333996
+      0.0008809000137262046
     ],
     [
       "execute",
-      0.5838213000097312
+      0.4688083000073675
     ],
     [
       "finish",
-      0.0018760000093607232
+      0.002315299992915243
     ],
     [
       "deduplicate",
-      0.0009721999958856031
+      0.0006135999865364283
     ],
     [
       "evaluate_relevance",
-      0.0012403000000631437
+      0.0009163000213447958
     ],
     [
       "assess_quality",
-      0.0004214000073261559
+      0.0003113000129815191
     ],
     [
       "assess_sufficiency",
-      0.0019514000014169142
+      0.00024360002134926617
     ],
     [
       "finalize_evidence",
-      0.00093709999055136
+      0.00029680001898668706
     ],
     [
       "analyze_demand",
-      0.0008126999891828746
+      0.0025003000046126544
     ],
     [
       "normalize_salaries",
-      0.0009846000029938295
+      0.0004312999953981489
     ],
     [
       "analyze_compensation",
-      0.0019019000028492883
+      0.0027541000163182616
     ],
     [
       "build_evidence",
-      0.004709699991508387
+      0.0063569000049028546
     ],
     [
       "prepare_skills",
-      0.004421300007379614
+      0.00218390001100488
     ],
     [
       "schedule_skills",
-      0.00016689999029040337
+      0.00046770001063123345
     ],
     [
       "extract_skills",
-      0.006547600001795217
+      0.002895899990107864
     ],
     [
       "schedule_skills",
-      0.0002052999916486442
+      0.0009831999777816236
     ],
     [
       "aggregate_skills",
-      0.0014529000036418438
+      0.002802000002702698
     ],
     [
       "evaluate_confidence",
-      0.013993100001243874
+      0.012958299979800358
     ],
     [
       "build_uncertainty",
-      0.002686000007088296
+      0.0029434999742079526
     ],
     [
       "determine_outlook",
-      0.00028360000578686595
+      0.0032341999758500606
     ],
     [
       "validate_confidence",
-      0.0018745999987004325
+      0.0023892000026535243
     ],
     [
       "prepare_report",
-      0.006371399998897687
+      0.008897499996237457
     ],
     [
       "fallback",
-      0.0025738999975146726
+      0.0016995000187307596
     ],
     [
       "finalize_brief",
-      0.04512809999869205
+      0.03929649997735396
     ],
     [
       "verify_brief",
-      0.11474119999911636
+      0.10444359999382868
     ],
     [
       "finalize_verified_brief",
-      0.05026240000734106
+      0.03842830000212416
     ]
   ],
   "model_calls": 4,
@@ -1093,7 +1093,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |markdown|True|True|True|
 |safe|True|True|True|
 
-## E30 Unresolved verification · passed · 1.402 s
+## E30 Unresolved verification · passed · 1.344 s
 
 
 
@@ -1102,155 +1102,155 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
   "node_seconds": [
     [
       "begin",
-      0.0006120000034570694
+      0.00043539999751374125
     ],
     [
       "intake",
-      0.0024757000064710155
+      0.001977100007934496
     ],
     [
       "prepare",
-      0.00020540000696200877
+      0.00019920000340789557
     ],
     [
       "clarify",
-      0.00041880000208038837
+      0.0005036999937146902
     ],
     [
       "reassess",
-      0.00032559999090153724
+      0.0006740999815519899
     ],
     [
       "finalize",
-      0.0003285999991931021
+      0.0009341999830212444
     ],
     [
       "plan",
-      0.0023358000034932047
+      0.002405799983534962
     ],
     [
       "approve",
-      0.000524200004292652
+      0.0006726999999955297
     ],
     [
       "select",
-      0.0018129999953089282
+      0.0016140999796334654
     ],
     [
       "execute",
-      0.5711029000085546
+      0.5176055000047199
     ],
     [
       "finish",
-      0.0021963999897707254
+      0.00018259999342262745
     ],
     [
       "deduplicate",
-      0.0009388999897055328
+      0.0005661000031977892
     ],
     [
       "evaluate_relevance",
-      0.0011048999876948074
+      0.0025271000049542636
     ],
     [
       "assess_quality",
-      0.0013632000045618042
+      0.0033579000155441463
     ],
     [
       "assess_sufficiency",
-      0.0002531000063754618
+      0.001361900009214878
     ],
     [
       "finalize_evidence",
-      0.0019743000011658296
+      0.0010266999888699502
     ],
     [
       "analyze_demand",
-      0.0007705000025453046
+      0.0023111999907996505
     ],
     [
       "normalize_salaries",
-      0.0005726999952457845
+      0.00195720000192523
     ],
     [
       "analyze_compensation",
-      0.0050211000052513555
+      0.00236169999698177
     ],
     [
       "build_evidence",
-      0.003470499999821186
+      0.0070343999832402915
     ],
     [
       "prepare_skills",
-      0.0007914000016171485
+      0.002859800006262958
     ],
     [
       "schedule_skills",
-      0.0004743000026792288
+      0.0013767000054940581
     ],
     [
       "extract_skills",
-      0.0037233000039123
+      0.0036997999995946884
     ],
     [
       "schedule_skills",
-      0.0010539000068092719
+      0.0005670999817084521
     ],
     [
       "aggregate_skills",
-      0.003975500003434718
+      0.004453100002137944
     ],
     [
       "evaluate_confidence",
-      0.01428479999594856
+      0.008895200007827953
     ],
     [
       "build_uncertainty",
-      0.005106199998408556
+      0.004442400007974356
     ],
     [
       "determine_outlook",
-      0.0024479999992763624
+      0.003014200017787516
     ],
     [
       "validate_confidence",
-      0.0006413000082829967
+      0.003525200008880347
     ],
     [
       "prepare_report",
-      0.008363900007680058
+      0.0036293999874033034
     ],
     [
       "fallback",
-      0.003258199998526834
+      0.0030153999978210777
     ],
     [
       "finalize_brief",
-      0.0008964000007836148
+      0.0025816999841481447
     ],
     [
       "verify_brief",
-      0.06205759999284055
+      0.06926450002356432
     ],
     [
       "correct_brief",
-      0.02046830000472255
+      0.026140400004805997
     ],
     [
       "verify_brief",
-      0.06865259999176487
+      0.08105320000322536
     ],
     [
       "verification_fallback",
-      0.019970900000771508
+      0.02564800000982359
     ],
     [
       "verify_brief",
-      0.06382609999855049
+      0.06551030001719482
     ],
     [
       "finalize_verified_brief",
-      0.0023717000003671274
+      0.0036558999854605645
     ]
   ],
   "model_calls": 4,
@@ -1266,7 +1266,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |gated|True|True|True|
 |bounded|True|True|True|
 
-## E31 Isolation and cancellation · passed · 0.320 s
+## E31 Isolation and cancellation · passed · 0.228 s
 
 
 
@@ -1283,7 +1283,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |status|cancelled|cancelled|True|
 |capacity|429|429|True|
 
-## E32 Gemini quota · passed · 0.034 s
+## E32 Gemini quota · passed · 0.035 s
 
 
 
@@ -1300,7 +1300,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |safe|True|True|True|
 |classified|True|True|True|
 
-## E33 Gemini timeout · passed · 0.026 s
+## E33 Gemini timeout · passed · 0.031 s
 
 
 
@@ -1317,7 +1317,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |safe|True|True|True|
 |classified|True|True|True|
 
-## E34 Gemini malformed · passed · 0.027 s
+## E34 Gemini malformed · passed · 0.026 s
 
 
 
@@ -1350,7 +1350,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |calls|1|1|True|
 |safe|True|True|True|
 
-## E36 Adzuna 429 · passed · 0.007 s
+## E36 Adzuna 429 · passed · 0.008 s
 
 
 
@@ -1366,7 +1366,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |calls|3|3|True|
 |safe|True|True|True|
 
-## E37 Adzuna 500 · passed · 0.007 s
+## E37 Adzuna 500 · passed · 0.008 s
 
 
 
@@ -1382,7 +1382,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |calls|3|3|True|
 |safe|True|True|True|
 
-## E38 Adzuna timeout · passed · 0.006 s
+## E38 Adzuna timeout · passed · 0.007 s
 
 
 
@@ -1398,7 +1398,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |calls|3|3|True|
 |safe|True|True|True|
 
-## E40 Partial search downgrade · passed · 0.011 s
+## E40 Partial search downgrade · passed · 0.016 s
 
 
 
@@ -1412,7 +1412,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |level|Medium|Medium|True|
 |explained|True|True|True|
 
-## E41 Partial skill coverage cap · passed · 0.054 s
+## E41 Partial skill coverage cap · passed · 0.066 s
 
 
 
@@ -1445,7 +1445,7 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |frequency|60|60.0|True|
 |replay|True|True|True|
 
-## E44 Separate salary availability from disclosure · passed · 0.013 s
+## E44 Separate salary availability from disclosure · passed · 0.010 s
 
 
 
@@ -1464,10 +1464,10 @@ Browser suite · {'expected': 14, 'unexpected': 0, 'skipped': 0, 'flaky': 0, 'du
 |disclosure_percentage|25|25.0|True|
 |usable_normalized|25|25|True|
 
-## E42 Broaden title within approved scope after hostile evidence · passed · 1.229 s
+## E42 Broaden title within approved scope after hostile evidence · passed · 1.345 s
 
 
-10 graph warnings. Content withheld.
+12 graph warnings. Content withheld.
 
 ```json
 {

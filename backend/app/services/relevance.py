@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from app.schemas.preparation import RelevanceAssessment
 from app.services.deduplication import norm
+from app.services.geography import us_match
 
 LEVELS = {
     "intern": "intern internship trainee", "entry": "entry fresher graduate",
@@ -41,6 +42,20 @@ def level(words):
     return next((key for key, values in LEVELS.items() if words.intersection(values.split())), None)
 
 
+SOFTWARE_TITLES = ("Software Engineer", "Software Developer", "Software Programmer",
+                   "Software Development Engineer", "Engineer, Software")
+OTHER_ENGINEERING = {"mechanical", "civil", "electrical", "chemical", "structural",
+                     "manufacturing", "petroleum", "industrial", "biomedical", "geotechnical"}
+
+
+def software_match(title):
+    value = norm(title)
+    # Inverted wording must be a role, not a fragment of "Mechanical Engineer - Software Tools".
+    if value == "engineer software":
+        return True
+    return any(f" {norm(alias)} " in f" {value} " for alias in SOFTWARE_TITLES if "," not in alias)
+
+
 def place(value):
     return norm(value).replace("bengaluru", "bangalore").replace("new york city", "new york").replace(
         "nyc", "new york").replace("bombay", "mumbai")
@@ -65,9 +80,16 @@ def assess(p, req, plan, cfg):
     alternative = norm(p.title) in {norm(t) for t in plan.alternative_titles}
     core = wanted - LEVEL_WORDS
     shared = core & actual
+    software = core == {"software", "engineer"}
+    variant = software and software_match(p.title)
+    if software and actual & OTHER_ENGINEERING and not variant:
+        hard.append("Unrelated engineering discipline")
     if exact or alternative:
         title = 100
         notes.append("Exact title" if exact else "Approved alternative")
+    elif variant:
+        title = 100
+        notes.append("Software engineering title variant")
     else:
         families = lambda words: {i for i, group in enumerate(FAMILIES) if words & group}
         a, b = families(core), families(actual)
@@ -79,6 +101,10 @@ def assess(p, req, plan, cfg):
             title = max(85, title)
         if not shared and not b:
             title = 0
+        if software:
+            # A shared generic word such as engineer cannot confirm this discipline.
+            title = min(title, 50)
+            notes.append("Software engineering role unconfirmed")
         notes.append(f"Title overlap {title:.0f}%")
     scores = {"title": title}
     region, locality = place(req.location), place(p.location)
@@ -93,6 +119,10 @@ def assess(p, req, plan, cfg):
     if p.country_code and p.country_code != req.country_code:
         hard.append("Wrong country")
         scores["location"] = 0
+    elif req.country_code == "US":
+        score, reason, exclude = us_match(p, req.location)
+        scores["location"] = score
+        (hard if exclude else notes).append(reason)
     elif (countries.get(region) == p.country_code and p.country_code
           or region == req.country_code.lower() and p.country_code
           or set(region.split()) <= set(locality.split())):
@@ -133,7 +163,7 @@ def assess(p, req, plan, cfg):
     mismatch = [k for k, v in scores.items() if v is not None and v < 100]
     if hard or score < cfg.borderline_threshold:
         result = "irrelevant"
-    elif not title or "skills" in unknown or len(unknown) >= 2:
+    elif not title or "skills" in unknown or "location" in unknown or len(unknown) >= 2:
         result = "insufficient_information"
     elif (score < cfg.relevance_threshold or title < 60 or scores["location"] == 0
           or "skills" in mismatch or "work_mode" in unknown):
@@ -142,6 +172,13 @@ def assess(p, req, plan, cfg):
         result = "relevant"
     if unknown:
         notes.append("Unknown " + ", ".join(unknown))
+    if score < cfg.borderline_threshold and not hard:
+        notes.append(f"Score below {cfg.borderline_threshold}")
+    elif result == "borderline":
+        if score < cfg.relevance_threshold:
+            notes.append(f"Score below {cfg.relevance_threshold}")
+        if title < 60:
+            notes.append("Title score below 60")
     return RelevanceAssessment(
         posting_id=p.posting_id, score=score, classification=result, scores=scores,
         applicable=list(scores), matched=[k for k, v in scores.items() if v == 100],

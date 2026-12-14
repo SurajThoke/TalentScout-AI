@@ -4,13 +4,21 @@ import { Button } from "./ui/button"
 import { Metrics, pretty } from "./shared"
 import type { Model } from "@/services/api"
 type Plan = Model["SearchPlan"]
+export function market(location?: string | null, code?: string | null) {
+  if (!location || !code) return location || code
+  const country = new Intl.DisplayNames(["en"], { type: "region" }).of(code)
+  const suffix = location.split(",").at(-1)?.trim().toLowerCase()
+  return suffix === code.toLowerCase() || suffix === country?.toLowerCase()
+    ? location
+    : `${location}, ${code}`
+}
 export function PlanDetails({ plan: p }: { plan: Plan }) {
   return (
     <>
       <Metrics
         items={[
           ["Primary role", p.primary_title],
-          ["Location", p.location + ", " + p.country_code],
+          ["Location", market(p.location, p.country_code)],
           ["Title variants", p.alternative_titles?.join(", ") || "None"],
           ["Seniority", p.seniority || "Any"],
           ["Work mode", p.work_mode || "Any"],

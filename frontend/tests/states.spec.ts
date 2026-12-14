@@ -127,5 +127,8 @@ test("loading recovers to terminal quota error", async ({ page }) => {
   await expect(page.getByText("Loading research…")).toBeVisible()
   resolve()
   await expect(page.getByRole("alert")).toContainText("Provider quota exhausted")
+  const badge = page.locator('.badge[data-status="failed"]')
+  await expect(badge).toHaveText("Failed")
+  await expect(badge).toHaveCSS("color", "rgb(173, 37, 65)")
   await expect(page.getByText("Loading research…")).toHaveCount(0)
 })
