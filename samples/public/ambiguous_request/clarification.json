@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "report_id": "001e006b-3d77-4a3d-b32d-28555cfe88bf",
+  "original_request": "SYNTHETIC ONLY - Engineer in Texas",
+  "clarification_history": [
+    {
+      "questions": [
+        {
+          "question_id": "1-job_role",
+          "question": "What specific job title or discipline do you mean by 'Engineer'?",
+          "target_field": "job_role",
+          "suggested_answers": [],
+          "required": true
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "1-job_role",
+          "answer": "Software Engineer"
+        }
+      ],
+      "round_number": 1,
+      "resolved": true
+    }
+  ],
+  "resolved_role": "Software Engineer"
+}

@@ -140,9 +140,16 @@ The approval screen permits changes to target size, minimum relevant postings an
 
 ### Saved outputs
 
+**[Synthetic assessment samples](samples/README.md)** exercise the real graph with scripted providers and invented vacancies. They demonstrate workflow behavior only. Acceptance in place of live reports requires assessment-team approval.
+
+| Synthetic scenario | Exported brief | Clarification |
+| --- | --- | --- |
+| Data Analyst in Bangalore, India | [Markdown](samples/public/clear_request/market_brief.md) · [JSON](samples/public/clear_request/market_brief.json) | No clarification required |
+| Engineer in Texas → Software Engineer | [Markdown](samples/public/ambiguous_request/market_brief.md) · [JSON](samples/public/ambiguous_request/market_brief.json) | [Question and answer](samples/public/ambiguous_request/clarification.json) |
+
 - [Synthetic brief in Markdown](outputs/offline_demo/market_brief.md) and [JSON](outputs/offline_demo/market_brief.json) show a separate 12-posting Python Developer fixture. This historical example says **verification pending**. It is a format example, not a current publication audit.
 - [Texas relevance audit](evaluations/texas_relevance_audit.md) compares 17 synthetic examples before and after the geography changes. These are fixtures, not a replay of rejected live ads.
-- Both local JSON/Markdown pairs passed export authorization and matched the renderer at validation time. `samples/clear_request/` and `samples/ambiguous_request/` are local export destinations. Live briefs contain provider material and remain excluded pending redistribution review. The CLI writes matching JSON and Markdown files.
+- The separate live runs are private. The CLI destinations `samples/clear_request/` and `samples/ambiguous_request/` are Git-ignored pending redistribution review.
 
 In the UI, choose **JSON** or **Markdown** on the verified brief. For a PDF, choose **Print → Save as PDF** in the browser. The API provides JSON and Markdown downloads. PDF layout and pagination depend on the browser.
 
