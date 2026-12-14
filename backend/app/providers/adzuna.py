@@ -64,6 +64,10 @@ class AdzunaClient:
                max_days_old: int | None = None) -> SearchResult:
         """Fetch one page. An empty results list is a successful search."""
         cfg = self.settings
+        if cfg.public_demo:
+            from app.providers.synthetic import jobs
+            self.request_count += 1
+            return SearchResult.model_validate(jobs(page))
         if not all(x and x.get_secret_value().strip() for x in
                    (cfg.adzuna_app_id, cfg.adzuna_app_key)):
             raise ProviderConfigurationError("Set ADZUNA_APP_ID and ADZUNA_APP_KEY in backend/.env.")

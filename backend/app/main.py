@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import logging
+import os
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
@@ -69,5 +70,5 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-settings = Settings()
+settings = Settings(public_demo=True, _env_file=None) if os.getenv("RENDER") else Settings()
 app = create_app(settings)

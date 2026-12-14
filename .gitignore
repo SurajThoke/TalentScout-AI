@@ -7,6 +7,7 @@ backend/reports/
 /samples/ambiguous_request/*
 !/samples/ambiguous_request/.gitkeep
 .env
+.vercel/
 .env.*
 !.env.example
 .venv*/

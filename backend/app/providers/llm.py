@@ -106,6 +106,9 @@ class PacedGroq(ChatGroq):
 
 
 def create_model(settings, *, output_tokens=None):
+    if settings.public_demo:
+        from app.providers.synthetic import SyntheticModel
+        return SyntheticModel()
     if settings.llm_provider == "gemini":
         if output_tokens is None:
             return gemini.create_model(settings)

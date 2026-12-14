@@ -183,7 +183,7 @@ export default function App() {
           {offline && pathname === "/" && (
             <Notice>
               Synthetic demo · Use “Hire a Python Developer”, then answer Bangalore. The fixed fixture
-              only supports this scope.
+              ignores custom requests and preferences. Use sample inputs only.
             </Notice>
           )}
           {lost && (

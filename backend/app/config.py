@@ -9,6 +9,7 @@ from app.analytics.confidence_policy import DEFAULT, Policy
 
 
 class Settings(BaseSettings):
+    public_demo: bool = False
     max_active_runs: int = Field(2, ge=1, le=32)
     max_retained_runs: int = Field(20, ge=1, le=500)
     max_request_chars: int = Field(4000, ge=1, le=10000)
@@ -112,6 +113,15 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def consistent(self):
+        if self.public_demo:
+            self.google_api_key = self.groq_api_key = None
+            self.adzuna_app_id = self.adzuna_app_key = None
+            self.llm_provider = "gemini"
+            self.gemini_model = "synthetic"
+            self.report_llm = False
+            self.require_plan_approval = True
+            self.target_postings = self.results_per_page = 6
+            self.min_relevant_postings = 3
         if self.llm_provider == "groq":
             # Plan batches against the same ceilings enforced by the client.
             self.skill_output_tokens = min(self.skill_output_tokens, self.groq_max_output_tokens)

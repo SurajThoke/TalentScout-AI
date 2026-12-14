@@ -124,6 +124,8 @@ class Manager:
         fields = request.model_dump(mode="json", exclude_none=True)
         if sum(len(x) for v in fields.values() for x in (v if isinstance(v, list) else [v])) > self.cfg.max_request_chars:
             raise Conflict("too_long", "Hiring request exceeds character limit.", 422)
+        if self.cfg.public_demo:
+            request = HiringRequest(original_request="SYNTHETIC ONLY - Hire a Python Developer")
         digest = sha256(request.model_dump_json().encode()).digest()
         scope = None
         if key:

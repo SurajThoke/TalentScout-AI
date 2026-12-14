@@ -4,7 +4,8 @@ export type Session = Pick<Model["Accepted"], "run_id" | "capability">
 export type Snapshot = Model["Snapshot"]
 export type Entry = Model["PublicExecutionEvent"]
 export const base = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "")
-export const offline = /^http:\/\/(127\.0\.0\.1|localhost):8013$/.test(base)
+export const offline =
+  import.meta.env.VITE_PUBLIC_DEMO === "true" || /^http:\/\/(127\.0\.0\.1|localhost):8013$/.test(base)
 export const terminal = (s?: Snapshot) => !!s && ["completed", "cancelled", "failed"].includes(s.status)
 export function eligible(v?: Model["VerificationResult"] | null) {
   return (
